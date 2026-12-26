@@ -1,27 +1,64 @@
-const standardSizes = [
-  { name: 'S', dim: '32 x 28 x 10 cm', price: 79.00 },
-  { name: 'M (Ideal)', dim: '39 x 30 x 12 cm', price: 89.00 },
-  { name: 'L', dim: '44 x 32 x 14 cm', price: 105.00 }
-];
+const WHATSAPP_NUMBER = "51926412894";
 
-const products = [
+// Mapa de colores para los puntitos en las tarjetas y badges del modal
+const COLOR_HEX_MAP = {
+  "negro": "#111827",
+  "verde militar": "#4d5d3b",
+  "verde olivo": "#4d5d3b",
+  "verde oliva": "#4d5d3b",
+  "verde oscuro": "#1f3a2e",
+  "verde": "#3f6212",
+  "verde sapo": "#4d7c0f",
+  "azul": "#1e3a8a",
+  "azul denim": "#2563eb",
+  "azul marino": "#1e3a8a",
+  "marrón": "#7c4a2d",
+  "marrón oscuro": "#451a03",
+  "caramelo": "#b45309",
+  "bronceado": "#d97706",
+  "kakhi": "#c2a878",
+  "khaki": "#c2a878",
+  "beige": "#d6c5a3",
+  "crema": "#f5f5dc",
+  "hueso": "#f5f5dc",
+  "blanco": "#f8fafc",
+  "gris lila": "#9ca3af",
+  "amarillo": "#eab308",
+  "rojo vino": "#7f1d1d",
+  "vino": "#7f1d1d",
+  "rosado": "#f472b6",
+  "naranja": "#f97316"
+};
+
+function getColorHex(name = "") {
+  const lower = name.toLowerCase();
+  for (const key in COLOR_HEX_MAP) {
+    if (lower.includes(key)) return COLOR_HEX_MAP[key];
+  }
+  return "#64748b";
+}
+
+// Catálogo completo
+const PRODUCTS = [
   {
     id: 1,
     name: "Bag ArmyBOMB",
-    category: "morrales, bolsos",
+    category: "morrales",
+    categories: ["morrales", "bolsos", "preventa"],
     price: 90.00,
     oldPrice: 110.00,
     rating: "4.8 (9 valoraciones)",
     img: "img/ArmyBomb/6.jpeg",
-    desc: "Morral cruzado XS, New Style estilo ArmyBomb, Incluye un Llaverito Arirang",
+    desc: "Morral cruzado XS, New Style estilo ArmyBomb. Incluye un Llaverito Arirang.",
+    shortDesc: "Morral cruzado XS estilo ArmyBomb. Incluye llaverito Arirang.",
     bullets: [
       "Material: Lona / Tazlan",
       "Estilo: Morral",
       "4 compartimientos",
-      "Medidas: 30cm x 13.5cm (Diametro circular)"
+      "Medidas: 30cm x 13.5cm (Diámetro circular)"
     ],
     badge: "Preventa",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    tags: ["Lona / Tazlan", "4 comp."],
     sizes: [],
     variants: [
       { name: "Verde Militar", img: "img/ArmyBomb/1.jpeg", price: 90.00, status: "bajo pedido" },
@@ -29,21 +66,25 @@ const products = [
     ],
     lookbookImages: [
       "img/ArmyBomb/1.jpeg",
-      "img/ArmyBomb/2.jpeg",    
+      "img/ArmyBomb/2.jpeg",
       "img/ArmyBomb/4.jpeg",
       "img/ArmyBomb/7.jpg",
       "img/ArmyBomb/8.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: true
   },
   {
     id: 2,
     name: "Morral de Lona RYH",
     category: "morrales",
+    categories: ["morrales"],
     price: 75.00,
     oldPrice: 95.00,
     rating: "4.9 (10 valoraciones)",
     img: "img/Morral de lona RYH/1.jpg",
     desc: "Clásico morral de lona RYH / bolso de negocios de lona canvas grueso con 4 compartimientos y correa ajustable.",
+    shortDesc: "Lona canvas grueso con 4 compartimientos y correa de 130cm.",
     bullets: [
       "Material: Lona Canvas Grueso",
       "Estilo: Bolso / Morral - Bolsa de Negocios",
@@ -52,7 +93,7 @@ const products = [
       "Correa ajustable: Longitud máxima 130cm / Ancho 4cm"
     ],
     badge: "Más Vendido",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    tags: ["Formato A4", "Canvas"],
     sizes: [],
     variants: [
       { name: "Negro", img: "img/Morral de lona RYH/1.jpg", price: 75.00, status: "disponible" },
@@ -64,17 +105,21 @@ const products = [
       "img/Morral de lona RYH/5.jpg",
       "img/Morral de lona RYH/6.jpg",
       "img/Morral de lona RYH/7.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: true
   },
   {
     id: 3,
     name: "Morral Totoro Clasico",
     category: "morrales",
+    categories: ["morrales"],
     price: 60.00,
     oldPrice: 75.00,
     rating: "4.8 (8 valoraciones)",
     img: "img/Morral Totoro Clasico/1.jpg",
     desc: "Morral Totoro de lona canvas en estilo messenger bag con 6 compartimientos organizadores.",
+    shortDesc: "Messenger bag en lona canvas con 6 compartimientos.",
     bullets: [
       "Material: Lona Canvas",
       "Estilo: Messenger Bag - Cartera",
@@ -83,10 +128,10 @@ const products = [
       "Ideal para cuadernos A4 y laptop de 12 pulg (Nota: No entra Folders)"
     ],
     badge: "Popular",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    tags: ["36x28x10 cm", "6 comp."],
     sizes: [],
     variants: [
-      { name: "Verde Olivo", img: "img/Morral Totoro Clasico/1.jpg", price: 60, status: "disponible" },
+      { name: "Verde Olivo", img: "img/Morral Totoro Clasico/1.jpg", price: 60.00, status: "disponible" },
       { name: "Negro", img: "img/Morral Totoro Clasico/2.jpg", price: 66.00, status: "disponible" },
       { name: "Azul", img: "img/Morral Totoro Clasico/3.jpg", price: 66.00, status: "disponible" },
       { name: "Gris Lila", img: "img/Morral Totoro Clasico/3.jpg", price: 60.00, status: "disponible" },
@@ -99,28 +144,32 @@ const products = [
       "img/Morral Totoro Clasico/6.jpg",
       "img/Morral Totoro Clasico/7.jpg",
       "img/Morral Totoro Clasico/8.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: true
   },
   {
     id: 4,
     name: "Bolso Cruzado Vintage",
     category: "morrales",
+    categories: ["morrales"],
     price: 75.00,
     oldPrice: 99.00,
     rating: "5.0 (15 valoraciones)",
     img: "img/Morral cruzado Vintage/1.jpg",
     desc: "Bolso cruzado vintage 100% lona canvas con múltiples bolsillos organizadores y opción de tallas.",
+    shortDesc: "100% lona canvas con múltiples bolsillos y 3 tallas.",
     bullets: [
       "Material: 100% Lona Canvas",
       "Múltiples bolsillos organizadores según talla",
       "Ideal para cuadernos y laptops"
     ],
     badge: "Destacado",
-    tagColor: "bg-amber-500/15 text-amber-700 border-amber-500/30",
+    tags: ["S/M/L", "Canvas"],
     sizes: [
-      { name: 'S', dim: '32cm x 28cm x 10cm (5 bolsillos)', price: 75.00 },
-      { name: 'M', dim: '39cm x 30cm x 12cm (7 bolsillos)', price: 90.00 },
-      { name: 'L', dim: '44cm x 32cm x 14cm (9 bolsillos)', price: 110.00 }
+      { label: "S - Compacto", sub: "32x28x10 cm (5 bols.)", price: 75.00 },
+      { label: "M - Estándar", sub: "39x30x12 cm (7 bols.)", price: 90.00 },
+      { label: "L - Grande", sub: "44x32x14 cm (9 bols.)", price: 110.00 }
     ],
     variants: [
       { name: "Negro", img: "img/Morral cruzado Vintage/3.jpg", price: 75.00, status: "bajo pedido" },
@@ -132,26 +181,30 @@ const products = [
       "img/Morral cruzado Vintage/5.jpg",
       "img/Morral cruzado Vintage/6.jpg",
       "img/Morral cruzado Vintage/7.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 5,
     name: "Bolso Bandolera Y2K",
-    category: "carteras",
+    category: "bolsos",
+    categories: ["bolsos"],
     price: 45.00,
     oldPrice: 60.00,
     rating: "4.7 (6 valoraciones)",
     img: "img/Bolso Bandolera y2k/1.jpg",
     desc: "Morral Y2K / Bolso Bandolera clásico de poliéster ligero y duradero con compartimento para tableta de 11 pulgadas y bolsillo portabotella.",
+    shortDesc: 'Poliéster ligero con espacio para tablet 11" y portabotella.',
     bullets: [
       "Material: Poliéster importado, resistente y duradero",
-      "Compartimento para tableta 11\"",
+      'Compartimento para tableta 11"',
       "Bolsillo interior portabotella",
       "Medidas: 32cm x 23cm x 9cm",
       "Uso dual: cartera o morral"
     ],
-    badge: "",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    badge: "Y2K",
+    tags: ["32x23x9 cm", "Uso dual"],
     sizes: [],
     variants: [
       { name: "Blanco", img: "img/Bolso Bandolera y2k/3.jpg", price: 45.00, status: "disponible" },
@@ -162,26 +215,30 @@ const products = [
     lookbookImages: [
       "img/Bolso Bandolera y2k/1.jpg",
       "img/Bolso Bandolera y2k/2.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 6,
     name: "Bolso Japonés Itabag I",
     category: "morrales",
+    categories: ["morrales"],
     price: 85.00,
     oldPrice: 115.00,
     rating: "4.8 (9 valoraciones)",
     img: "img/Bolso japones itabag I/1.jpg",
     desc: "Bolso japonés itabag estilo shoulder bag con diseños de ventana transparente frontal (huella, estrella o corazón), compartimento para laptop de 14 pulgadas.",
+    shortDesc: 'Ventana transparente frontal y espacio para laptop 14".',
     bullets: [
       "Cumple con los estándares TSA",
-      "Compartimento para laptop 14\"",
+      'Compartimento para laptop 14"',
       "Bolsillo interior portabotella y portallaves",
       "Medidas: 37cm x 27cm x 14cm",
       "Incluye llavero decorativo desmontable"
     ],
     badge: "Especial",
-    tagColor: "bg-purple-500/15 text-purple-700 border-purple-500/30",
+    tags: ["Itabag", 'Laptop 14"'],
     sizes: [],
     variants: [
       { name: "Huella", img: "img/Bolso japones itabag I/2.jpg", price: 85.00, status: "bajo pedido" },
@@ -194,43 +251,49 @@ const products = [
       "img/Bolso japones itabag I/3.jpg",
       "img/Bolso japones itabag I/4.jpg",
       "img/Bolso japones itabag I/5.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 7,
     name: "Bolso Japonés Itabag II",
     category: "morrales",
+    categories: ["morrales"],
     price: 85.00,
     oldPrice: 115.00,
     rating: "4.7 (7 valoraciones)",
     img: "img/Bolso Japones Itabag II/1.jpg",
     desc: "Bolso japonés itabag estilo shoulder bag con opciones de ventana transparente frontal rectangular o circular.",
+    shortDesc: "Shoulder bag con ventana transparente rectangular o circular.",
     bullets: [
-      "Compartimento para laptop 14\"",
+      'Compartimento para laptop 14"',
       "Bolsillo interior portabotella y portallaves",
       "Medidas: 37cm x 27cm x 14cm",
       "Incluye llavero decorativo desmontable"
     ],
-    badge: "",
-    tagColor: "bg-purple-500/15 text-purple-700 border-purple-500/30",
+    badge: "Itabag",
+    tags: ["37x27x14 cm", 'Laptop 14"'],
     sizes: [],
     variants: [
       { name: "Rectángulo", img: "img/Bolso Japones Itabag II/2.jpg", price: 85.00, status: "bajo pedido" },
       { name: "Círculo", img: "img/Bolso Japones Itabag II/3.jpg", price: 85.00, status: "bajo pedido" }
     ],
-    lookbookImages: [
-      "img/Bolso Japones Itabag II/1.jpg"
-    ]
+    lookbookImages: ["img/Bolso Japones Itabag II/1.jpg"],
+    isBag: true,
+    highlight: false
   },
   {
     id: 8,
     name: "Bolso Morral Triple",
     category: "bolsos",
+    categories: ["bolsos"],
     price: 65.00,
     oldPrice: 110.00,
     rating: "4.9 (11 valoraciones)",
     img: "img/Bolso Morral Triple/1.jpg",
     desc: "Bolso morral triple estilo JK de cuero PU de alta calidad con múltiples opciones de uso (bolso, morral, cartera o mochila).",
+    shortDesc: "Estilo JK en cuero PU. Uso bolso, morral, cartera o mochila.",
     bullets: [
       "Material: Cuero PU de Alta Calidad",
       "Tamaño: 34x25x10 cm (Se adapta a cuadernos A4)",
@@ -238,8 +301,8 @@ const products = [
       "Modelo de Uso: Bolso / Morral / Cartera / Mochila",
       "2 compartimientos principales"
     ],
-    badge: "",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    badge: "JK Style",
+    tags: ["Cuero PU", "Formato A4"],
     sizes: [],
     variants: [
       { name: "Negro", img: "img/Bolso Morral Triple/2.jpg", price: 65.00, status: "disponible" },
@@ -249,55 +312,62 @@ const products = [
       "img/Bolso Morral Triple/5.jpg",
       "img/Bolso Morral Triple/4.jpg",
       "img/Bolso Morral Triple/5.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 9,
     name: "Bolso Nubily Lazos",
     category: "bolsos",
+    categories: ["bolsos"],
     price: 80.00,
     oldPrice: 95.00,
     rating: "4.8 (10 valoraciones)",
-    img: "img/Bolso Nubily  Lazos/1.jpg",
+    img: "img/Bolso Nubily Lazos/1.jpg",
     desc: "Bolso japonés shoulder bag con diseño de lazos en cuero PU importado, ligero y duradero, con compartimento para laptop de 14 pulgadas.",
+    shortDesc: 'Diseño de lazos en cuero PU importado para laptop 14".',
     bullets: [
       "Material: Cuero PU importado",
       "Cumple con estándares TSA",
-      "Compartimento para laptop 14\"",
+      'Compartimento para laptop 14"',
       "Bolsillo interior portabotella y portallaves",
       "Medidas: 37cm x 27cm x 14cm"
     ],
-    badge: "",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    badge: "Japonés",
+    tags: ["Cuero PU", 'Laptop 14"'],
     sizes: [],
     variants: [
-      { name: "Marrón", img: "img/Bolso Nubily  Lazos/2.jpg", price: 80.00, status: "bajo pedido" },
-      { name: "Negro", img: "img/Bolso Nubily  Lazos/3.jpg", price: 80.00, status: "disponible" }
+      { name: "Marrón", img: "img/Bolso Nubily Lazos/2.jpg", price: 80.00, status: "bajo pedido" },
+      { name: "Negro", img: "img/Bolso Nubily Lazos/3.jpg", price: 80.00, status: "disponible" }
     ],
     lookbookImages: [
-      "img/Bolso Nubily  Lazos/4.jpg",
-      "img/Bolso Nubily  Lazos/5.jpg",
-      "img/Bolso Nubily  Lazos/6.jpg",
-      "img/Bolso Nubily  Lazos/6.jpg"
-    ]
+      "img/Bolso Nubily Lazos/4.jpg",
+      "img/Bolso Nubily Lazos/5.jpg",
+      "img/Bolso Nubily Lazos/6.jpg"
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 10,
     name: "Bolso Nubily Flor",
     category: "bolsos",
+    categories: ["bolsos"],
     price: 80.00,
     oldPrice: 95.00,
     rating: "4.7 (5 valoraciones)",
     img: "img/Bolso Nubily Flor/1.jpg",
     desc: "Bolso japonés shoulder bag modelo flor con ventana transparente frontal con diseño floral.",
+    shortDesc: 'Ventana frontal floral y espacio para laptop 14".',
     bullets: [
-      "Compartimento para laptop 14\"",
+      'Compartimento para laptop 14"',
       "Bolsillo interior portabotella y portallaves",
       "Medidas: 37cm x 27cm x 14cm",
       "Incluye llavero decorativo desmontable"
     ],
-    badge: "",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    badge: "Japonés",
+    tags: ["37x27x14 cm", 'Laptop 14"'],
     sizes: [],
     variants: [
       { name: "Marrón", img: "img/Bolso Nubily Flor/3.jpg", price: 80.00, status: "disponible" },
@@ -307,53 +377,56 @@ const products = [
       "img/Bolso Nubily Flor/5.jpg",
       "img/Bolso Nubily Flor/4.jpg",
       "img/Bolso Nubily Flor/5.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 11,
     name: "Goth Hobo Bag",
     category: "bolsos",
+    categories: ["bolsos"],
     price: 88.00,
     oldPrice: 105.00,
     rating: "4.9 (14 valoraciones)",
     img: "img/Goth Hobo Bag/1.jpg",
     desc: "Bolso Y2K estilo Goth Hobo Bag en cuero PU premium con diseño Gray Leopardo y 5 compartimientos organizadores.",
+    shortDesc: "Estilo Y2K en cuero PU premium con 5 compartimientos.",
     bullets: [
       "Material: Cuero PU Premium",
-      "Tamaño: 37x26x13 cm (Se adapta a laptop de hasta 12\")",
+      'Tamaño: 37x26x13 cm (Se adapta a laptop de hasta 12")',
       "Correa ajustable: Longitud máxima 130cm / Ancho 4cm",
       "5 compartimientos organizadores"
     ],
     badge: "Tendencia",
-    tagColor: "bg-pink-500/15 text-pink-700 border-pink-500/30",
+    tags: ["Y2K", "5 comp."],
     sizes: [],
     variants: [
       { name: "Gray Leopardo", img: "img/Goth Hobo Bag/1.jpg", price: 88.00, status: "disponible" }
     ],
-    lookbookImages: [
-      "img/Goth Hobo Bag/2.jpg",
-      "img/Goth Hobo Bag/2.jpg",
-      "img/Goth Hobo Bag/2.jpg",
-      "img/Goth Hobo Bag/2.jpg"
-    ]
+    lookbookImages: ["img/Goth Hobo Bag/2.jpg"],
+    isBag: true,
+    highlight: false
   },
   {
     id: 12,
     name: "Mochila Cat",
     category: "mochilas",
+    categories: ["mochilas"],
     price: 45.00,
     oldPrice: 60.00,
     rating: "4.8 (13 valoraciones)",
     img: "img/Mochila Cat/1.jpg",
     desc: "Mochila Cat estilo backpack XXS / morral vintage en cuero PU con diseño de orejas de gato y triple uso.",
+    shortDesc: "Cuero PU con orejas de gato. Uso mochila, morral o cartera.",
     bullets: [
       "Material: Cuero PU",
       "Medidas: 25x18x10 cm (Ideal para cuadernos B5 y celulares)",
       "Triple uso: mochila, morral o cartera",
       "4 compartimientos"
     ],
-    badge: "",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    badge: "Triple Uso",
+    tags: ["25x18x10 cm", "B5"],
     sizes: [],
     variants: [
       { name: "Negro", img: "img/Mochila Cat/1.jpg", price: 45.00, status: "disponible" }
@@ -362,17 +435,21 @@ const products = [
       "img/Mochila Cat/2.jpg",
       "img/Mochila Cat/3.jpg",
       "img/Mochila Cat/4.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 13,
     name: "Mochila de One Piece",
     category: "mochilas",
+    categories: ["mochilas"],
     price: 40.00,
     oldPrice: 60.00,
     rating: "5.0 (20 valoraciones)",
     img: "img/Mochila de One Piece/1.jpg",
     desc: "Mochila escolar y urbana con diseño de One Piece en poliéster, con portalaptop para 15 pulgadas y 3 compartimientos.",
+    shortDesc: "Diseño carteles Wanted con portalaptop de 15 pulgadas.",
     bullets: [
       "Diseño temático: One Piece (Carteles de recompensa / Wanted)",
       "Dimensiones: 45x30x15 cm",
@@ -380,7 +457,7 @@ const products = [
       "Material: Poliéster resistente"
     ],
     badge: "Anime",
-    tagColor: "bg-orange-500/15 text-orange-700 border-orange-500/30",
+    tags: ['Laptop 15"', "45x30x15 cm"],
     sizes: [],
     variants: [
       { name: "Blanco y Negro (One Piece)", img: "img/Mochila de One Piece/1.jpg", price: 40.00, status: "disponible" }
@@ -390,66 +467,74 @@ const products = [
       "img/Mochila de One Piece/3.jpg",
       "img/Mochila de One Piece/4.jpg",
       "img/Mochila de One Piece/5.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 14,
     name: "Mochila Gaming",
     category: "mochilas",
+    categories: ["mochilas"],
     price: 35.00,
     oldPrice: 60.00,
     rating: "4.9 (16 valoraciones)",
     img: "img/Mochila Gaming/1.jpg",
     desc: "Mochila clásica backpack gaming con diseño 'Let's Play' en nylon, espacio ideal para laptop de 15 pulgadas.",
+    shortDesc: "Diseño 'Let's Play' en nylon para laptop de 15 pulgadas.",
     bullets: [
       "Material: Nylon de alta resistencia",
       "Medidas: 42x32x13 cm",
       "Ideal para cuadernos A4, Folders y laptop de 15 pulgadas"
     ],
-    badge: "",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    badge: "Gaming",
+    tags: ['Laptop 15"', "Nylon"],
     sizes: [],
     variants: [
       { name: "Negro / Let's Play", img: "img/Mochila Gaming/1.jpg", price: 35.00, status: "disponible" }
     ],
-    lookbookImages: [
-      "img/Mochila Gaming/2.jpg"
-    ]
+    lookbookImages: ["img/Mochila Gaming/2.jpg"],
+    isBag: true,
+    highlight: false
   },
   {
     id: 15,
     name: "Mochila Luck",
     category: "mochilas",
+    categories: ["mochilas"],
     price: 35.00,
     oldPrice: 50.00,
     rating: "4.8 (8 valoraciones)",
     img: "img/Mochila Luck/1.jpg",
     desc: "Mochila clásica backpack estilo Mochila Luck en nylon poliéster con 4 compartimientos organizadores.",
+    shortDesc: "Nylon poliéster con 4 compartimientos y espacio A4.",
     bullets: [
       "Material: Nylon Poliéster",
       "4 compartimientos organizadores",
       "Medidas: 42x30x15 cm",
       "Ideal para laptop de 14 pulgadas y folders"
     ],
-    badge: "",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    badge: "Básico",
+    tags: ['Laptop 14"', "4 comp."],
     sizes: [],
     variants: [
       { name: "Beige / Azul Marino", img: "img/Mochila Luck/1.jpg", price: 35.00, status: "disponible" }
     ],
-    lookbookImages: [
-      "img/Mochila Luck/2.jpg"
-    ]
+    lookbookImages: ["img/Mochila Luck/2.jpg"],
+    isBag: true,
+    highlight: false
   },
   {
     id: 16,
     name: "Mochila Satoru Gojo",
     category: "mochilas",
+    categories: ["mochilas"],
     price: 60.00,
     oldPrice: 80.00,
     rating: "5.0 (22 valoraciones)",
     img: "img/Mochila Satoru Gojo/1.jpg",
     desc: "Mochila escolar y urbana temática de Jujutsu Kaisen con diseño de Satoru Gojo en nylon, con compartimento para laptop.",
+    shortDesc: "Diseño Jujutsu Kaisen / Satoru Gojo en nylon.",
     bullets: [
       "Diseño exclusivo anime: Jujutsu Kaisen / Satoru Gojo",
       "Material: Nylon",
@@ -457,33 +542,34 @@ const products = [
       "Compartimento interno para Laptop"
     ],
     badge: "Anime",
-    tagColor: "bg-purple-500/15 text-purple-700 border-purple-500/30",
+    tags: ["31x44x15 cm", "Nylon"],
     sizes: [],
     variants: [
       { name: "Negro y Blanco", img: "img/Mochila Satoru Gojo/1.jpg", price: 60.00, status: "disponible" }
     ],
-    lookbookImages: [
-      "img/Mochila Satoru Gojo/2.jpg"
-      
-    ]
+    lookbookImages: ["img/Mochila Satoru Gojo/2.jpg"],
+    isBag: true,
+    highlight: false
   },
   {
     id: 17,
     name: "Morral Belstaff",
     category: "morrales",
+    categories: ["morrales"],
     price: 90.00,
     oldPrice: 120.00,
     rating: "4.9 (18 valoraciones)",
     img: "img/Morral Belstaff/1.png",
     desc: "Morral Belstaff de lona canvas grueso con correas de cuero PU premium, estilo vintage atemporal y 6 compartimientos.",
+    shortDesc: "Lona canvas grueso con correas PU y 6 compartimientos.",
     bullets: [
       "Material: Lona Canvas Grueso + cuero PU premium",
-      "Tamaño: 39x33x16 cm (Laptop hasta 14\")",
+      'Tamaño: 39x33x16 cm (Laptop hasta 14")',
       "Correa ajustable: Longitud máxima 130cm / Ancho 4cm",
       "6 compartimientos organizadores"
     ],
     badge: "Clásico",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    tags: ['Laptop 14"', "6 comp."],
     sizes: [],
     variants: [
       { name: "Negro", img: "img/Morral Belstaff/7.png", price: 90.00, status: "disponible" },
@@ -496,24 +582,28 @@ const products = [
       "img/Morral Belstaff/5.png",
       "img/Morral Belstaff/6.png",
       "img/Morral Belstaff/7.png"
-    ]
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 18,
     name: "Morral Belstaff Básico",
     category: "morrales",
+    categories: ["morrales"],
     price: 85.00,
     oldPrice: 105.00,
     rating: "4.7 (7 valoraciones)",
     img: "img/Morral Belstaff Basico/1.jpg",
     desc: "Morral Belstaff estilo messenger bag retro vintage en tela de cuero PU premium con forro de poliéster, ideal para estudios.",
+    shortDesc: 'Cuero PU premium con forro de poliéster para laptop 14".',
     bullets: [
       "Forro de Poliéster",
       "Tela Cuero PU Premium",
-      "Tamaño: 39cm x 13cm x 30cm (Laptop de 14\")"
+      'Tamaño: 39cm x 13cm x 30cm (Laptop de 14")'
     ],
-    badge: "",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    badge: "Vintage",
+    tags: ["Cuero PU", 'Laptop 14"'],
     sizes: [],
     variants: [
       { name: "Negro", img: "img/Morral Belstaff Basico/1.jpg", price: 85.00, status: "bajo pedido" }
@@ -521,25 +611,29 @@ const products = [
     lookbookImages: [
       "img/Morral Belstaff Basico/2.jpg",
       "img/Morral Belstaff Basico/3.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 19,
     name: "Morral Cat",
     category: "morrales",
+    categories: ["morrales"],
     price: 79.00,
     oldPrice: 95.00,
     rating: "4.8 (9 valoraciones)",
     img: "img/Morral Cat/1.jpg",
     desc: "Morral Cat de lona canvas en estilo messenger bag con 6 compartimientos organizadores e ilustrado con temática de gatitos.",
+    shortDesc: "Lona canvas ilustrado con temática de gatitos (6 comp.).",
     bullets: [
       "Material: Lona Canvas",
       "Estilo: Messenger Bag",
       "6 compartimientos",
-      "Medidas: 36x28x10 cm (Ideal para cuadernos A4 y laptop de 12\")"
+      'Medidas: 36x28x10 cm (Ideal para cuadernos A4 y laptop de 12")'
     ],
-    badge: "",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    badge: "Ilustrado",
+    tags: ["36x28x10 cm", "6 comp."],
     sizes: [],
     variants: [
       { name: "Gato Sonriente", img: "img/Morral Cat/2.jpg", price: 79.00, status: "disponible" },
@@ -552,24 +646,28 @@ const products = [
       "img/Morral Cat/5.jpg",
       "img/Morral Cat/7.jpg",
       "img/Morral Cat/10.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 20,
     name: "Morral Cosmic",
     category: "morrales",
+    categories: ["morrales"],
     price: 60.00,
     oldPrice: 75.00,
     rating: "4.8 (11 valoraciones)",
     img: "img/Morral Cosmic/1.jpg",
     desc: "Morral Y2K estilo Morral Cosmic clásico de lona canvas con diseño de estrellas y 6 compartimientos organizadores.",
+    shortDesc: "Morral Y2K en lona canvas con diseño de estrellas.",
     bullets: [
       "Material: Lona Canvas",
       "6 compartimientos",
-      "Medidas: 32x24x8 cm (Ideal para cuadernos A4 y laptop de 11\")"
+      'Medidas: 32x24x8 cm (Ideal para cuadernos A4 y laptop de 11")'
     ],
-    badge: "",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    badge: "Y2K",
+    tags: ["32x24x8 cm", "6 comp."],
     sizes: [],
     variants: [
       { name: "Estrella 1", img: "img/Morral Cosmic/2.jpg", price: 79.00, status: "disponible" },
@@ -580,50 +678,56 @@ const products = [
     lookbookImages: [
       "img/Morral Cosmic/7.jpg",
       "img/Morral Cosmic/6.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 21,
     name: "Morral de Kageyama",
     category: "morrales",
+    categories: ["morrales", "preventa"],
     price: 100.00,
     oldPrice: 150.00,
     rating: "5.0 (15 valoraciones)",
     img: "img/Morral de Kageyama/1.png",
     desc: "Bolso escolar Haikyuu inspirado en Kageyama de cuero PU charol en preventa, con 3 compartimientos y correa ajustable.",
+    shortDesc: 'Haikyuu Kageyama en cuero PU charol para laptop 15".',
     bullets: [
       "Material: Cuero PU Charol",
-      "Tamaño: 40x28x16 cm (Laptop hasta 15\")",
+      'Tamaño: 40x28x16 cm (Laptop hasta 15")',
       "Correa ajustable: Longitud máxima 130cm / Ancho 4cm",
       "3 compartimientos organizadores"
     ],
     badge: "Preventa",
-    tagColor: "bg-red-500/15 text-red-700 border-red-500/30",
+    tags: ['Laptop 15"', "Charol"],
     sizes: [],
     variants: [
       { name: "Blanco", img: "img/Morral de Kageyama/1.png", price: 89.00, status: "bajo pedido" }
     ],
-    lookbookImages: [
-      "img/Morral de Kageyama/2.png"
-    ]
+    lookbookImages: ["img/Morral de Kageyama/2.png"],
+    isBag: true,
+    highlight: false
   },
   {
     id: 22,
     name: "Morral de Oficio Clásico",
     category: "morrales",
+    categories: ["morrales"],
     price: 85.00,
     oldPrice: 120.00,
     rating: "4.9 (17 valoraciones)",
     img: "img/Morral de oficio clasico/1.jpg",
     desc: "Bolso de negocios morral de oficio clásico en lona canvas grueso con 6 compartimientos organizadores y espacio para laptop de hasta 13 pulgadas.",
+    shortDesc: 'Lona canvas grueso con 6 comp. y espacio para laptop 13".',
     bullets: [
       "Material: Lona Canvas Grueso",
-      "Tamaño: 37x30x16 cm (Laptop hasta 13\")",
+      'Tamaño: 37x30x16 cm (Laptop hasta 13")',
       "Correa ajustable: Longitud máxima 130cm / Ancho 4cm",
       "6 compartimientos"
     ],
-    badge: "",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    badge: "Oficio",
+    tags: ['Laptop 13"', "6 comp."],
     sizes: [],
     variants: [
       { name: "Negro", img: "img/Morral de oficio clasico/1.jpg", price: 85.00, status: "bajo pedido" },
@@ -634,17 +738,21 @@ const products = [
     lookbookImages: [
       "img/Morral de oficio clasico/5.jpg",
       "img/Morral de oficio clasico/6.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 23,
     name: "Morral Hinata Shoyo",
     category: "morrales",
+    categories: ["morrales"],
     price: 75.00,
     oldPrice: 95.00,
     rating: "4.9 (13 valoraciones)",
     img: "img/Morral Hinata Shoyo/1.jpg",
     desc: "Shoulder bag estilo morral Hinata Shoyo de Haikyuu en lona canvas color hueso/crema, con 4 compartimientos y accesorios decorativos.",
+    shortDesc: "Haikyuu en lona canvas hueso/crema + accesorios.",
     bullets: [
       "Material: Lona Canvas Color Hueso / Crema",
       "4 compartimientos + porta botella interno",
@@ -652,7 +760,7 @@ const products = [
       "Incluye accesorios: Cara feliz + Estrellita"
     ],
     badge: "Anime",
-    tagColor: "bg-orange-500/15 text-orange-700 border-orange-500/30",
+    tags: ["36x29x12 cm", "Canvas"],
     sizes: [],
     variants: [
       { name: "Hueso / Crema", img: "img/Morral Hinata Shoyo/1.jpg", price: 75.00, status: "disponible" }
@@ -660,25 +768,29 @@ const products = [
     lookbookImages: [
       "img/Morral Hinata Shoyo/2.jpg",
       "img/Morral Hinata Shoyo/3.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 24,
     name: "Morral Mensajero Totoro 600D",
     category: "morrales",
+    categories: ["morrales"],
     price: 77.00,
     oldPrice: 115.00,
     rating: "5.0 (25 valoraciones)",
     img: "img/Morral Mensajero de Totoro 600D/1.jpg",
     desc: "Bolso mensajero Studios Ghibli de Totoro 600D en TetronKodra impermeable, resistente y duradero, con 6 compartimientos.",
+    shortDesc: "TetronKodra 600D impermeable con 6 compartimientos.",
     bullets: [
       "Material: TetronKodra 600D de Alta Calidad (Water Resistant)",
-      "Tamaño: 40x30x12 cm (Laptop hasta 14\")",
+      'Tamaño: 40x30x12 cm (Laptop hasta 14")',
       "Correa ajustable: Longitud máxima 140cm / Ancho 4cm",
       "6 compartimientos organizadores"
     ],
     badge: "Más Vendido",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    tags: ['Laptop 14"', "600D"],
     sizes: [],
     variants: [
       { name: "Frontal", img: "img/Morral Mensajero de Totoro 600D/2.jpg", price: 77.00, status: "bajo pedido" },
@@ -687,55 +799,63 @@ const products = [
     lookbookImages: [
       "img/Morral Mensajero de Totoro 600D/4.jpg",
       "img/Morral Mensajero de Totoro 600D/5.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 25,
     name: "Morral Oficio Corto",
     category: "morrales",
+    categories: ["morrales"],
     price: 72.00,
     oldPrice: 100.00,
     rating: "4.8 (10 valoraciones)",
     img: "img/Morral Oficio Corto/1.jpg",
     desc: "Bolso de negocios morral retro clásico en lona canvas grueso con 5 compartimientos organizadores y espacio para laptop de hasta 12 pulgadas.",
+    shortDesc: 'Lona canvas grueso con 5 comp. para laptop de 12".',
     bullets: [
       "Material: Lona Canvas Grueso",
-      "Tamaño: 34x30x10 cm (Laptop hasta 12\")",
+      'Tamaño: 34x30x10 cm (Laptop hasta 12")',
       "Correa ajustable: Longitud máxima 130cm / Ancho 4cm",
       "5 compartimientos"
     ],
-    badge: "",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    badge: "Retro",
+    tags: ['Laptop 12"', "5 comp."],
     sizes: [],
     variants: [
       { name: "Azul", img: "img/Morral Oficio Corto/7.png", price: 72.00, status: "disponible" },
-      { name: "Negro", img: "img/Morral Oficio Corto/6.pgg", price: 72.00, status: "disponible" },
-      { name: "Verde", img: "img/Morral Oficio Corto/5.pgg", price: 72.00, status: "disponible" },
+      { name: "Negro", img: "img/Morral Oficio Corto/6.png", price: 72.00, status: "disponible" },
+      { name: "Verde", img: "img/Morral Oficio Corto/5.png", price: 72.00, status: "disponible" },
       { name: "Kakhi", img: "img/Morral Oficio Corto/8.png", price: 72.00, status: "disponible" }
     ],
     lookbookImages: [
       "img/Morral Oficio Corto/3.jpg",
       "img/Morral Oficio Corto/4.jpg",
       "img/Morral Oficio Corto/2.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 26,
     name: "Morral Ranger Bag",
     category: "morrales",
+    categories: ["morrales"],
     price: 65.00,
     oldPrice: 75.00,
     rating: "4.9 (12 valoraciones)",
     img: "img/Morral Ranger Bag/1.jpg",
     desc: "Morral retro casual Ranger Bag canvas de lona canvas grueso con 4 compartimientos y espacio para laptop de hasta 12 pulgadas.",
+    shortDesc: "Ranger Bag retro en lona canvas grueso con 4 comp.",
     bullets: [
       "Material: Lona Canvas Grueso",
-      "Tamaño: 34x27x9 cm (Laptop hasta 12\")",
+      'Tamaño: 34x27x9 cm (Laptop hasta 12")',
       "Correa ajustable: Longitud máxima 130cm / Ancho 4cm",
       "4 compartimientos"
     ],
-    badge: "",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    badge: "Retro",
+    tags: ['Laptop 12"', "4 comp."],
     sizes: [],
     variants: [
       { name: "Marrón", img: "img/Morral Ranger Bag/2.jpg", price: 99.00, status: "disponible" },
@@ -748,24 +868,28 @@ const products = [
       "img/Morral Ranger Bag/6.jpg",
       "img/Morral Ranger Bag/7.jpg",
       "img/Morral Ranger Bag/8.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 27,
     name: "Morral Urban Illust",
     category: "morrales",
+    categories: ["morrales"],
     price: 60.00,
     oldPrice: 75.00,
     rating: "4.8 (8 valoraciones)",
     img: "img/Morral Urban Illust/1.jpg",
-    desc: "Shoulder bag y messenger bag Morral Urban Illust en lona canvas con 6 compartimientos organizadores, ideal para cuadernos A4 y laptop de 11\".",
+    desc: 'Shoulder bag y messenger bag Morral Urban Illust en lona canvas con 6 compartimientos organizadores, ideal para cuadernos A4 y laptop de 11".',
+    shortDesc: "Lona canvas ilustrado con 6 compartimientos.",
     bullets: [
       "Material: Lona Canvas",
       "6 compartimientos",
       "Medidas: 32x24x8 cm"
     ],
-    badge: "",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    badge: "Ilustrado",
+    tags: ["32x24x8 cm", "6 comp."],
     sizes: [],
     variants: [
       { name: "Ying Yang", img: "img/Morral Urban Illust/4.jpg", price: 60.00, status: "disponible" },
@@ -778,44 +902,52 @@ const products = [
       "img/Morral Urban Illust/5.jpg",
       "img/Morral Urban Illust/7.jpg",
       "img/Morral Urban Illust/8.jpg"
-    ]
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 28,
     name: "Morral Maletín Buckle Leather",
-    category: "carteras",
+    category: "bolsos",
+    categories: ["bolsos", "morrales"],
     price: 120.00,
     oldPrice: 145.00,
     rating: "4.9 (16 valoraciones)",
-    img: "img/Morral.Maletin buckle leather/1.jpg",
-    desc: "Morral vintage A3 modelo clásico Rainsmore en lona canvas grueso con hebillas frontales y gran capacidad para laptop de hasta 16\".",
+    img: "img/Morral. Maletin buckle leather/1.jpg",
+    desc: 'Morral vintage A3 modelo clásico Rainsmore en lona canvas grueso con hebillas frontales y gran capacidad para laptop de hasta 16".',
+    shortDesc: 'Formato A3 en lona canvas grueso para laptop de hasta 16".',
     bullets: [
       "Material: Lona Canvas Grueso con hebillas",
-      "Tamaño: 44x32x16 cm (Laptop hasta 16\")",
+      'Tamaño: 44x32x16 cm (Laptop hasta 16")',
       "Correa ajustable: Longitud máxima 130cm / Ancho 4cm",
       "4 compartimientos"
     ],
     badge: "Premium",
-    tagColor: "bg-amber-500/15 text-amber-700 border-amber-500/30",
+    tags: ["A3", 'Laptop 16"'],
     sizes: [],
     variants: [
-      { name: "Marrón", img: "img/Morral.Maletin buckle leather/1.jpg", price: 120.00, status: "disponible" },
-      { name: "Negro", img: "img/Morral.Maletin buckle leather/2.jpg", price: 120.00, status: "disponible" }
+      { name: "Marrón", img: "img/Morral. Maletin buckle leather/1.jpg", price: 120.00, status: "disponible" },
+      { name: "Negro", img: "img/Morral. Maletin buckle leather/2.jpg", price: 120.00, status: "disponible" }
     ],
     lookbookImages: [
-      "img/Morral.Maletin buckle leather/3.jpg",
-      "img/Morral.Maletin buckle leather/4.jpg"
-    ]
+      "img/Morral. Maletin buckle leather/3.jpg",
+      "img/Morral. Maletin buckle leather/4.jpg"
+    ],
+    isBag: true,
+    highlight: false
   },
   {
     id: 29,
     name: "Mochila Pikachu Clásico",
     category: "mochilas",
+    categories: ["mochilas"],
     price: 40.00,
     oldPrice: 55.00,
     rating: "4.9 (19 valoraciones)",
     img: "img/Mochila Pikachu Clasico/1.jpg",
     desc: "Backpack mochila clásica Pikachu New Style en nylon de 3 compartimientos, ideal para cuadernos A4, folders y laptop de hasta 15 pulgadas.",
+    shortDesc: "Diseño Pikachu en nylon para laptop de 15 pulgadas.",
     bullets: [
       "Material: Nylon",
       "3 compartimientos",
@@ -823,58 +955,61 @@ const products = [
       "Ideal para cuadernos A4, Folders y laptop de 15 pulg"
     ],
     badge: "Anime",
-    tagColor: "bg-yellow-500/15 text-yellow-700 border-yellow-500/30",
+    tags: ['Laptop 15"', "44x30x15 cm"],
     sizes: [],
     variants: [
       { name: "Azul Denim", img: "img/Mochila Pikachu Clasico/1.jpg", price: 40.00, status: "disponible" }
     ],
-    lookbookImages: [
-      "img/Mochila Pikachu Clasico/2.jpg"
-    
-    ]
+    lookbookImages: ["img/Mochila Pikachu Clasico/2.jpg"],
+    isBag: true,
+    highlight: false
   },
   {
     id: 30,
     name: "Mochila Card",
     category: "mochilas",
+    categories: ["mochilas"],
     price: 55.00,
     oldPrice: 75.00,
     rating: "4.8 (11 valoraciones)",
     img: "img/Mochila Card/1.jpg",
     desc: "Mochila Itabag M Card New Style en nylon y cuero PU de 3 compartimientos con ventana frontal para coleccionables.",
+    shortDesc: "Mochila Itabag con ventana frontal para coleccionables.",
     bullets: [
       "Material: Nylon + Cuero PU",
       "3 compartimientos con ventana frontal Itabag",
       "Medidas: 42x32x13 cm",
-      "Ideal para cuadernos A4, Folders y Tablet de 14\""
+      'Ideal para cuadernos A4, Folders y Tablet de 14"'
     ],
     badge: "Itabag",
-    tagColor: "bg-purple-500/15 text-purple-700 border-purple-500/30",
+    tags: ["42x32x13 cm", 'Tablet 14"'],
     sizes: [],
     variants: [
       { name: "Negro / Naranja", img: "img/Mochila Card/1.jpg", price: 55.00, status: "disponible" }
     ],
-    lookbookImages: [
-      "img/Mochila Card/2.jpg"
-    ]
+    lookbookImages: ["img/Mochila Card/2.jpg"],
+    isBag: true,
+    highlight: false
   },
   {
     id: 31,
     name: "Bolso Cruzado XS",
     category: "bolsos",
+    categories: ["bolsos"],
     price: 60.00,
     oldPrice: 105.00,
     rating: "4.8 (9 valoraciones)",
     img: "img/Boiso cruzado XS/1.jpg",
     desc: "Bolso cruzado XS New Style estilo Mark Fairwhale en cuero PU con 4 compartimientos organizadores y detalles con hebillas.",
+    shortDesc: "Estilo Mark Fairwhale en cuero PU con 4 compartimientos.",
     bullets: [
       "Material: Cuero PU",
       "Estilo: Mark Fairwhale",
       "4 compartimientos",
       "Medidas: 32x26x8 cm (Ideal para cuadernos B5, tablet y celulares)"
     ],
-    badge: "",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    badge: "Nuevo",
+    tags: ["32x26x8 cm", "Cuero PU"],
     sizes: [],
     variants: [
       { name: "Negro / Vino", img: "img/Boiso cruzado XS/1.jpg", price: 60.00, status: "disponible" }
@@ -884,56 +1019,30 @@ const products = [
       "img/Boiso cruzado XS/3.jpg",
       "img/Boiso cruzado XS/4.jpg",
       "img/Boiso cruzado XS/5.jpg"
-    ]
-  },
-  {
-    id: 32,
-    name: "Bag ArmyBOMB",
-    category: "morrales",
-    price: 90.00,
-    oldPrice: 110.00,
-    rating: "4.8 (9 valoraciones)",
-    img: "img/ArmyBomb/6.jpeg",
-    desc: "Bolso cruzado XS New Style estilo Mark Fairwhale en cuero PU con 4 compartimientos organizadores y detalles con hebillas.",
-    bullets: [
-      "Material: Cuero PU",
-      "Estilo: Mark Fairwhale",
-      "4 compartimientos",
-      "Medidas: 32x26x8 cm (Ideal para cuadernos B5, tablet y celulares)"
     ],
-    badge: "",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
-    sizes: [],
-    variants: [
-      { name: "Verde Militar", img: "img/ArmyBomb/1.jpeg", price: 90.00, status: "bajo pedido" },
-      { name: "Negro", img: "img/ArmyBomb/7.jpeg", price: 90.00, status: "bajo pedido" }
-    ],
-    lookbookImages: [
-      "img/ArmyBomb/1.jpeg",
-      "img/ArmyBomb/2.jpeg",    
-      "img/ArmyBomb/4.jpeg",
-      "img/ArmyBomb/7.jpeg",
-      "img/ArmyBomb/8.jpeg"
-    ]
+    isBag: true,
+    highlight: false
   },
   {
     id: 33,
     name: "Bolso Japonés Clásico",
-    category: "carteras",
+    category: "bolsos",
+    categories: ["bolsos"],
     price: 80.00,
     oldPrice: 100.00,
     rating: "4.9 (12 valoraciones)",
     img: "img/Bolso Japones Clasico/1.jpg",
     desc: "Shoulder bag Bolso Japonés modelo clásico en cuero PU de alta calidad con múltiples compartimientos, correa ajustable y gran capacidad para laptop y folders.",
+    shortDesc: 'Cuero PU de alta calidad para laptop 14" y folders.',
     bullets: [
       "Material: Cuero PU de Alta Calidad",
       "Medidas: 39x30x12 cm",
       "Correa ajustable: Longitud máx 140cm / Ancho 4cm",
       "2 compartimientos grandes y 1 pequeño",
-      "Ideal para laptop de 14\", A5/A4, Tablet y Folders"
+      'Ideal para laptop de 14", A5/A4, Tablet y Folders'
     ],
     badge: "Popular",
-    tagColor: "bg-cyan-500/15 text-cyan-700 border-cyan-500/30",
+    tags: ['Laptop 14"', "Cuero PU"],
     sizes: [],
     variants: [
       { name: "Blanco", img: "img/Bolso Japones Clasico/4.jpg", price: 80.00, status: "disponible" },
@@ -944,1573 +1053,826 @@ const products = [
     ],
     lookbookImages: [
       "img/Bolso Japones Clasico/3.jpg",
-      "img/Bolso Japones Clasico/4.jpg",
-      "img/Bolso Japones Clasico/4.jpg",
-      "img/Bolso Japones Clasico/3.jpg"
-    ]
-  },
-  // --- ACCESORIOS ---
-  {
-    id: 101,
-    name: "Cartuchera Haikyuu Modelo 1",
-    category: "accesorios",
-    price: 20.00,
-    oldPrice: 28.00,
-    rating: "4.9 (10 valoraciones)",
-    img: "img/accesorios/2.jpg",
-    desc: "3 compartimientos, Color: Crema / Hueso, Material: Poliéster, estilo Cartuchera Large.",
-    bullets: ["3 compartimientos", "Material: Poliéster", "Medidas: 20cm x 10cm x 5cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Crema / Hueso", img: "img/accesorios/2.jpg", price: 20.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 102,
-    name: "Monedero Panda",
-    category: "accesorios",
-    price: 4.50,
-    oldPrice: 7.00,
-    rating: "4.7 (5 valoraciones)",
-    img: "img/accesorios/46.jpg",
-    desc: "1 compartimiento, material Tela Peluche.",
-    bullets: ["1 compartimiento", "Material: Tela Peluche", "Medidas: 6cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Panda", img: "img/accesorios/46.jpg", price: 4.50, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 103,
-    name: "Monedero Pinguino",
-    category: "accesorios",
-    price: 4.50,
-    oldPrice: 7.00,
-    rating: "4.7 (5 valoraciones)",
-    img: "img/accesorios/6.jpg",
-    desc: "1 compartimiento, material Tela Peluche.",
-    bullets: ["1 compartimiento", "Material: Tela Peluche", "Medidas: 6cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Pingüino", img: "img/accesorios/6.jpg", price: 4.50, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 104,
-    name: "Monedero Simple Totoro",
-    category: "accesorios",
-    price: 4.50,
-    oldPrice: 7.00,
-    rating: "4.8 (6 valoraciones)",
-    img: "img/accesorios/7.jpg",
-    desc: "1 compartimiento, material Tela Peluche.",
-    bullets: ["1 compartimiento", "Material: Tela Peluche", "Medidas: 6cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Totoro Simple", img: "img/accesorios/7.jpg", price: 4.50, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 105,
-    name: "Haikyuu Modelo: 2",
-    category: "accesorios",
-    price: 24.00,
-    oldPrice: 32.00,
-    rating: "4.9 (12 valoraciones)",
-    img: "img/accesorios/1.jpg",
-    desc: "4 compartimientos, color Crema / Hueso, material Poliéster, estilo Cartuchera Large.",
-    bullets: ["4 compartimientos", "Color: Crema / Hueso", "Material: Poliéster", "Medidas: 23cm x 12cm x 6cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Haikyuu 2", img: "img/accesorios/1.jpg", price: 24.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 106,
-    name: "Blue Lock Modelo: 1",
-    category: "accesorios",
-    price: 24.00,
-    oldPrice: 32.00,
-    rating: "4.9 (11 valoraciones)",
-    img: "img/accesorios/3.jpg",
-    desc: "4 compartimientos, color Crema / Hueso, material Poliéster, estilo Cartuchera Large.",
-    bullets: ["4 compartimientos", "Color: Crema / Hueso", "Material: Poliéster", "Medidas: 23cm x 12cm x 6cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Blue Lock 1", img: "img/accesorios/3.jpg", price: 24.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 108,
-    name: "Llavero Mono",
-    category: "accesorios",
-    price: 11.00,
-    oldPrice: 15.00,
-    rating: "4.7 (7 valoraciones)",
-    img: "img/accesorios/9.jpg",
-    desc: "Material Poliéster Peluche, estilo Llavero de mochila.",
-    bullets: ["Material: Poliéster Peluche", "Medidas: 12cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Mono", img: "img/accesorios/9.jpg", price: 11.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 109,
-    name: "Cartuchera Bagre",
-    category: "accesorios",
-    price: 13.00,
-    oldPrice: 18.00,
-    rating: "4.8 (8 valoraciones)",
-    img: "img/accesorios/10.jpg",
-    desc: "1 compartimiento, color azul acero, material Poliéster Peluche, estilo Cartuchera.",
-    bullets: ["1 compartimiento", "Color: Azul acero", "Material: Poliéster Peluche", "Medidas: 19cm x 4cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Bagre", img: "img/accesorios/10.jpg", price: 13.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 110,
-    name: "Cartuchera Pescado",
-    category: "accesorios",
-    price: 13.00,
-    oldPrice: 18.00,
-    rating: "4.8 (9 valoraciones)",
-    img: "img/accesorios/11.jpg",
-    desc: "1 compartimiento, color negro verdoso, material Poliéster Peluche, estilo Cartuchera.",
-    bullets: ["1 compartimiento", "Color: Negro verdoso", "Material: Poliéster Peluche", "Medidas: 26cm x 4cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Pescado", img: "img/accesorios/11.jpg", price: 13.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 111,
-    name: "Cartuchera Shaun, el cordero",
-    category: "accesorios",
-    price: 22.00,
-    oldPrice: 29.00,
-    rating: "4.9 (10 valoraciones)",
-    img: "img/accesorios/5.jpg",
-    desc: "1 compartimiento, color Negro, material Poliéster Peluche, estilo Cartuchera.",
-    bullets: ["1 compartimiento", "Color: Negro", "Material: Poliéster Peluche", "Medidas: 19cm x 4cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Shaun el cordero", img: "img/accesorios/5.jpg", price: 22.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 112,
-    name: "Cartuchera Rilakkuma",
-    category: "accesorios",
-    price: 13.00,
-    oldPrice: 18.00,
-    rating: "4.8 (8 valoraciones)",
-    img: "img/accesorios/12.jpg",
-    desc: "1 compartimiento, color khaki, material Poliéster Peluche, estilo Cartuchera.",
-    bullets: ["1 compartimiento", "Color: Khaki", "Material: Poliéster Peluche", "Medidas: 15cm x 4cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Rilakkuma", img: "img/accesorios/12.jpg", price: 13.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 113,
-    name: "Monedero SIMPLE",
-    category: "accesorios",
-    price: 4.00,
-    oldPrice: 6.00,
-    rating: "4.7 (4 valoraciones)",
-    img: "img/accesorios/13.jpg",
-    desc: "1 compartimiento, color variedad, material Poliéster Peluche, estilo Monedero.",
-    bullets: ["1 compartimiento", "Colores variados", "Material: Poliéster Peluche", "Medidas: 5cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Variado", img: "img/accesorios/13.jpg", price: 4.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 114,
-    name: "Monedero BAGRE",
-    category: "accesorios",
-    price: 7.00,
-    oldPrice: 10.00,
-    rating: "4.8 (6 valoraciones)",
-    img: "img/accesorios/15.jpg",
-    desc: "1 compartimiento, color variedad, material Poliéster Peluche, estilo Monedero.",
-    bullets: ["1 compartimiento", "Colores variados", "Material: Poliéster Peluche", "Medidas: 7cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Variado", img: "img/accesorios/15.jpg", price: 7.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 115,
-    name: "Monedero GATO SIMPLE",
-    category: "accesorios",
-    price: 6.00,
-    oldPrice: 9.00,
-    rating: "4.8 (7 valoraciones)",
-    img: "img/accesorios/14.jpg",
-    desc: "1 compartimiento, color variedad, material Poliéster Peluche, estilo Monedero.",
-    bullets: ["1 compartimiento", "Colores variados", "Material: Poliéster Peluche", "Medidas: 6cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Variado", img: "img/accesorios/14.jpg", price: 6.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 116,
-    name: "Cartuchera Sapo Naruto",
-    category: "accesorios",
-    price: 12.00,
-    oldPrice: 16.00,
-    rating: "4.9 (14 valoraciones)",
-    img: "img/accesorios/16.jpg",
-    desc: "1 compartimiento, color verde, material Poliéster Peluche, estilo Cartuchera.",
-    bullets: ["1 compartimiento", "Color: Verde", "Material: Poliéster Peluche", "Medidas: 12cm x 6cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Verde Sapo", img: "img/accesorios/16.jpg", price: 12.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 117,
-    name: "Llavero HELLO KITTY",
-    category: "accesorios",
-    price: 14.00,
-    oldPrice: 19.00,
-    rating: "4.9 (15 valoraciones)",
-    img: "img/accesorios/17.jpg",
-    desc: "Color Blanco, material Poliéster Peluche, estilo Llavero.",
-    bullets: ["Color: Blanco", "Material: Poliéster Peluche", "Medidas: 12cm x 8cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Blanco", img: "img/accesorios/17.jpg", price: 14.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 118,
-    name: "Llavero Gatito",
-    category: "accesorios",
-    price: 5.00,
-    oldPrice: 8.00,
-    rating: "4.7 (6 valoraciones)",
-    img: "img/accesorios/19.jpg",
-    desc: "Color Blanco, material Poliéster Peluche, estilo Llavero.",
-    bullets: ["Color: Blanco", "Material: Poliéster Peluche", "Medidas: 9cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Blanco", img: "img/accesorios/19.jpg", price: 5.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 119,
-    name: "Llavero Domo kun",
-    category: "accesorios",
-    price: 6.00,
-    oldPrice: 9.00,
-    rating: "4.8 (8 valoraciones)",
-    img: "img/accesorios/20.jpg",
-    desc: "Color Marrón, material Poliéster Peluche, estilo Llavero.",
-    bullets: ["Color: Marrón", "Material: Poliéster Peluche", "Medidas: 9cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Marrón", img: "img/accesorios/20.jpg", price: 6.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 120,
-    name: "Llaverito Rana",
-    category: "accesorios",
-    price: 16.00,
-    oldPrice: 22.00,
-    rating: "4.9 (10 valoraciones)",
-    img: "img/accesorios/21.jpg",
-    desc: "Color verde, material Tela Peluche, estilo Ranita.",
-    bullets: ["Color: Verde", "Material: Tela Peluche", "Medidas: 16cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Verde", img: "img/accesorios/21.jpg", price: 16.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 121,
-    name: "Llaverito ChibiDemon",
-    category: "accesorios",
-    price: 16.00,
-    oldPrice: 22.00,
-    rating: "4.9 (9 valoraciones)",
-    img: "img/accesorios/22.jpg",
-    desc: "Color Blanco, material Tela Peluche, estilo demonio.",
-    bullets: ["Color: Blanco", "Material: Tela Peluche", "Medidas: 12cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Blanco", img: "img/accesorios/22.jpg", price: 16.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 122,
-    name: "Llaverito Pochacco",
-    category: "accesorios",
-    price: 19.00,
-    oldPrice: 25.00,
-    rating: "5.0 (12 valoraciones)",
-    img: "img/accesorios/23.jpg",
-    desc: "Color Blanco, material Tela Peluche.",
-    bullets: ["Color: Blanco", "Material: Tela Peluche", "Medidas: 12cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Blanco", img: "img/accesorios/23.jpg", price: 19.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 123,
-    name: "Llaveros Peluche Totoro",
-    category: "accesorios",
-    price: 13.00,
-    oldPrice: 18.00,
-    rating: "4.9 (18 valoraciones)",
-    img: "img/accesorios/24.jpg",
-    desc: "Color Marrón / Azul / Verde, material Tela Peluche, estilo Llaverito Peluche Totoro.",
-    bullets: ["Material: Tela Peluche", "Medidas: 12cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [
-      { name: "Marrón", img: "img/accesorios/24.jpg", price: 13.00, status: "disponible" },
-      { name: "Azul", img: "img/accesorios/25.jpg", price: 13.00, status: "disponible" },
-      { name: "Verde", img: "img/accesorios/26.jpg", price: 13.00, status: "disponible" }
+      "img/Bolso Japones Clasico/4.jpg"
     ],
-    lookbookImages: []
+    isBag: true,
+    highlight: false
   },
-  {
-    id: 124,
-    name: "Llavero Perla Corazon lazo blanco",
-    category: "accesorios",
-    price: 12.00,
-    oldPrice: 16.00,
-    rating: "4.8 (8 valoraciones)",
-    img: "img/accesorios/27.jpg",
-    desc: "Color Blanco, estilo Llaverito con Lazos.",
-    bullets: ["Color: Blanco", "Estilo: Llaverito con Lazos", "Medidas: 12cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Blanco", img: "img/accesorios/27.jpg", price: 12.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 125,
-    name: "Llavero Nube con Lazo",
-    category: "accesorios",
-    price: 8.00,
-    oldPrice: 12.00,
-    rating: "4.7 (7 valoraciones)",
-    img: "img/accesorios/28.jpg",
-    desc: "Color Rosado, estilo Llaverito con Lazos.",
-    bullets: ["Color: Rosado", "Estilo: Llaverito con Lazos", "Medidas: 9cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Rosado", img: "img/accesorios/28.jpg", price: 8.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 126,
-    name: "Llavero Nube Estrella",
-    category: "accesorios",
-    price: 8.00,
-    oldPrice: 12.00,
-    rating: "4.7 (6 valoraciones)",
-    img: "img/accesorios/29.jpg",
-    desc: "Color Rosado, estilo Llaverito.",
-    bullets: ["Color: Rosado", "Estilo: Llaverito", "Medidas: 12cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Rosado", img: "img/accesorios/29.jpg", price: 8.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 127,
-    name: "Llavero Pompom Corazon",
-    category: "accesorios",
-    price: 6.00,
-    oldPrice: 9.00,
-    rating: "4.7 (5 valoraciones)",
-    img: "img/accesorios/31.jpg",
-    desc: "Color Rosado, estilo Llaverito.",
-    bullets: ["Color: Rosado", "Estilo: Llaverito", "Medidas: 6cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Rosado", img: "img/accesorios/31.jpg", price: 6.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 128,
-    name: "Monedero Abeja",
-    category: "accesorios",
-    price: 8.00,
-    oldPrice: 12.00,
-    rating: "4.8 (8 valoraciones)",
-    img: "img/accesorios/30.jpg",
-    desc: "1 compartimiento, color: Negro, material Poliéster Peluche.",
-    bullets: ["1 compartimiento", "Color: Negro", "Material: Poliéster Peluche", "Medidas: 8cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Negro", img: "img/accesorios/30.jpg", price: 8.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 129,
-    name: "Llavero Pompom negro",
-    category: "accesorios",
-    price: 6.00,
-    oldPrice: 9.00,
-    rating: "4.7 (5 valoraciones)",
-    img: "img/accesorios/32.jpg",
-    desc: "Color Rosado / Negro, estilo Llaverito.",
-    bullets: ["Color: Negro", "Estilo: Llaverito", "Medidas: 8cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Negro", img: "img/accesorios/32.jpg", price: 6.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 130,
-    name: "Llavero Susuwatari",
-    category: "accesorios",
-    price: 4.00,
-    oldPrice: 6.00,
-    rating: "4.9 (12 valoraciones)",
-    img: "img/accesorios/33.jpg",
-    desc: "Material: Tela Peluche.",
-    bullets: ["Material: Tela Peluche", "Medidas: 3cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Negro", img: "img/accesorios/33.jpg", price: 4.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 131,
-    name: "Monedero Llavero Totoro",
-    category: "accesorios",
-    price: 14.00,
-    oldPrice: 19.00,
-    rating: "4.9 (14 valoraciones)",
-    img: "img/accesorios/34.jpg",
-    desc: "1 compartimiento, material Tela Peluche.",
-    bullets: ["1 compartimiento", "Material: Tela Peluche", "Medidas: 20cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Totoro", img: "img/accesorios/34.jpg", price: 14.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 133,
-    name: "Cartuchera Tiburon",
-    category: "accesorios",
-    price: 9.00,
-    oldPrice: 14.00,
-    rating: "4.8 (9 valoraciones)",
-    img: "img/accesorios/35.jpg",
-    desc: "1 compartimiento, material Poliéster, estilo Cartuchera Large.",
-    bullets: ["1 compartimiento", "Material: Poliéster", "Medidas: 23cm x 10cm x 3cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Tiburón", img: "img/accesorios/35.jpg", price: 9.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 134,
-    name: "Cartuchera Pescado Oscuro",
-    category: "accesorios",
-    price: 12.00,
-    oldPrice: 17.00,
-    rating: "4.8 (8 valoraciones)",
-    img: "img/accesorios/36.jpg",
-    desc: "1 compartimiento, material Poliéster, estilo Cartuchera Large.",
-    bullets: ["1 compartimiento", "Material: Poliéster", "Medidas: 23cm x 10cm x 3cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Pescado Oscuro", img: "img/accesorios/36.jpg", price: 12.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 135,
-    name: "Llavero Peluche Oso",
-    category: "accesorios",
-    price: 4.00,
-    oldPrice: 6.00,
-    rating: "4.7 (7 valoraciones)",
-    img: "img/accesorios/37.jpg",
-    desc: "Color Crema / Hueso, material Poliéster, estilo Llaverito, Modelo 1.",
-    bullets: ["Color: Crema / Hueso", "Material: Poliéster", "Medidas: 11cm x 6cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Crema", img: "img/accesorios/37.jpg", price: 4.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 136,
-    name: "Oso con Corbata",
-    category: "accesorios",
-    price: 5.00,
-    oldPrice: 8.00,
-    rating: "4.8 (8 valoraciones)",
-    img: "img/accesorios/38.jpg",
-    desc: "Color Crema / Hueso, material Poliéster, estilo Llaverito.",
-    bullets: ["Color: Crema / Hueso", "Material: Poliéster", "Medidas: 11cm x 6cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Crema", img: "img/accesorios/38.jpg", price: 5.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 137,
-    name: "Llaverito Perlita con Corazon",
-    category: "accesorios",
-    price: 7.00,
-    oldPrice: 10.00,
-    rating: "4.8 (7 valoraciones)",
-    img: "img/accesorios/40.jpg",
-    desc: "Color Crema / Hueso, material Poliéster, estilo Llaverito.",
-    bullets: ["Color: Crema / Hueso", "Material: Poliéster", "Medidas: 12cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Crema", img: "img/accesorios/40.jpg", price: 7.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 138,
-    name: "Lazo de Perlitas",
-    category: "accesorios",
-    price: 9.00,
-    oldPrice: 13.00,
-    rating: "4.9 (9 valoraciones)",
-    img: "img/accesorios/39.jpg",
-    desc: "Color Crema / Hueso, material Poliéster, estilo Llaverito.",
-    bullets: ["Color: Crema / Hueso", "Material: Poliéster", "Medidas: 11cm x 6cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Crema", img: "img/accesorios/39.jpg", price: 9.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 139,
-    name: "Llaverito Estrella",
-    category: "accesorios",
-    price: 5.00,
-    oldPrice: 8.00,
-    rating: "4.7 (6 valoraciones)",
-    img: "img/accesorios/41.jpg",
-    desc: "Color Crema / Hueso, material Poliéster, estilo Llaverito.",
-    bullets: ["Color: Crema / Hueso", "Material: Poliéster", "Medidas: 6cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Crema", img: "img/accesorios/41.jpg", price: 5.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 140,
-    name: "Llaverito Triple Totoro",
-    category: "accesorios",
-    price: 5.00,
-    oldPrice: 8.00,
-    rating: "4.9 (11 valoraciones)",
-    img: "img/accesorios/42.jpg",
-    desc: "Color Crema / Hueso, material Poliéster, estilo Llaverito.",
-    bullets: ["Color: Crema / Hueso", "Material: Poliéster", "Medidas: 23cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Crema", img: "img/accesorios/42.jpg", price: 5.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 141,
-    name: "Peluchito Gato",
-    category: "accesorios",
-    price: 7.00,
-    oldPrice: 10.00,
-    rating: "4.8 (8 valoraciones)",
-    img: "img/accesorios/43.jpg",
-    desc: "Color Crema / Hueso, material Poliéster, estilo Llaverito.",
-    bullets: ["Color: Crema / Hueso", "Material: Poliéster", "Medidas: 10cm x 6cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Crema", img: "img/accesorios/43.jpg", price: 7.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 142,
-    name: "Peluchito Gato Negro",
-    category: "accesorios",
-    price: 7.00,
-    oldPrice: 10.00,
-    rating: "4.8 (8 valoraciones)",
-    img: "img/accesorios/44.jpg",
-    desc: "Color Negro, material Poliéster, estilo Llaverito.",
-    bullets: ["Color: Negro", "Material: Poliéster", "Medidas: 10cm x 6cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Negro", img: "img/accesorios/44.jpg", price: 7.00, status: "disponible" }],
-    lookbookImages: []
-  },
-  {
-    id: 143,
-    name: "Peluchito Gato Blanco",
-    category: "accesorios",
-    price: 5.00,
-    oldPrice: 8.00,
-    rating: "4.7 (6 valoraciones)",
-    img: "img/accesorios/45.jpg",
-    desc: "Color Blanco, material Poliéster, estilo Llaverito.",
-    bullets: ["Color: Blanco", "Material: Poliéster", "Medidas: 8cm x 6cm"],
-    badge: "Accesorios",
-    tagColor: "bg-green-500/15 text-green-700 border-green-500/30",
-    sizes: [],
-    variants: [{ name: "Blanco", img: "img/accesorios/45.jpg", price: 5.00, status: "disponible" }],
-    lookbookImages: []
-  }
+
+  // --- ACCESORIOS ---
+  { id: 101, name: "Cartuchera Haikyuu Modelo 1", category: "accesorios", categories: ["accesorios"], price: 20.00, oldPrice: 28.00, rating: "4.9 (10 valoraciones)", img: "img/accesorios/2.jpg", desc: "3 compartimientos, Color: Crema / Hueso, Material: Poliéster, estilo Cartuchera Large.", shortDesc: "Cartuchera Large con 3 compartimientos.", bullets: ["3 compartimientos", "Material: Poliéster", "Medidas: 20cm x 10cm x 5cm"], badge: "Accesorios", tags: ["20x10x5 cm"], sizes: [], variants: [{ name: "Crema / Hueso", img: "img/accesorios/2.jpg", price: 20.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: true },
+  { id: 102, name: "Monedero Panda", category: "accesorios", categories: ["accesorios"], price: 4.50, oldPrice: 7.00, rating: "4.7 (5 valoraciones)", img: "img/accesorios/46.jpg", desc: "1 compartimiento, material Tela Peluche.", shortDesc: "Monedero de tela peluche (6cm).", bullets: ["1 compartimiento", "Material: Tela Peluche", "Medidas: 6cm"], badge: "Accesorios", tags: ["6cm"], sizes: [], variants: [{ name: "Panda", img: "img/accesorios/46.jpg", price: 4.50, status: "disponible" }], lookbookImages: [], isBag: false, highlight: true },
+  { id: 103, name: "Monedero Pinguino", category: "accesorios", categories: ["accesorios"], price: 4.50, oldPrice: 7.00, rating: "4.7 (5 valoraciones)", img: "img/accesorios/6.jpg", desc: "1 compartimiento, material Tela Peluche.", shortDesc: "Monedero de tela peluche (6cm).", bullets: ["1 compartimiento", "Material: Tela Peluche", "Medidas: 6cm"], badge: "Accesorios", tags: ["6cm"], sizes: [], variants: [{ name: "Pingüino", img: "img/accesorios/6.jpg", price: 4.50, status: "disponible" }], lookbookImages: [], isBag: false, highlight: true },
+  { id: 104, name: "Monedero Simple Totoro", category: "accesorios", categories: ["accesorios"], price: 4.50, oldPrice: 7.00, rating: "4.8 (6 valoraciones)", img: "img/accesorios/7.jpg", desc: "1 compartimiento, material Tela Peluche.", shortDesc: "Monedero Totoro de tela peluche (6cm).", bullets: ["1 compartimiento", "Material: Tela Peluche", "Medidas: 6cm"], badge: "Accesorios", tags: ["6cm"], sizes: [], variants: [{ name: "Totoro Simple", img: "img/accesorios/7.jpg", price: 4.50, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 105, name: "Cartuchera Haikyuu Modelo 2", category: "accesorios", categories: ["accesorios"], price: 24.00, oldPrice: 32.00, rating: "4.9 (12 valoraciones)", img: "img/accesorios/1.jpg", desc: "4 compartimientos, color Crema / Hueso, material Poliéster, estilo Cartuchera Large.", shortDesc: "Cartuchera Large con 4 compartimientos.", bullets: ["4 compartimientos", "Color: Crema / Hueso", "Material: Poliéster", "Medidas: 23cm x 12cm x 6cm"], badge: "Accesorios", tags: ["23x12x6 cm"], sizes: [], variants: [{ name: "Haikyuu 2", img: "img/accesorios/1.jpg", price: 24.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 106, name: "Cartuchera Blue Lock Modelo 1", category: "accesorios", categories: ["accesorios"], price: 24.00, oldPrice: 32.00, rating: "4.9 (11 valoraciones)", img: "img/accesorios/3.jpg", desc: "4 compartimientos, color Crema / Hueso, material Poliéster, estilo Cartuchera Large.", shortDesc: "Cartuchera Large Blue Lock con 4 compartimientos.", bullets: ["4 compartimientos", "Color: Crema / Hueso", "Material: Poliéster", "Medidas: 23cm x 12cm x 6cm"], badge: "Accesorios", tags: ["23x12x6 cm"], sizes: [], variants: [{ name: "Blue Lock 1", img: "img/accesorios/3.jpg", price: 24.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 108, name: "Llavero Mono", category: "accesorios", categories: ["accesorios"], price: 11.00, oldPrice: 15.00, rating: "4.7 (7 valoraciones)", img: "img/accesorios/9.jpg", desc: "Material Poliéster Peluche, estilo Llavero de mochila.", shortDesc: "Llavero de poliéster peluche (12cm).", bullets: ["Material: Poliéster Peluche", "Medidas: 12cm"], badge: "Accesorios", tags: ["12cm"], sizes: [], variants: [{ name: "Mono", img: "img/accesorios/9.jpg", price: 11.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 109, name: "Cartuchera Bagre", category: "accesorios", categories: ["accesorios"], price: 13.00, oldPrice: 18.00, rating: "4.8 (8 valoraciones)", img: "img/accesorios/10.jpg", desc: "1 compartimiento, color azul acero, material Poliéster Peluche, estilo Cartuchera.", shortDesc: "Cartuchera peluche azul acero (19x4cm).", bullets: ["1 compartimiento", "Color: Azul acero", "Material: Poliéster Peluche", "Medidas: 19cm x 4cm"], badge: "Accesorios", tags: ["19x4 cm"], sizes: [], variants: [{ name: "Bagre", img: "img/accesorios/10.jpg", price: 13.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 110, name: "Cartuchera Pescado", category: "accesorios", categories: ["accesorios"], price: 13.00, oldPrice: 18.00, rating: "4.8 (9 valoraciones)", img: "img/accesorios/11.jpg", desc: "1 compartimiento, color negro verdoso, material Poliéster Peluche, estilo Cartuchera.", shortDesc: "Cartuchera peluche pescado (26x4cm).", bullets: ["1 compartimiento", "Color: Negro verdoso", "Material: Poliéster Peluche", "Medidas: 26cm x 4cm"], badge: "Accesorios", tags: ["26x4 cm"], sizes: [], variants: [{ name: "Pescado", img: "img/accesorios/11.jpg", price: 13.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 111, name: "Cartuchera Shaun, el cordero", category: "accesorios", categories: ["accesorios"], price: 22.00, oldPrice: 29.00, rating: "4.9 (10 valoraciones)", img: "img/accesorios/5.jpg", desc: "1 compartimiento, color Negro, material Poliéster Peluche, estilo Cartuchera.", shortDesc: "Cartuchera Shaun el cordero en peluche.", bullets: ["1 compartimiento", "Color: Negro", "Material: Poliéster Peluche", "Medidas: 19cm x 4cm"], badge: "Accesorios", tags: ["19x4 cm"], sizes: [], variants: [{ name: "Shaun el cordero", img: "img/accesorios/5.jpg", price: 22.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 112, name: "Cartuchera Rilakkuma", category: "accesorios", categories: ["accesorios"], price: 13.00, oldPrice: 18.00, rating: "4.8 (8 valoraciones)", img: "img/accesorios/12.jpg", desc: "1 compartimiento, color khaki, material Poliéster Peluche, estilo Cartuchera.", shortDesc: "Cartuchera Rilakkuma en peluche khaki.", bullets: ["1 compartimiento", "Color: Khaki", "Material: Poliéster Peluche", "Medidas: 15cm x 4cm"], badge: "Accesorios", tags: ["15x4 cm"], sizes: [], variants: [{ name: "Rilakkuma", img: "img/accesorios/12.jpg", price: 13.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 113, name: "Monedero SIMPLE", category: "accesorios", categories: ["accesorios"], price: 4.00, oldPrice: 6.00, rating: "4.7 (4 valoraciones)", img: "img/accesorios/13.jpg", desc: "1 compartimiento, color variedad, material Poliéster Peluche, estilo Monedero.", shortDesc: "Monedero peluche simple (5cm).", bullets: ["1 compartimiento", "Colores variados", "Material: Poliéster Peluche", "Medidas: 5cm"], badge: "Accesorios", tags: ["5cm"], sizes: [], variants: [{ name: "Variado", img: "img/accesorios/13.jpg", price: 4.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 114, name: "Monedero BAGRE", category: "accesorios", categories: ["accesorios"], price: 7.00, oldPrice: 10.00, rating: "4.8 (6 valoraciones)", img: "img/accesorios/15.jpg", desc: "1 compartimiento, color variedad, material Poliéster Peluche, estilo Monedero.", shortDesc: "Monedero peluche Bagre (7cm).", bullets: ["1 compartimiento", "Colores variados", "Material: Poliéster Peluche", "Medidas: 7cm"], badge: "Accesorios", tags: ["7cm"], sizes: [], variants: [{ name: "Variado", img: "img/accesorios/15.jpg", price: 7.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 115, name: "Monedero GATO SIMPLE", category: "accesorios", categories: ["accesorios"], price: 6.00, oldPrice: 9.00, rating: "4.8 (7 valoraciones)", img: "img/accesorios/14.jpg", desc: "1 compartimiento, color variedad, material Poliéster Peluche, estilo Monedero.", shortDesc: "Monedero peluche gato simple (6cm).", bullets: ["1 compartimiento", "Colores variados", "Material: Poliéster Peluche", "Medidas: 6cm"], badge: "Accesorios", tags: ["6cm"], sizes: [], variants: [{ name: "Variado", img: "img/accesorios/14.jpg", price: 6.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 116, name: "Cartuchera Sapo Naruto", category: "accesorios", categories: ["accesorios"], price: 12.00, oldPrice: 16.00, rating: "4.9 (14 valoraciones)", img: "img/accesorios/16.jpg", desc: "1 compartimiento, color verde, material Poliéster Peluche, estilo Cartuchera.", shortDesc: "Cartuchera Sapo Naruto en peluche verde.", bullets: ["1 compartimiento", "Color: Verde", "Material: Poliéster Peluche", "Medidas: 12cm x 6cm"], badge: "Accesorios", tags: ["12x6 cm"], sizes: [], variants: [{ name: "Verde Sapo", img: "img/accesorios/16.jpg", price: 12.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 117, name: "Llavero HELLO KITTY", category: "accesorios", categories: ["accesorios"], price: 14.00, oldPrice: 19.00, rating: "4.9 (15 valoraciones)", img: "img/accesorios/17.jpg", desc: "Color Blanco, material Poliéster Peluche, estilo Llavero.", shortDesc: "Llavero Hello Kitty blanco en peluche.", bullets: ["Color: Blanco", "Material: Poliéster Peluche", "Medidas: 12cm x 8cm"], badge: "Accesorios", tags: ["12x8 cm"], sizes: [], variants: [{ name: "Blanco", img: "img/accesorios/17.jpg", price: 14.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 118, name: "Llavero Gatito", category: "accesorios", categories: ["accesorios"], price: 5.00, oldPrice: 8.00, rating: "4.7 (6 valoraciones)", img: "img/accesorios/19.jpg", desc: "Color Blanco, material Poliéster Peluche, estilo Llavero.", shortDesc: "Llavero gatito blanco (9cm).", bullets: ["Color: Blanco", "Material: Poliéster Peluche", "Medidas: 9cm"], badge: "Accesorios", tags: ["9cm"], sizes: [], variants: [{ name: "Blanco", img: "img/accesorios/19.jpg", price: 5.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 119, name: "Llavero Domo kun", category: "accesorios", categories: ["accesorios"], price: 6.00, oldPrice: 9.00, rating: "4.8 (8 valoraciones)", img: "img/accesorios/20.jpg", desc: "Color Marrón, material Poliéster Peluche, estilo Llavero.", shortDesc: "Llavero Domo kun marrón (9cm).", bullets: ["Color: Marrón", "Material: Poliéster Peluche", "Medidas: 9cm"], badge: "Accesorios", tags: ["9cm"], sizes: [], variants: [{ name: "Marrón", img: "img/accesorios/20.jpg", price: 6.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 120, name: "Llaverito Rana", category: "accesorios", categories: ["accesorios"], price: 16.00, oldPrice: 22.00, rating: "4.9 (10 valoraciones)", img: "img/accesorios/21.jpg", desc: "Color verde, material Tela Peluche, estilo Ranita.", shortDesc: "Llaverito ranita verde en tela peluche (16cm).", bullets: ["Color: Verde", "Material: Tela Peluche", "Medidas: 16cm"], badge: "Accesorios", tags: ["16cm"], sizes: [], variants: [{ name: "Verde", img: "img/accesorios/21.jpg", price: 16.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 121, name: "Llaverito ChibiDemon", category: "accesorios", categories: ["accesorios"], price: 16.00, oldPrice: 22.00, rating: "4.9 (9 valoraciones)", img: "img/accesorios/22.jpg", desc: "Color Blanco, material Tela Peluche, estilo demonio.", shortDesc: "Llaverito ChibiDemon blanco (12cm).", bullets: ["Color: Blanco", "Material: Tela Peluche", "Medidas: 12cm"], badge: "Accesorios", tags: ["12cm"], sizes: [], variants: [{ name: "Blanco", img: "img/accesorios/22.jpg", price: 16.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 122, name: "Llaverito Pochacco", category: "accesorios", categories: ["accesorios"], price: 19.00, oldPrice: 25.00, rating: "5.0 (12 valoraciones)", img: "img/accesorios/23.jpg", desc: "Color Blanco, material Tela Peluche.", shortDesc: "Llaverito Pochacco en tela peluche (12cm).", bullets: ["Color: Blanco", "Material: Tela Peluche", "Medidas: 12cm"], badge: "Accesorios", tags: ["12cm"], sizes: [], variants: [{ name: "Blanco", img: "img/accesorios/23.jpg", price: 19.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 123, name: "Llaveros Peluche Totoro", category: "accesorios", categories: ["accesorios"], price: 13.00, oldPrice: 18.00, rating: "4.9 (18 valoraciones)", img: "img/accesorios/24.jpg", desc: "Color Marrón / Azul / Verde, material Tela Peluche, estilo Llaverito Peluche Totoro.", shortDesc: "Llaverito peluche Totoro en 3 colores (12cm).", bullets: ["Material: Tela Peluche", "Medidas: 12cm"], badge: "Accesorios", tags: ["12cm", "3 colores"], sizes: [], variants: [{ name: "Marrón", img: "img/accesorios/24.jpg", price: 13.00, status: "disponible" }, { name: "Azul", img: "img/accesorios/25.jpg", price: 13.00, status: "disponible" }, { name: "Verde", img: "img/accesorios/26.jpg", price: 13.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 124, name: "Llavero Perla Corazon lazo blanco", category: "accesorios", categories: ["accesorios"], price: 12.00, oldPrice: 16.00, rating: "4.8 (8 valoraciones)", img: "img/accesorios/27.jpg", desc: "Color Blanco, estilo Llaverito con Lazos.", shortDesc: "Llaverito perla corazón con lazo blanco.", bullets: ["Color: Blanco", "Estilo: Llaverito con Lazos", "Medidas: 12cm"], badge: "Accesorios", tags: ["12cm"], sizes: [], variants: [{ name: "Blanco", img: "img/accesorios/27.jpg", price: 12.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 125, name: "Llavero Nube con Lazo", category: "accesorios", categories: ["accesorios"], price: 8.00, oldPrice: 12.00, rating: "4.7 (7 valoraciones)", img: "img/accesorios/28.jpg", desc: "Color Rosado, estilo Llaverito con Lazos.", shortDesc: "Llaverito nube con lazo rosado (9cm).", bullets: ["Color: Rosado", "Estilo: Llaverito con Lazos", "Medidas: 9cm"], badge: "Accesorios", tags: ["9cm"], sizes: [], variants: [{ name: "Rosado", img: "img/accesorios/28.jpg", price: 8.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 126, name: "Llavero Nube Estrella", category: "accesorios", categories: ["accesorios"], price: 8.00, oldPrice: 12.00, rating: "4.7 (6 valoraciones)", img: "img/accesorios/29.jpg", desc: "Color Rosado, estilo Llaverito.", shortDesc: "Llaverito nube estrella rosado (12cm).", bullets: ["Color: Rosado", "Estilo: Llaverito", "Medidas: 12cm"], badge: "Accesorios", tags: ["12cm"], sizes: [], variants: [{ name: "Rosado", img: "img/accesorios/29.jpg", price: 8.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 127, name: "Llavero Pompom Corazon", category: "accesorios", categories: ["accesorios"], price: 6.00, oldPrice: 9.00, rating: "4.7 (5 valoraciones)", img: "img/accesorios/31.jpg", desc: "Color Rosado, estilo Llaverito.", shortDesc: "Llaverito pompom corazón rosado (6cm).", bullets: ["Color: Rosado", "Estilo: Llaverito", "Medidas: 6cm"], badge: "Accesorios", tags: ["6cm"], sizes: [], variants: [{ name: "Rosado", img: "img/accesorios/31.jpg", price: 6.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 128, name: "Monedero Abeja", category: "accesorios", categories: ["accesorios"], price: 8.00, oldPrice: 12.00, rating: "4.8 (8 valoraciones)", img: "img/accesorios/30.jpg", desc: "1 compartimiento, color: Negro, material Poliéster Peluche.", shortDesc: "Monedero abeja de peluche negro (8cm).", bullets: ["1 compartimiento", "Color: Negro", "Material: Poliéster Peluche", "Medidas: 8cm"], badge: "Accesorios", tags: ["8cm"], sizes: [], variants: [{ name: "Negro", img: "img/accesorios/30.jpg", price: 8.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 129, name: "Llavero Pompom negro", category: "accesorios", categories: ["accesorios"], price: 6.00, oldPrice: 9.00, rating: "4.7 (5 valoraciones)", img: "img/accesorios/32.jpg", desc: "Color Rosado / Negro, estilo Llaverito.", shortDesc: "Llavero pompom negro (8cm).", bullets: ["Color: Negro", "Estilo: Llaverito", "Medidas: 8cm"], badge: "Accesorios", tags: ["8cm"], sizes: [], variants: [{ name: "Negro", img: "img/accesorios/32.jpg", price: 6.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 130, name: "Llavero Susuwatari", category: "accesorios", categories: ["accesorios"], price: 4.00, oldPrice: 6.00, rating: "4.9 (12 valoraciones)", img: "img/accesorios/33.jpg", desc: "Material: Tela Peluche.", shortDesc: "Llavero Susuwatari en tela peluche (3cm).", bullets: ["Material: Tela Peluche", "Medidas: 3cm"], badge: "Accesorios", tags: ["3cm"], sizes: [], variants: [{ name: "Negro", img: "img/accesorios/33.jpg", price: 4.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 131, name: "Monedero Llavero Totoro", category: "accesorios", categories: ["accesorios"], price: 14.00, oldPrice: 19.00, rating: "4.9 (14 valoraciones)", img: "img/accesorios/34.jpg", desc: "1 compartimiento, material Tela Peluche.", shortDesc: "Monedero llavero Totoro (20cm).", bullets: ["1 compartimiento", "Material: Tela Peluche", "Medidas: 20cm"], badge: "Accesorios", tags: ["20cm"], sizes: [], variants: [{ name: "Totoro", img: "img/accesorios/34.jpg", price: 14.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 133, name: "Cartuchera Tiburon", category: "accesorios", categories: ["accesorios"], price: 9.00, oldPrice: 14.00, rating: "4.8 (9 valoraciones)", img: "img/accesorios/35.jpg", desc: "1 compartimiento, material Poliéster, estilo Cartuchera Large.", shortDesc: "Cartuchera Tiburón de poliéster (23x10x3cm).", bullets: ["1 compartimiento", "Material: Poliéster", "Medidas: 23cm x 10cm x 3cm"], badge: "Accesorios", tags: ["23x10x3 cm"], sizes: [], variants: [{ name: "Tiburón", img: "img/accesorios/35.jpg", price: 9.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 134, name: "Cartuchera Pescado Oscuro", category: "accesorios", categories: ["accesorios"], price: 12.00, oldPrice: 17.00, rating: "4.8 (8 valoraciones)", img: "img/accesorios/36.jpg", desc: "1 compartimiento, material Poliéster, estilo Cartuchera Large.", shortDesc: "Cartuchera pescado oscuro (23x10x3cm).", bullets: ["1 compartimiento", "Material: Poliéster", "Medidas: 23cm x 10cm x 3cm"], badge: "Accesorios", tags: ["23x10x3 cm"], sizes: [], variants: [{ name: "Pescado Oscuro", img: "img/accesorios/36.jpg", price: 12.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 135, name: "Llavero Peluche Oso", category: "accesorios", categories: ["accesorios"], price: 4.00, oldPrice: 6.00, rating: "4.7 (7 valoraciones)", img: "img/accesorios/37.jpg", desc: "Color Crema / Hueso, material Poliéster, estilo Llaverito, Modelo 1.", shortDesc: "Llavero peluche oso crema (11x6cm).", bullets: ["Color: Crema / Hueso", "Material: Poliéster", "Medidas: 11cm x 6cm"], badge: "Accesorios", tags: ["11x6 cm"], sizes: [], variants: [{ name: "Crema", img: "img/accesorios/37.jpg", price: 4.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 136, name: "Oso con Corbata", category: "accesorios", categories: ["accesorios"], price: 5.00, oldPrice: 8.00, rating: "4.8 (8 valoraciones)", img: "img/accesorios/38.jpg", desc: "Color Crema / Hueso, material Poliéster, estilo Llaverito.", shortDesc: "Llavero oso con corbata (11x6cm).", bullets: ["Color: Crema / Hueso", "Material: Poliéster", "Medidas: 11cm x 6cm"], badge: "Accesorios", tags: ["11x6 cm"], sizes: [], variants: [{ name: "Crema", img: "img/accesorios/38.jpg", price: 5.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 137, name: "Llaverito Perlita con Corazon", category: "accesorios", categories: ["accesorios"], price: 7.00, oldPrice: 10.00, rating: "4.8 (7 valoraciones)", img: "img/accesorios/40.jpg", desc: "Color Crema / Hueso, material Poliéster, estilo Llaverito.", shortDesc: "Llaverito perlita con corazón (12cm).", bullets: ["Color: Crema / Hueso", "Material: Poliéster", "Medidas: 12cm"], badge: "Accesorios", tags: ["12cm"], sizes: [], variants: [{ name: "Crema", img: "img/accesorios/40.jpg", price: 7.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 138, name: "Lazo de Perlitas", category: "accesorios", categories: ["accesorios"], price: 9.00, oldPrice: 13.00, rating: "4.9 (9 valoraciones)", img: "img/accesorios/39.jpg", desc: "Color Crema / Hueso, material Poliéster, estilo Llaverito.", shortDesc: "Llavero lazo de perlitas (11x6cm).", bullets: ["Color: Crema / Hueso", "Material: Poliéster", "Medidas: 11cm x 6cm"], badge: "Accesorios", tags: ["11x6 cm"], sizes: [], variants: [{ name: "Crema", img: "img/accesorios/39.jpg", price: 9.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 139, name: "Llaverito Estrella", category: "accesorios", categories: ["accesorios"], price: 5.00, oldPrice: 8.00, rating: "4.7 (6 valoraciones)", img: "img/accesorios/41.jpg", desc: "Color Crema / Hueso, material Poliéster, estilo Llaverito.", shortDesc: "Llaverito estrella crema (6cm).", bullets: ["Color: Crema / Hueso", "Material: Poliéster", "Medidas: 6cm"], badge: "Accesorios", tags: ["6cm"], sizes: [], variants: [{ name: "Crema", img: "img/accesorios/41.jpg", price: 5.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 140, name: "Llaverito Triple Totoro", category: "accesorios", categories: ["accesorios"], price: 5.00, oldPrice: 8.00, rating: "4.9 (11 valoraciones)", img: "img/accesorios/42.jpg", desc: "Color Crema / Hueso, material Poliéster, estilo Llaverito.", shortDesc: "Llaverito triple Totoro (23cm).", bullets: ["Color: Crema / Hueso", "Material: Poliéster", "Medidas: 23cm"], badge: "Accesorios", tags: ["23cm"], sizes: [], variants: [{ name: "Crema", img: "img/accesorios/42.jpg", price: 5.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 141, name: "Peluchito Gato", category: "accesorios", categories: ["accesorios"], price: 7.00, oldPrice: 10.00, rating: "4.8 (8 valoraciones)", img: "img/accesorios/43.jpg", desc: "Color Crema / Hueso, material Poliéster, estilo Llaverito.", shortDesc: "Peluchito gato crema (10x6cm).", bullets: ["Color: Crema / Hueso", "Material: Poliéster", "Medidas: 10cm x 6cm"], badge: "Accesorios", tags: ["10x6 cm"], sizes: [], variants: [{ name: "Crema", img: "img/accesorios/43.jpg", price: 7.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 142, name: "Peluchito Gato Negro", category: "accesorios", categories: ["accesorios"], price: 7.00, oldPrice: 10.00, rating: "4.8 (8 valoraciones)", img: "img/accesorios/44.jpg", desc: "Color Negro, material Poliéster, estilo Llaverito.", shortDesc: "Peluchito gato negro (10x6cm).", bullets: ["Color: Negro", "Material: Poliéster", "Medidas: 10cm x 6cm"], badge: "Accesorios", tags: ["10x6 cm"], sizes: [], variants: [{ name: "Negro", img: "img/accesorios/44.jpg", price: 7.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false },
+  { id: 143, name: "Peluchito Gato Blanco", category: "accesorios", categories: ["accesorios"], price: 5.00, oldPrice: 8.00, rating: "4.7 (6 valoraciones)", img: "img/accesorios/45.jpg", desc: "Color Blanco, material Poliéster, estilo Llaverito.", shortDesc: "Peluchito gato blanco (8x6cm).", bullets: ["Color: Blanco", "Material: Poliéster", "Medidas: 8cm x 6cm"], badge: "Accesorios", tags: ["8x6 cm"], sizes: [], variants: [{ name: "Blanco", img: "img/accesorios/45.jpg", price: 5.00, status: "disponible" }], lookbookImages: [], isBag: false, highlight: false }
 ];
 
-let cart = JSON.parse(localStorage.getItem('milenio_cart')) || [];
-let currentSlideIdx = 0;
-let currentShippingType = 'domicilio';
-let pinConfig = { title: 'Pin Retro Vintage #01', img: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=400&q=80', qty: 1 };
-let selectedModalProduct = null;
-let currentSelectedVariant = null;
-let currentSelectedSize = 'única';
-let currentModalQty = 1;
-let currentModalPrice = 89.00;
-
-const presetPins = [
-  { title: 'Pin Retro Y2K Star', img: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=400&q=80' },
-  { title: 'Pin Skull Streetwear', img: 'https://images.unsplash.com/photo-1543852766-1cf662469987?auto=format&fit=crop&w=400&q=80' },
-  { title: 'Pin Dusk Sunset', img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=400&q=80' },
-  { title: 'Pin Vintage Logo MV', img: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=400&q=80' },
-  { title: 'Pin Cyberpunk Neon', img: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=400&q=80' },
-  { title: 'Pin Abstract Art', img: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=400&q=80' },
-  { title: 'Pin Rose Gold Dusk', img: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=400&q=80' },
-  { title: 'Pin Skate Culture', img: 'https://images.unsplash.com/photo-1547447134-cd3f5c716bb3?auto=format&fit=crop&w=400&q=80' }
+const CAPACITY_TESTS = [
+  { text: 'Entra cómodo una laptop de 13" a 14" (con funda delgada) en el compartimento principal.' },
+  { text: 'Entran 3 a 4 cuadernos A4 o un archivador de palanca sin doblar las esquinas.' },
+  { text: 'Bolsillo lateral o interno profundo para tomatodo o termo de hasta 750ml bien sujeto.' }
 ];
 
-const estacionesLinea1 = [
-  "Bayóvar", "Pirámide del Sol", "Los Jardines", "Santa Rosa", "San Carlos", 
-  "San Martín", "La Cultura", "Arriola", "Gamarra", "El Ángel", "Presbítero Maestro", 
-  "Miguel Grau", "Cultura", "San Borja Sur", "Angamos", "Cabitos", "Ayacucho", 
-  "San Juan", "Atocongo", "Jabalí", "Pumacahua", "Villa María", "Parque Industrial", "Villa El Salvador"
-];
-const estacionesMetropolitano = [
-  "Naranjal", "Izaguirre", "Palmeras", "Los Alisos", "Dominicos", "Universitaria", 
-  "Tomás Valle", "El Milagro", "Honduras", "Caquetá", "Dos de Mayo", "Central", 
-  "Estadio Nacional", "México", "Canadá", "Arriola", "Javier Prado", "Angamos", 
-  "Ricardo Palma", "Benavides", "28 de Julio", "Plaza de Flores", "Balta", "Bulevar", "Matellini"
+// Galería de pines preestablecidos
+const PRESET_PINS = [
+  { id: "p1", title: "Pin Retro Vintage #01", img: "img/accesorios/24.jpg" },
+  { id: "p2", title: "Pin Wave Sunset #02", img: "img/accesorios/25.jpg" },
+  { id: "p3", title: "Pin Urban Tokyo #03", img: "img/accesorios/26.jpg" },
+  { id: "p4", title: "Pin Cyber Star #04", img: "img/accesorios/33.jpg" },
+  { id: "p5", title: "Pin Coffee Club #05", img: "img/accesorios/41.jpg" },
+  { id: "p6", title: "Pin Canvas Vibe #06", img: "img/accesorios/42.jpg" },
+  { id: "p7", title: "Pin Explorer #07", img: "img/accesorios/43.jpg" },
+  { id: "p8", title: "Pin Midnight #08", img: "img/accesorios/44.jpg" }
 ];
 
-window.addEventListener('keydown', function(event) {
-  if (event.key === 'Escape') {
-    closeProductModal();
-    closeProductZoom();
-    closePinZoomModal();
-    closePolicyModal();
-    closeClaimsModal();
-    const cartDrawer = document.getElementById('cart-drawer');
-    if (cartDrawer && !cartDrawer.classList.contains('hidden')) {
-      toggleCart();
-    }
-  }
-});
-
-const policyData = {
-  privacy: {
-    title: "Políticas de Privacidad",
-    content: `
-      <p>En <strong>Milenio Vintage</strong> (marca Dusk), protegemos estrictamente sus datos personales conforme a la Ley N° 29733 de Protección de Datos Personales.</p>
-      <p><strong>1. Información recopilada:</strong> Recopilamos nombre, número de teléfono, dirección de envío y correo electrónico únicamente con el propósito de procesar y despachar sus pedidos.</p>
-      <p><strong>2. Uso y confidencialidad:</strong> Sus datos son compartidos únicamente con nuestros operadores logísticos autorizados (Olva Courier, Shalom, Marvisur) para garantizar la entrega puntual.</p>
-      <p><strong>3. Seguridad:</strong> Implementamos medidas técnicas para resguardar su información frente a accesos no autorizados.</p>
-    `
-  },
-  shipping: {
-    title: "Políticas de Envío",
-    content: `
-      <p><strong>1. Tiempos de entrega:</strong> En Lima Metropolitana, los envíos a domicilio o estaciones de Lima Metro / Metropolitano se realizan en un plazo de 2 a 4 días hábiles tras la confirmación del pago.</p>
-      <p><strong>2. Envíos a Provincia:</strong> Se despachan a través de agencias de confianza (Shalom, Olva Courier, Marvisur, Civa) con guía de seguimiento facilitada vía WhatsApp.</p>
-      <p><strong>3. Costos:</strong> Los costos varían según el destino y el método seleccionado al finalizar la compra.</p>
-    `
-  },
-  returns: {
-    title: "Políticas de Cambios y Devoluciones",
-    content: `
-      <p><strong>1. Plazo y condiciones:</strong> No realizamos devoluciones en dinero. Se aceptan cambios dentro de los <strong>24 horas</strong> posteriores a la recepción únicamente por errores en el pedido o defectos de fabricación demostrables con foto o video.</p>
-      <p><strong>2. Estado del producto:</strong> El artículo debe conservar sus etiquetas originales, embalaje y sin uso previo.</p>
-    `
-  }
+// Estaciones oficiales para envío en Lima
+const ESTACIONES_TRANSPORTE = {
+  "Tren Eléctrico (Línea 1)": [
+    "Bayóvar", "Santa Rosa", "San Martín", "San Carlos", "Los Postes",
+    "Los Jardines", "Pirámide del Sol", "Caja de Agua", "Presbítero Maestro",
+    "El Ángel", "Miguel Grau", "Gamarra", "Arriola", "La Cultura",
+    "San Borja Sur", "Angamos", "Cabitos", "Ayacucho", "Jorge Chávez",
+    "Atocongo", "San Juan", "María Auxiliadora", "Villa María",
+    "Pumacahua", "Parque Industrial", "Villa El Salvador"
+  ],
+  "Metropolitano": [
+    "Naranjal", "Izaguirre", "Pacífico", "Independencia", "Los Jazmines",
+    "Tomás Valle", "El Milagro", "Honorio Delgado", "UNI", "Parque del Trabajo",
+    "Caquetá", "Ramón Castilla", "Tacna", "Jirón de la Unión", "Colmena",
+    "Dos de Mayo", "Quilca", "España", "Estación Central", "Estadio Nacional",
+    "México", "Canadá", "Javier Prado", "Canaval y Moreyra", "Aramburú",
+    "Domingo Orué", "Angamos", "Ricardo Palma", "Benavides", "28 de Julio",
+    "Plaza de Flores", "Balta", "Bulevar", "Estadio Unión", "Escuela Militar",
+    "Terán", "Rosario de Villa", "Matellini"
+  ]
 };
 
-function openPolicy(type) {
-  const policy = policyData[type];
-  if (!policy) return;
-  document.getElementById('policy-modal-title').textContent = policy.title;
-  document.getElementById('policy-modal-body').innerHTML = policy.content;
-  document.getElementById('policy-modal').classList.remove('hidden');
-}
-function closePolicyModal() {
-  document.getElementById('policy-modal').classList.add('hidden');
-}
-function openClaimsModal() {
-  document.getElementById('claims-modal').classList.remove('hidden');
-}
-function closeClaimsModal() {
-  document.getElementById('claims-modal').classList.add('hidden');
-}
-function submitClaimWhatsApp() {
-  const nombre = document.getElementById('claim-nombre').value;
-  const dni = document.getElementById('claim-dni').value;
-  const tel = document.getElementById('claim-tel').value;
-  const email = document.getElementById('claim-email').value;
-  const tipo = document.getElementById('claim-tipo').value;
-  const pedido = document.getElementById('claim-pedido').value || 'N/A';
-  const detalle = document.getElementById('claim-detalle').value;
+// Tarifas base de Agencias Courier
+const COURIER_COSTS = {
+  "Shalom": 12.00,
+  "Olva Courier": 10.00,
+  "Marvisur": 16.00,
+  "Agencia Terrestre Terminal": 16.00
+};
 
-  let msg = `[LIBRO DE RECLAMACIONES VIRTUAL - LEY N° 29571]\n\n`;
-  msg += `*Nombre:* ${nombre}\n`;
-  msg += `*DNI/CE:* ${dni}\n`;
-  msg += `*Teléfono:* ${tel}\n`;
-  msg += `*Correo:* ${email}\n`;
-  msg += `*Tipo:* ${tipo}\n`;
-  msg += `*Pedido:* ${pedido}\n`;
-  msg += `*Detalle:* ${detalle}\n\n`;
-  msg += `Solicito atención y respuesta en el plazo legal establecido (2 días hábiles).`;
+// Estado global
+let cart = [];
+let currentSlide = 0;
+let shippingType = "domicilio";
+let shippingCost = 10.00;
+let activeProduct = null;
+let modalQty = 1;
+let modalSelectedColor = null;
+let modalSelectedSize = null;
+let pinQty = 1;
+let selectedPin = PRESET_PINS[0];
+let zoomPinCandidate = null;
 
-  window.open(`https://wa.me/51926412894?text=${encodeURIComponent(msg)}`, '_blank');
-  closeClaimsModal();
+// Utilitario Toast
+function showToast(msg, type = "info") {
+  const container = document.getElementById("toast-container");
+  const toast = document.createElement("div");
+  const colors = {
+    success: "bg-emerald-600 text-white",
+    info: "bg-slate-900 text-white",
+    purple: "bg-purple-600 text-white"
+  };
+  toast.className = `${colors[type] || colors.info} px-4 py-2.5 rounded-2xl shadow-2xl text-xs font-bold flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-2`;
+  toast.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${msg}`;
+  container.appendChild(toast);
+  requestAnimationFrame(() => toast.classList.remove("opacity-0", "translate-y-2"));
+  setTimeout(() => {
+    toast.classList.add("opacity-0", "translate-y-2");
+    setTimeout(() => toast.remove(), 300);
+  }, 2600);
 }
 
-function goToSlide(idx) {
-  currentSlideIdx = idx;
-  const slides = document.querySelectorAll('.onboarding-slide');
-  const dots = document.querySelectorAll('#onboarding-dots button');
-  const prevBtn = document.getElementById('prev-btn');
-  const nextBtn = document.getElementById('next-btn');
-  
-  slides.forEach((slide, i) => {
-    if (i === idx) {
-      slide.classList.remove('hidden');
-      setTimeout(() => {
-        slide.classList.remove('opacity-0', 'translate-x-10');
-        slide.classList.add('opacity-100', 'translate-x-0');
-      }, 50);
+// ONBOARDING
+function updateOnboardingUI() {
+  const slides = document.querySelectorAll(".onboarding-slide");
+  const dots = document.querySelectorAll("#onboarding-dots button");
+  slides.forEach((s, i) => {
+    if (i === currentSlide) {
+      s.classList.remove("hidden", "opacity-0", "translate-x-10");
+      s.classList.add("opacity-100", "translate-x-0");
     } else {
-      slide.classList.add('opacity-0', 'translate-x-10');
-      setTimeout(() => slide.classList.add('hidden'), 300);
+      s.classList.add("hidden", "opacity-0", "translate-x-10");
+      s.classList.remove("opacity-100", "translate-x-0");
     }
   });
-  
-  dots.forEach((dot, i) => {
-    dot.className = (i === idx) ? "w-6 sm:w-8 h-2 rounded-full bg-cyan-500 transition-all cursor-pointer shadow-sm" : "w-2 h-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all cursor-pointer";
+  dots.forEach((d, i) => {
+    d.className = i === currentSlide
+      ? "w-8 h-2 rounded-full bg-cyan-500 transition-all cursor-pointer shadow-sm"
+      : "w-2 h-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all cursor-pointer";
   });
-  
-  if (idx === 0) prevBtn.classList.add('hidden'); else prevBtn.classList.remove('hidden');
-  if (idx === 2) nextBtn.innerHTML = '¡Empezar! <i class="fa-solid fa-check ml-1"></i>';
-  else nextBtn.innerHTML = 'Siguiente <i class="fa-solid fa-arrow-right ml-1"></i>';
+  document.getElementById("prev-btn").classList.toggle("hidden", currentSlide === 0);
+  document.getElementById("next-btn").innerHTML = currentSlide === 2
+    ? 'Empezar <i class="fa-solid fa-check"></i>'
+    : 'Siguiente <i class="fa-solid fa-arrow-right"></i>';
 }
+
 function nextSlide() {
-  if (currentSlideIdx < 2) goToSlide(currentSlideIdx + 1);
+  if (currentSlide < 2) { currentSlide++; updateOnboardingUI(); }
   else closeOnboarding();
 }
-function prevSlide() {
-  if (currentSlideIdx > 0) goToSlide(currentSlideIdx - 1);
+function prevSlide() { if (currentSlide > 0) { currentSlide--; updateOnboardingUI(); } }
+function goToSlide(idx) { currentSlide = idx; updateOnboardingUI(); }
+function closeOnboarding() { document.getElementById("onboarding-modal").classList.add("hidden"); }
+
+// NAVEGACIÓN DE VISTAS
+function switchTab(target) {
+  document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
+  const view = document.getElementById(`view-${target}`);
+  if (view) view.classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (target === "checkout") renderCheckoutSummary();
+  if (target === "pines") updatePinPriceUI();
 }
-function closeOnboarding() {
-  const modal = document.getElementById('onboarding-modal');
-  modal.classList.add('opacity-0', 'scale-95');
-  setTimeout(() => modal.remove(), 400);
-}
-function switchTab(tabId) {
-  document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
-  const target = document.getElementById('view-' + tabId);
-  if (target) target.classList.remove('hidden');
-  
-  document.querySelectorAll('.nav-link').forEach(btn => {
-    const isBox = btn.dataset.target === 'box';
-    const isPreventa = btn.dataset.target === 'preventa';
-    if (btn.dataset.target === tabId) {
-      if (isBox) btn.className = "nav-link px-3.5 py-2 rounded-xl transition text-emerald-700 bg-emerald-500/25 border border-emerald-500 font-extrabold shadow-md cursor-pointer";
-      else if (isPreventa) btn.className = "nav-link px-3.5 py-2 rounded-xl transition text-amber-700 bg-amber-500/25 border border-amber-500 font-extrabold shadow-md cursor-pointer";
-      else btn.className = "nav-link px-3.5 py-2 rounded-xl transition text-cyan-700 bg-cyan-500/15 font-semibold cursor-pointer border border-cyan-500/30";
-    } else {
-      if (isBox) btn.className = "nav-link px-3.5 py-2 rounded-xl transition text-emerald-700 bg-gradient-to-r from-emerald-500/15 to-teal-500/15 border border-emerald-500/40 font-bold shadow-sm animate-pulse-badge flex items-center gap-1.5 cursor-pointer";
-      else if (isPreventa) btn.className = "nav-link px-3.5 py-2 rounded-xl transition text-amber-700 bg-gradient-to-r from-amber-500/15 to-orange-500/15 border border-amber-500/40 font-bold shadow-sm animate-pulse-badge flex items-center gap-1.5 cursor-pointer";
-      else btn.className = "nav-link px-3.5 py-2 rounded-xl transition text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer";
-    }
-  });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+
 function toggleMobileMenu() {
-  document.getElementById('mobile-menu').classList.toggle('hidden');
+  document.getElementById("mobile-menu").classList.toggle("hidden");
 }
-function renderApp() {
-  const highlightSections = [
-    { sec: 'morrales', title: 'Morrales Artesanales', color: 'border-cyan-500/40 bg-gradient-to-br from-cyan-50 to-white' },
-    { sec: 'mochilas', title: 'Mochilas Urbanas', color: 'border-blue-500/40 bg-gradient-to-br from-blue-50 to-white' },
-    { sec: 'bolsos', title: 'Bolsos y Carteras', color: 'border-purple-500/40 bg-gradient-to-br from-purple-50 to-white' }
-  ];
-  
-  document.getElementById('highlights-grid').innerHTML = highlightSections.map(item => {
-    const prod = products.find(p => p.category === item.sec);
-    if (!prod) return '';
-    return `
-      <div class="glass-card rounded-2xl sm:rounded-3xl p-2 sm:p-6 border ${item.color} card-3d flex flex-col justify-between space-y-2 sm:space-y-4 bg-white/90">
-        <div class="space-y-1.5 sm:space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="px-1.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[8px] sm:text-xs font-bold bg-slate-100 text-slate-700 truncate">${item.title}</span>
-          </div>
-          <div onclick="openProductModal(${prod.id})" class="w-full rounded-xl sm:rounded-2xl overflow-hidden glass-card p-1 sm:p-2 border border-slate-200 bg-slate-50 card-3d cursor-pointer">
-            <img src="${prod.img}" alt="${prod.name}" class="aspect-square-custom rounded-lg sm:rounded-xl hover:scale-105 transition duration-300">
-          </div>
-          <h3 class="text-[11px] sm:text-lg font-bold font-display text-slate-900 line-clamp-1">${prod.name}</h3>
-          <p class="text-slate-600 text-[9px] sm:text-xs line-clamp-2">${prod.desc}</p>
+
+// TARJETA DE PRODUCTO REUTILIZABLE
+function createProductCard(p, compact = false) {
+  const dots = (p.variants || []).slice(0, 4).map(v =>
+    `<span class="w-2.5 h-2.5 rounded-full border border-slate-300 inline-block" style="background-color:${getColorHex(v.name)};" title="${v.name}"></span>`
+  ).join("");
+  const tags = (p.tags || []).map(t =>
+    `<span class="px-1.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[9px] sm:text-[10px] font-semibold text-slate-600">${t}</span>`
+  ).join("");
+  const badgeHtml = p.badge
+    ? `<span class="absolute top-1.5 left-1.5 z-10 bg-slate-900/80 text-white text-[8px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full">${p.badge}</span>`
+    : "";
+  return `
+    <div onclick="openProductModal(${p.id})" class="glass-card rounded-2xl p-2 sm:p-3 border border-slate-200/80 bg-white/95 flex flex-col justify-between cursor-pointer card-3d group">
+      <div>
+        <div class="relative rounded-xl overflow-hidden bg-slate-100 mb-2">
+          ${badgeHtml}
+          <img src="${p.img}" alt="${p.name}" class="aspect-square-custom group-hover:scale-105 transition duration-500">
         </div>
-        <div class="flex items-center justify-between pt-2 sm:pt-4 border-t border-slate-200">
-          <span class="text-[11px] sm:text-lg font-extrabold text-cyan-600 font-display">S/ ${prod.price.toFixed(2)}</span>
-          <div class="flex gap-1 sm:gap-2">
-            <button onclick="openProductModal(${prod.id})" class="p-1 sm:p-2.5 rounded-xl glass-card text-slate-700 hover:text-slate-900 border border-slate-300 cursor-pointer card-3d"><i class="fa-solid fa-eye text-[10px] sm:text-sm"></i></button>
-            <button onclick="addToCart(${prod.id})" class="px-2 py-1.5 sm:px-4 sm:py-2.5 rounded-xl bg-cyan-600 text-white font-bold text-[10px] sm:text-xs hover:bg-cyan-500 transition flex items-center gap-1 cursor-pointer card-3d"><i class="fa-solid fa-cart-plus"></i> <span class="hidden sm:inline">Añadir</span></button>
-          </div>
-        </div>
+        <h3 class="font-display font-bold text-slate-900 text-[10px] sm:text-sm leading-tight line-clamp-1">${p.name}</h3>
+        <p class="text-[9px] sm:text-[11px] text-slate-500 mt-1 line-clamp-2 hidden sm:block">${p.shortDesc || p.desc}</p>
+        ${compact ? "" : `<div class="hidden sm:flex flex-wrap gap-1 mt-2">${tags}</div>`}
       </div>
-    `;
-  }).join('');
-  
-  renderCatalogGrid(products);
-  renderSpecialSubSections();
-  renderPinsGrid();
-  updatePinPricingUI();
-}
-function renderCatalogGrid(list) {
-  document.getElementById('products-container').innerHTML = list.map(prod => `
-    <div class="glass-card rounded-2xl p-2 sm:p-4 border border-slate-200 card-3d flex flex-col justify-between space-y-2 sm:space-y-3 bg-white/90">
-      <div class="space-y-1.5 sm:space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[8px] sm:text-[10px] font-bold uppercase tracking-wider ${prod.tagColor}">${prod.badge}</span>
-        </div>
-        <div onclick="openProductModal(${prod.id})" class="w-full rounded-xl overflow-hidden glass-card p-1 border border-slate-200 bg-slate-50 card-3d cursor-pointer">
-          <img src="${prod.img}" alt="${prod.name}" class="aspect-square-custom rounded-lg hover:scale-105 transition duration-300">
-        </div>
-        <h3 class="text-[11px] sm:text-base font-bold font-display text-slate-900 line-clamp-1">${prod.name}</h3>
-        <p class="text-slate-600 text-[10px] sm:text-xs line-clamp-2">${prod.desc}</p>
-      </div>
-      <div class="flex items-center justify-between pt-2 sm:pt-3 border-t border-slate-200">
-        <span class="text-[11px] sm:text-base font-extrabold text-cyan-600 font-display">S/ ${prod.price.toFixed(2)}</span>
-        <div class="flex gap-1">
-          <button onclick="openProductModal(${prod.id})" class="p-1 sm:p-2 rounded-xl glass-card text-slate-700 hover:text-slate-900 border border-slate-300 cursor-pointer card-3d"><i class="fa-solid fa-eye text-[10px] sm:text-xs"></i></button>
-          <button onclick="addToCart(${prod.id})" class="px-2 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-cyan-600 text-white font-bold text-[10px] sm:text-xs hover:bg-cyan-500 transition cursor-pointer card-3d"><i class="fa-solid fa-cart-plus"></i></button>
-        </div>
+      <div class="pt-2 mt-2 border-t border-slate-100 flex items-center justify-between gap-1">
+        <span class="font-display font-extrabold text-cyan-600 text-[11px] sm:text-sm">S/ ${p.price.toFixed(2)}</span>
+        <div class="hidden sm:flex items-center gap-1">${dots}</div>
       </div>
     </div>
-  `).join('');
+  `;
 }
-function filterCatalog(category) {
-  document.querySelectorAll('.cat-tab').forEach(btn => {
-    const isBox = btn.textContent.includes('Box Especial');
-    const isPreventa = btn.textContent.includes('Preventa');
-    const isTarget = (category === 'todos' && btn.textContent.toLowerCase().includes('todos')) || btn.textContent.toLowerCase().includes(category);
-    if (isTarget) {
-      if (isBox) btn.className = "cat-tab px-4.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-700 text-white shadow-lg transition shrink-0 cursor-pointer card-3d";
-      else if (isPreventa) btn.className = "cat-tab px-4.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-700 text-white shadow-lg transition shrink-0 cursor-pointer card-3d";
-      else btn.className = "cat-tab px-4.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white transition shrink-0 cursor-pointer card-3d";
-    } else {
-      if (isBox) btn.className = "cat-tab px-4.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg shadow-emerald-600/30 animate-pulse-badge transition shrink-0 flex items-center gap-1.5 cursor-pointer card-3d";
-      else if (isPreventa) btn.className = "cat-tab px-4.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-lg shadow-amber-600/30 animate-pulse-badge transition shrink-0 flex items-center gap-1.5 cursor-pointer card-3d";
-      else btn.className = "cat-tab px-4.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 hover:text-slate-900 transition shrink-0 cursor-pointer card-3d";
-    }
-  });
-  if (category === 'todos') renderCatalogGrid(products);
-  else renderCatalogGrid(products.filter(p => p.category === category));
-}
-function renderSpecialSubSections() {
-  document.getElementById('box-container').innerHTML = products.filter(p => p.category === 'box').map(prod => `
-    <div class="glass-card rounded-3xl p-4 sm:p-5 border-2 border-emerald-500/40 card-3d flex flex-col justify-between space-y-3 sm:space-y-4 bg-white/90 hover:border-emerald-500 transition shadow-lg">
-      <div class="space-y-2.5 sm:space-y-3">
-        <div onclick="openProductModal(${prod.id})" class="w-full rounded-2xl overflow-hidden glass-card p-1.5 sm:p-2 border border-emerald-200 bg-emerald-50/50 card-3d cursor-pointer">
-          <img src="${prod.img}" alt="${prod.name}" class="aspect-square-custom rounded-xl">
-        </div>
-        <h3 class="text-sm sm:text-base font-bold font-display text-slate-900">${prod.name}</h3>
-        <p class="text-slate-600 text-[11px] sm:text-xs">${prod.desc}</p>
-      </div>
-      <div class="flex items-center justify-between pt-3 sm:pt-4 border-t border-slate-200">
-        <span class="text-base sm:text-lg font-extrabold text-emerald-600 font-display">S/ ${prod.price.toFixed(2)}</span>
-        <button onclick="addToCart(${prod.id})" class="px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-[11px] sm:text-xs shadow-md hover:scale-105 transition flex items-center gap-1.5 cursor-pointer card-3d"><i class="fa-solid fa-gift"></i> Añadir</button>
-      </div>
-    </div>
-  `).join('');
-  document.getElementById('preventa-container').innerHTML = products.filter(p => p.category === 'preventa').map(prod => `
-    <div class="glass-card rounded-3xl p-4 sm:p-5 border-2 border-amber-500/40 card-3d flex flex-col justify-between space-y-3 sm:space-y-4 bg-white/90 hover:border-amber-500 transition shadow-lg">
-      <div class="space-y-2.5 sm:space-y-3">
-        <div onclick="openProductModal(${prod.id})" class="w-full rounded-2xl overflow-hidden glass-card p-1.5 sm:p-2 border border-amber-200 bg-amber-50/50 card-3d cursor-pointer">
-          <img src="${prod.img}" alt="${prod.name}" class="aspect-square-custom rounded-xl">
-        </div>
-        <h3 class="text-sm sm:text-base font-bold font-display text-slate-900">${prod.name}</h3>
-        <p class="text-slate-600 text-[11px] sm:text-xs">${prod.desc}</p>
-      </div>
-      <div class="flex items-center justify-between pt-3 sm:pt-4 border-t border-slate-200">
-        <span class="text-base sm:text-lg font-extrabold text-amber-600 font-display">S/ ${prod.price.toFixed(2)}</span>
-        <button onclick="addToCart(${prod.id})" class="px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-white font-bold text-[11px] sm:text-xs shadow-md hover:scale-105 transition flex items-center gap-1.5 cursor-pointer card-3d"><i class="fa-solid fa-bolt"></i> Reservar</button>
-      </div>
-    </div>
-  `).join('');
-}
-function renderPinsGrid() {
-  document.getElementById('pins-preset-grid').innerHTML = presetPins.map(pin => `
-    <div onclick="openPinZoom('${pin.title}','${pin.img}')" class="glass-card rounded-2xl p-2.5 sm:p-3 border border-slate-200 hover:border-purple-500 transition cursor-pointer flex flex-col items-center space-y-2 group bg-white card-3d">
-      <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border border-purple-500/40 group-hover:scale-105 transition flex items-center justify-center bg-slate-950 card-3d">
+
+function renderInitialGrids() {
+  const highlights = PRODUCTS.filter(p => p.highlight).slice(0, 6);
+  document.getElementById("highlights-grid").innerHTML = highlights.map(p => createProductCard(p, true)).join("");
+
+  filterCatalog("todos");
+
+  const boxes = PRODUCTS.filter(p => (p.categories || [p.category]).includes("box"));
+  document.getElementById("box-container").innerHTML = boxes.length
+    ? boxes.map(p => createProductCard(p)).join("")
+    : `<p class="text-xs text-slate-500 col-span-full">Próximamente nuevos boxes especiales.</p>`;
+
+  const preventas = PRODUCTS.filter(p => (p.categories || [p.category]).includes("preventa"));
+  document.getElementById("preventa-container").innerHTML = preventas.map(p => createProductCard(p)).join("");
+
+  document.getElementById("pins-preset-grid").innerHTML = PRESET_PINS.map(pin => `
+    <div onclick="openPinZoomModal('${pin.id}')" class="rounded-2xl border border-slate-200 bg-slate-50 hover:border-purple-400 p-2.5 text-center space-y-2 cursor-pointer transition card-3d">
+      <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full overflow-hidden border-2 border-purple-300 bg-white">
         <img src="${pin.img}" alt="${pin.title}" class="aspect-square-custom rounded-full">
       </div>
-      <span class="text-[10px] sm:text-[11px] font-semibold text-slate-700 text-center truncate w-full">${pin.title}</span>
+      <span class="block text-[10px] sm:text-xs font-bold text-slate-700 truncate">${pin.title}</span>
     </div>
-  `).join('');
+  `).join("");
+
+  setShippingType("domicilio");
 }
-let zoomPinData = { title: "", img: "" };
-function openPinZoom(title, imgUrl) {
-  zoomPinData = { title, img: imgUrl };
-  document.getElementById('zoom-pin-title').textContent = title;
-  document.getElementById('zoom-pin-img').src = imgUrl;
-  document.getElementById('pin-zoom-modal').classList.remove('hidden');
+
+function filterCatalog(cat, btnEl) {
+  if (btnEl) {
+    document.querySelectorAll("#catalog-tabs .cat-tab").forEach(b => {
+      b.classList.remove("ring-2", "ring-cyan-500", "ring-offset-1");
+    });
+    btnEl.classList.add("ring-2", "ring-cyan-500", "ring-offset-1");
+  }
+  const list = cat === "todos"
+    ? PRODUCTS
+    : PRODUCTS.filter(p => p.category === cat || (p.categories && p.categories.includes(cat)));
+  document.getElementById("products-container").innerHTML = list.map(p => createProductCard(p)).join("");
 }
-function closePinZoomModal() {
-  document.getElementById('pin-zoom-modal').classList.add('hidden');
+
+// MODAL DE PRODUCTO
+function openProductModal(id) {
+  const p = PRODUCTS.find(x => x.id === id) || PRODUCTS[0];
+  activeProduct = p;
+  modalQty = 1;
+
+  const variants = (p.variants && p.variants.length)
+    ? p.variants
+    : [{ name: "Estándar", img: p.img, price: p.price, status: "disponible" }];
+  modalSelectedColor = variants[0];
+  modalSelectedSize = (p.sizes && p.sizes.length) ? p.sizes[0] : null;
+
+  document.getElementById("modal-category").textContent = p.category.toUpperCase();
+  document.getElementById("modal-rating").textContent = p.rating;
+  document.getElementById("modal-name").textContent = p.name;
+  document.getElementById("modal-desc").textContent = p.desc;
+  document.getElementById("modal-main-img").src = modalSelectedColor.img || p.img;
+  document.getElementById("modal-variant-badge-text").textContent = `${modalSelectedColor.name} (${modalSelectedColor.status || "disponible"})`;
+  document.getElementById("modal-color-dot").style.backgroundColor = getColorHex(modalSelectedColor.name);
+  document.getElementById("modal-old-price").textContent = `S/ ${p.oldPrice.toFixed(2)}`;
+  document.getElementById("modal-qty-display").textContent = modalQty;
+
+  document.getElementById("modal-bullets").innerHTML = (p.bullets || []).map(b =>
+    `<div class="flex items-start gap-2"><i class="fa-solid fa-check text-cyan-600 mt-0.5"></i><span>${b}</span></div>`
+  ).join("");
+
+  document.getElementById("modal-variants-grid").innerHTML = variants.map((v, idx) => {
+    const statusDot = v.status === "bajo pedido"
+      ? `<span class="text-[9px] text-amber-600 font-bold">(Bajo pedido)</span>`
+      : v.status === "agotada"
+        ? `<span class="text-[9px] text-rose-600 font-bold">(Agotada)</span>`
+        : "";
+    return `
+      <button type="button" onclick="selectColorVariant(${idx}, this)" class="color-pill px-3 py-1.5 rounded-full ${idx === 0 ? 'border-2 border-cyan-500 bg-cyan-50 text-cyan-800 font-bold shadow-sm' : 'border border-slate-200 bg-white text-slate-700 font-semibold hover:border-slate-300'} text-xs flex items-center gap-2 transition cursor-pointer">
+        <span class="w-3 h-3 rounded-full border border-slate-300" style="background-color:${getColorHex(v.name)};"></span>
+        <span>${v.name} ${statusDot}</span>
+      </button>
+    `;
+  }).join("");
+
+  const sizesSection = document.getElementById("modal-sizes-section");
+  if (p.sizes && p.sizes.length) {
+    sizesSection.classList.remove("hidden");
+    document.getElementById("modal-sizes-grid").innerHTML = p.sizes.map((s, idx) => `
+      <button type="button" onclick="selectSizeOption(${idx}, this)" class="size-card p-2.5 rounded-xl text-left transition cursor-pointer ${idx === 0 ? 'border-2 border-purple-500 bg-purple-50 shadow-sm' : 'border border-slate-200 bg-white hover:border-slate-300'}">
+        <span class="block text-[11px] font-bold text-slate-900 leading-tight">${s.label}</span>
+        <span class="block text-[10px] font-semibold ${idx === 0 ? 'text-purple-700' : 'text-slate-500'} mt-0.5">S/ ${s.price.toFixed(2)} - ${s.sub}</span>
+      </button>
+    `).join("");
+  } else {
+    sizesSection.classList.add("hidden");
+  }
+
+  const initialPrice = modalSelectedSize
+    ? modalSelectedSize.price
+    : (modalSelectedColor.price || p.price);
+  updateModalPriceUI(initialPrice);
+
+  selectCapacityTab(0);
+
+  const lookImgs = (p.lookbookImages && p.lookbookImages.length) ? p.lookbookImages : [p.img];
+  document.getElementById("modal-lookbook-grid").innerHTML = lookImgs.map((imgUrl, idx) => `
+    <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
+      <img src="${imgUrl}" alt="${p.name} Lookbook ${idx + 1}" class="aspect-square-custom">
+      <p class="p-2.5 text-center text-xs font-bold text-slate-700">Vista #${idx + 1}</p>
+    </div>
+  `).join("");
+
+  const complements = PRODUCTS.filter(x => x.id !== p.id && x.category === "accesorios").slice(0, 4);
+  document.getElementById("modal-accessories-grid").innerHTML = complements.map(c => createProductCard(c, true)).join("");
+
+  setModalTab("galeria");
+  document.getElementById("product-modal").classList.remove("hidden");
 }
+
+function closeProductModal() {
+  document.getElementById("product-modal").classList.add("hidden");
+}
+
+function setModalTab(tab) {
+  const isGal = tab === "galeria";
+  document.getElementById("modal-content-galeria").classList.toggle("hidden", !isGal);
+  document.getElementById("modal-content-lookbook").classList.toggle("hidden", isGal);
+  document.getElementById("modal-tab-galeria").className = isGal
+    ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white transition-all flex items-center gap-1.5 shadow-md cursor-pointer"
+    : "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition-all flex items-center gap-1.5 cursor-pointer";
+  document.getElementById("modal-tab-lookbook").className = !isGal
+    ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white transition-all flex items-center gap-1.5 shadow-md cursor-pointer"
+    : "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition-all flex items-center gap-1.5 cursor-pointer";
+}
+
+function selectCapacityTab(index) {
+  document.querySelectorAll("#modal-capacity-tabs .cap-tab").forEach((btn, i) => {
+    btn.className = i === index
+      ? "cap-tab px-2 py-2.5 rounded-xl border-2 border-cyan-500 bg-cyan-500 text-white text-[11px] font-bold flex flex-col items-center gap-1 transition cursor-pointer shadow-sm"
+      : "cap-tab px-2 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-[11px] font-bold flex flex-col items-center gap-1 transition cursor-pointer";
+  });
+  document.getElementById("modal-capacity-result").innerHTML =
+    `<i class="fa-solid fa-square-check text-emerald-500 mt-0.5 shrink-0"></i><span>${CAPACITY_TESTS[index].text}</span>`;
+}
+
+function selectColorVariant(idx, el) {
+  if (!activeProduct) return;
+  const v = activeProduct.variants[idx];
+  modalSelectedColor = v;
+  document.getElementById("modal-variant-badge-text").textContent = `${v.name} (${v.status || "disponible"})`;
+  document.getElementById("modal-color-dot").style.backgroundColor = getColorHex(v.name);
+  document.getElementById("modal-main-img").src = v.img || activeProduct.img;
+
+  document.querySelectorAll("#modal-variants-grid .color-pill").forEach(btn => {
+    btn.className = "color-pill px-3 py-1.5 rounded-full border border-slate-200 bg-white text-slate-700 font-semibold hover:border-slate-300 text-xs flex items-center gap-2 transition cursor-pointer";
+  });
+  el.className = "color-pill px-3 py-1.5 rounded-full border-2 border-cyan-500 bg-cyan-50 text-cyan-800 font-bold shadow-sm text-xs flex items-center gap-2 transition cursor-pointer";
+
+  if (!modalSelectedSize && v.price) {
+    updateModalPriceUI(v.price);
+  }
+}
+
+function selectSizeOption(idx, el) {
+  if (!activeProduct || !activeProduct.sizes) return;
+  modalSelectedSize = activeProduct.sizes[idx];
+  document.querySelectorAll("#modal-sizes-grid .size-card").forEach(btn => {
+    btn.className = "size-card p-2.5 rounded-xl text-left transition cursor-pointer border border-slate-200 bg-white hover:border-slate-300";
+    btn.querySelector("span:last-child").className = "block text-[10px] font-semibold text-slate-500 mt-0.5";
+  });
+  el.className = "size-card p-2.5 rounded-xl text-left transition cursor-pointer border-2 border-purple-500 bg-purple-50 shadow-sm";
+  el.querySelector("span:last-child").className = "block text-[10px] font-semibold text-purple-700 mt-0.5";
+  updateModalPriceUI(modalSelectedSize.price);
+}
+
+function updateModalPriceUI(unitPrice) {
+  document.getElementById("modal-price").textContent = `S/ ${unitPrice.toFixed(2)}`;
+  document.getElementById("modal-add-btn-text").textContent = `Agregar - S/ ${(unitPrice * modalQty).toFixed(2)}`;
+  document.getElementById("modal-add-btn").dataset.unitPrice = unitPrice;
+}
+
+function updateModalQty(delta) {
+  modalQty = Math.max(1, modalQty + delta);
+  document.getElementById("modal-qty-display").textContent = modalQty;
+  const unitPrice = parseFloat(document.getElementById("modal-add-btn").dataset.unitPrice || activeProduct.price);
+  document.getElementById("modal-add-btn-text").textContent = `Agregar - S/ ${(unitPrice * modalQty).toFixed(2)}`;
+}
+
+function addModalItemToCart() {
+  if (!activeProduct) return;
+  const unitPrice = parseFloat(document.getElementById("modal-add-btn").dataset.unitPrice || activeProduct.price);
+  const sizeText = modalSelectedSize ? ` / ${modalSelectedSize.label}` : "";
+  addToCart({
+    id: `${activeProduct.id}-${modalSelectedColor.name}${sizeText}`,
+    name: `${activeProduct.name} (${modalSelectedColor.name}${sizeText})`,
+    price: unitPrice,
+    qty: modalQty,
+    img: document.getElementById("modal-main-img").src,
+    isBag: activeProduct.isBag,
+    isPin: false
+  });
+  closeProductModal();
+  toggleCart(true);
+}
+
+function addUpsellPinToCart() {
+  addToCart({
+    id: "upsell-pin-58mm",
+    name: "Pin 58mm (Promo con Morral)",
+    price: 2.00,
+    qty: 1,
+    img: "img/accesorios/33.jpg",
+    isBag: false,
+    isPin: true
+  });
+  showToast("Pin 58mm agregado por S/ 2.00", "purple");
+}
+
+// ZOOM PRODUCTO
+function openProductZoom() {
+  document.getElementById("zoom-product-img").src = document.getElementById("modal-main-img").src;
+  document.getElementById("zoom-product-title").textContent = `${activeProduct?.name || "Producto"} - ${modalSelectedColor?.name || ""}`;
+  document.getElementById("product-zoom-modal").classList.remove("hidden");
+}
+function closeProductZoom() { document.getElementById("product-zoom-modal").classList.add("hidden"); }
+
+// BOTONES RÁPIDOS
+function addHeroToCart() {
+  const p = PRODUCTS[0];
+  addToCart({ id: "hero-armybomb", name: p.name, price: p.price, qty: 1, img: p.img, isBag: true, isPin: false });
+  toggleCart(true);
+}
+function addSpecialBox() {
+  addToCart({ id: "box-dusk", name: 'Box Especial "Dusk Heritage"', price: 249.00, qty: 1, img: "img/Morral cruzado Vintage/1.jpg", isBag: true, isPin: false });
+  toggleCart(true);
+}
+function addPreventaItem() {
+  const p = PRODUCTS.find(x => x.id === 21) || PRODUCTS[0];
+  addToCart({ id: `prev-${p.id}`, name: p.name, price: p.price, qty: 1, img: p.img, isBag: true, isPin: false });
+  toggleCart(true);
+}
+
+// CARRITO & ESCALA DE PINES
+function hasBagInCart() {
+  return cart.some(item => item.isBag);
+}
+
+function getPinUnitPrice(totalPinCount) {
+  if (hasBagInCart()) return 2.00;
+  if (totalPinCount >= 10) return 2.50;
+  if (totalPinCount >= 5) return 3.00;
+  return 3.50;
+}
+
+function addToCart(newItem) {
+  const existing = cart.find(i => i.id === newItem.id);
+  if (existing) existing.qty += newItem.qty;
+  else cart.push(newItem);
+  updateCartUI();
+  showToast("Agregado al carrito", "success");
+}
+
+function changeCartQty(index, delta) {
+  cart[index].qty += delta;
+  if (cart[index].qty <= 0) cart.splice(index, 1);
+  updateCartUI();
+}
+
+function removeCartItem(index) {
+  cart.splice(index, 1);
+  updateCartUI();
+}
+
+function calculateCartTotals() {
+  const totalPins = cart.filter(i => i.isPin).reduce((s, i) => s + i.qty, 0);
+  const pinUnit = getPinUnitPrice(totalPins);
+  let subtotal = 0;
+  cart.forEach(item => {
+    const unit = item.isPin ? pinUnit : item.price;
+    subtotal += unit * item.qty;
+  });
+  return { subtotal, pinUnit, totalPins };
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById("cart-counter").textContent = count;
+  const { subtotal, pinUnit } = calculateCartTotals();
+
+  document.getElementById("cart-discount-banner").classList.toggle("hidden", !(hasBagInCart() && cart.some(i => i.isPin)));
+
+  const container = document.getElementById("cart-items-container");
+  if (cart.length === 0) {
+    container.innerHTML = `<div class="text-center py-12 text-slate-400 space-y-2"><i class="fa-solid fa-bag-shopping text-4xl"></i><p class="text-sm font-medium">Tu carrito está vacío</p></div>`;
+  } else {
+    container.innerHTML = cart.map((item, idx) => {
+      const unit = item.isPin ? pinUnit : item.price;
+      return `
+        <div class="flex gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200 items-center">
+          <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-slate-200">
+          <div class="flex-1 min-w-0">
+            <h4 class="text-xs font-bold text-slate-900 truncate">${item.name}</h4>
+            <span class="text-xs font-extrabold text-cyan-600">S/ ${unit.toFixed(2)} c/u</span>
+            <div class="flex items-center gap-2 mt-1.5">
+              <button onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer">-</button>
+              <span class="text-xs font-bold">${item.qty}</span>
+              <button onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer">+</button>
+            </div>
+          </div>
+          <button onclick="removeCartItem(${idx})" class="text-slate-400 hover:text-rose-500 p-1.5 cursor-pointer"><i class="fa-solid fa-trash text-sm"></i></button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("cart-subtotal").textContent = `S/ ${subtotal.toFixed(2)}`;
+  document.getElementById("cart-total").textContent = `S/ ${subtotal.toFixed(2)}`;
+  updatePinPriceUI();
+}
+
+function toggleCart(forceOpen) {
+  const drawer = document.getElementById("cart-drawer");
+  if (forceOpen === true) drawer.classList.remove("hidden");
+  else drawer.classList.toggle("hidden");
+}
+
+function proceedToCheckout() {
+  if (cart.length === 0) {
+    showToast("Agrega al menos un producto al carrito", "info");
+    return;
+  }
+  toggleCart();
+  switchTab("checkout");
+}
+
+// PIN PERSONALIZADO
+function updatePinPriceUI() {
+  const unit = getPinUnitPrice(pinQty);
+  document.getElementById("pin-qty-display").textContent = pinQty;
+  document.getElementById("pin-unit-price-label").textContent = hasBagInCart()
+    ? `Precio promo (por llevar bolso): S/ ${unit.toFixed(2)}`
+    : `Precio unitario: S/ ${unit.toFixed(2)}`;
+  document.getElementById("pin-total-price").textContent = `S/ ${(unit * pinQty).toFixed(2)}`;
+}
+
+function updatePinQty(delta) {
+  pinQty = Math.max(1, pinQty + delta);
+  updatePinPriceUI();
+}
+
+function handlePinUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  document.getElementById("upload-filename-display").textContent = file.name;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    selectedPin = { id: `custom-${Date.now()}`, title: `Pin Personalizado (${file.name})`, img: ev.target.result };
+    document.getElementById("pin-preview-img").src = ev.target.result;
+    document.getElementById("pin-title-display").textContent = selectedPin.title;
+  };
+  reader.readAsDataURL(file);
+}
+
+function openPinZoomModal(pinId) {
+  zoomPinCandidate = PRESET_PINS.find(p => p.id === pinId);
+  if (!zoomPinCandidate) return;
+  document.getElementById("zoom-pin-title").textContent = zoomPinCandidate.title;
+  document.getElementById("zoom-pin-img").src = zoomPinCandidate.img;
+  document.getElementById("pin-zoom-modal").classList.remove("hidden");
+}
+function closePinZoomModal() { document.getElementById("pin-zoom-modal").classList.add("hidden"); }
+
 function applyZoomPin() {
-  pinConfig.title = zoomPinData.title;
-  pinConfig.img = zoomPinData.img;
-  document.getElementById('pin-preview-img').src = zoomPinData.img;
-  document.getElementById('pin-title-display').textContent = zoomPinData.title;
+  if (!zoomPinCandidate) return;
+  selectedPin = zoomPinCandidate;
+  document.getElementById("pin-preview-img").src = selectedPin.img;
+  document.getElementById("pin-title-display").textContent = selectedPin.title;
   closePinZoomModal();
 }
 
-function openProductZoom() {
-  const mainImgSrc = document.getElementById('modal-main-img').src;
-  const productName = document.getElementById('modal-name').textContent;
-  const variantText = document.getElementById('modal-variant-badge-text').textContent;
-  document.getElementById('zoom-product-img').src = mainImgSrc;
-  document.getElementById('zoom-product-title').textContent = `${productName} (${variantText})`;
-  document.getElementById('product-zoom-modal').classList.remove('hidden');
-}
-function closeProductZoom() {
-  document.getElementById('product-zoom-modal').classList.add('hidden');
-}
-
-function setModalTab(tabName) {
-  const tabGaleria = document.getElementById('modal-content-galeria');
-  const tabLookbook = document.getElementById('modal-content-lookbook');
-  const btnGaleria = document.getElementById('modal-tab-galeria');
-  const btnLookbook = document.getElementById('modal-tab-lookbook');
-  if (tabName === 'galeria') {
-    tabGaleria.classList.remove('hidden');
-    tabLookbook.classList.add('hidden');
-    btnGaleria.className = "px-3.5 py-2 sm:px-4.5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white transition-all flex items-center gap-1.5 sm:gap-2 shadow-lg cursor-pointer card-3d";
-    btnLookbook.className = "px-3.5 py-2 sm:px-4.5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer card-3d";
-  } else {
-    tabGaleria.classList.add('hidden');
-    tabLookbook.classList.remove('hidden');
-    btnLookbook.className = "px-3.5 py-2 sm:px-4.5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white transition-all flex items-center gap-1.5 sm:gap-2 shadow-lg cursor-pointer card-3d";
-    btnGaleria.className = "px-3.5 py-2 sm:px-4.5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer card-3d";
-  }
-}
-function addHeroToCart() { addToCart(products[0].id); }
-function addSpecialBox() { const box = products.find(p => p.category === 'box'); if (box) addToCart(box.id); }
-function addPreventaItem() { const prev = products.find(p => p.category === 'preventa'); if (prev) addToCart(prev.id); }
-
-function openProductModal(id) {
-  selectedModalProduct = products.find(p => p.id === id) || products[0];
-  currentModalQty = 1;
-  currentModalPrice = selectedModalProduct.price;
-  document.getElementById('modal-name').textContent = selectedModalProduct.name;
-  document.getElementById('modal-desc').textContent = selectedModalProduct.desc;
-  document.getElementById('modal-category').textContent = selectedModalProduct.category.toUpperCase();
-  document.getElementById('modal-rating').textContent = selectedModalProduct.rating || "5.0 (420 valoraciones)";
-  document.getElementById('modal-price').textContent = `S/ ${selectedModalProduct.price.toFixed(2)}`;
-  document.getElementById('modal-old-price').textContent = `S/ ${(selectedModalProduct.oldPrice || selectedModalProduct.price * 1.35).toFixed(2)}`;
-  
-  const bulletsContainer = document.getElementById('modal-bullets');
-  if (selectedModalProduct.bullets && selectedModalProduct.bullets.length > 0) {
-    bulletsContainer.innerHTML = selectedModalProduct.bullets.map(b => `<div class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-600"></i><span>${b}</span></div>`).join('');
-    bulletsContainer.classList.remove('hidden');
-  } else {
-    bulletsContainer.classList.add('hidden');
-  }
-  
-  const variantsSection = document.getElementById('modal-variants-section');
-  const variantsGrid = document.getElementById('modal-variants-grid');
-  
-  if (selectedModalProduct.variants && selectedModalProduct.variants.length > 0) {
-    variantsSection.classList.remove('hidden');
-    currentSelectedVariant = selectedModalProduct.variants[0];
-    
-    variantsGrid.innerHTML = selectedModalProduct.variants.map((v, idx) => {
-      let statusBadge = '';
-      if (v.status === 'agotado') {
-        statusBadge = `<span class="absolute top-1.5 right-1.5 z-10 px-2 py-0.5 rounded-md text-[8px] sm:text-[9px] font-bold bg-rose-600 text-white shadow-md">Agotado</span>`;
-      } else if (v.status === 'bajo pedido') {
-        statusBadge = `<span class="absolute top-1.5 right-1.5 z-10 px-2 py-0.5 rounded-md text-[8px] sm:text-[9px] font-bold bg-amber-500 text-white shadow-md">Bajo pedido</span>`;
-      } else {
-        statusBadge = `<span class="absolute top-1.5 right-1.5 z-10 px-2 py-0.5 rounded-md text-[8px] sm:text-[9px] font-bold bg-emerald-600 text-white shadow-md">Disponible</span>`;
-      }
-
-      return `
-        <div onclick="selectModalVariant(${idx})" id="modal-variant-card-${idx}" class="modal-var-card cursor-pointer rounded-xl p-1.5 sm:p-2 bg-slate-100 border-2 ${idx === 0 ? 'border-cyan-500 bg-cyan-50 shadow-md' : 'border-slate-300 hover:border-cyan-400'} transition flex flex-col items-center space-y-1 group card-3d">
-          <div class="relative w-full aspect-square-custom rounded-lg overflow-hidden bg-white border border-slate-200">
-            ${statusBadge}
-            <img src="${v.img}" alt="${v.name}" class="w-full h-full object-cover group-hover:scale-105 transition">
-          </div>
-          <div class="text-center w-full">
-            <span class="text-[10px] sm:text-[11px] font-bold text-slate-900 block truncate">${v.name}</span>
-            <span class="text-[9px] text-cyan-600 font-mono font-bold">S/ ${v.price.toFixed(2)}</span>
-          </div>
-        </div>
-      `;
-    }).join('');
-    
-    document.getElementById('modal-main-img').src = currentSelectedVariant.img;
-    document.getElementById('modal-variant-badge-text').textContent = `Modelo: ${currentSelectedVariant.name}`;
-    currentModalPrice = currentSelectedVariant.price;
-    document.getElementById('modal-price').textContent = `S/ ${currentModalPrice.toFixed(2)}`;
-    updateAddButtonStatus(currentSelectedVariant.status);
-  } else {
-    variantsSection.classList.add('hidden');
-    currentSelectedVariant = null;
-    document.getElementById('modal-main-img').src = selectedModalProduct.img;
-    document.getElementById('modal-variant-badge-text').textContent = `Modelo: Alpha`;
-    updateAddButtonStatus('disponible');
-  }
-  
-  const sizesSection = document.getElementById('modal-sizes-section');
-  const sizesGrid = document.getElementById('modal-sizes-grid');
-  if (selectedModalProduct.sizes && selectedModalProduct.sizes.length > 0) {
-    sizesSection.classList.remove('hidden');
-    document.getElementById('modal-sizes-label').textContent = selectedModalProduct.category === 'mochilas' ? '2. Selecciona talla mochila:' : '2. Selecciona tamaño exacto:';
-    
-    sizesGrid.innerHTML = selectedModalProduct.sizes.map((s, idx) => `
-      <div onclick="selectModalSize('${s.name}', ${s.price})" class="modal-size-box cursor-pointer rounded-xl p-2 sm:p-2.5 text-center border-2 ${s.name.includes('M') || idx === 0 ? 'border-cyan-500 bg-cyan-50 text-cyan-900 ring-1 ring-cyan-400/30' : 'border-slate-300 hover:border-cyan-400 bg-slate-100 text-slate-800'} transition card-3d">
-        <span class="text-[11px] sm:text-xs font-bold block">Talla ${s.name}</span>
-        <span class="text-[8px] sm:text-[9px] text-slate-500 block font-mono leading-tight mt-0.5">${s.dim}</span>
-        <span class="text-[10px] text-cyan-600 font-mono font-bold block mt-1">S/ ${s.price.toFixed(2)}</span>
-      </div>
-    `).join('');
-    const defaultSize = selectedModalProduct.sizes.find(s => s.name.includes('M')) || selectedModalProduct.sizes[0];
-    currentSelectedSize = defaultSize.name;
-    currentModalPrice = defaultSize.price;
-    document.getElementById('modal-price').textContent = `S/ ${currentModalPrice.toFixed(2)}`;
-  } else {
-    sizesSection.classList.add('hidden');
-    currentSelectedSize = 'única';
-    if (!selectedModalProduct.variants || selectedModalProduct.variants.length === 0) {
-      currentModalPrice = selectedModalProduct.price;
-      document.getElementById('modal-price').textContent = `S/ ${currentModalPrice.toFixed(2)}`;
-    }
-  }
-
-  const lookbookGrid = document.getElementById('modal-lookbook-grid');
-  const lbImages = selectedModalProduct.lookbookImages && selectedModalProduct.lookbookImages.length > 0 ? selectedModalProduct.lookbookImages : [selectedModalProduct.img];
-  lookbookGrid.innerHTML = lbImages.map(imgUrl => `
-    <div class="rounded-3xl overflow-hidden bg-white p-2 border border-slate-200 shadow-sm card-3d">
-      <img src="${imgUrl}" alt="Lookbook y Outfits" class="aspect-square-custom rounded-2xl object-cover">
-    </div>
-  `).join('');
-  
-  const accessoriesGrid = document.getElementById('modal-accessories-grid');
-  const recs = [
-    { name: 'Morral Cosmic', price: 89.00, img: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=200&q=80', badge: 'Classic' },
-    { name: 'Mochila X-Series', price: 89.00, img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=200&q=80', badge: 'Nebula' },
-    { name: 'Bolso Red Edition', price: 89.00, img: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=200&q=80', badge: 'Starburst' }
-  ];
-  accessoriesGrid.innerHTML = recs.map(acc => `
-    <div class="bg-slate-50 rounded-2xl p-2.5 sm:p-3 border border-slate-200 flex flex-col justify-between space-y-2 shadow-sm card-3d">
-      <div class="flex flex-col items-center text-center space-y-1">
-        <img src="${acc.img}" alt="${acc.name}" class="w-12 h-12 sm:w-16 sm:h-16 rounded-xl object-cover border border-slate-200">
-        <span class="text-[9px] sm:text-[10px] font-bold text-cyan-600 uppercase">${acc.badge}</span>
-        <h4 class="font-bold text-[11px] sm:text-xs text-slate-900 truncate w-full">${acc.name}</h4>
-        <span class="text-xs font-extrabold text-cyan-600 font-display">S/ ${acc.price.toFixed(2)}</span>
-      </div>
-      <button onclick="addAccessoryToCart('${acc.name}', ${acc.price}, '${acc.img}')" class="w-full py-1.5 sm:py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-[11px] sm:text-xs transition flex items-center justify-center gap-1 cursor-pointer card-3d">
-        <i class="fa-solid fa-plus"></i> Agregar
-      </button>
-    </div>
-  `).join('');
-  setModalTab('galeria');
-  updateModalTotalButton();
-  document.getElementById('product-modal').classList.remove('hidden');
-}
-
-function updateAddButtonStatus(status) {
-  const addBtn = document.getElementById('modal-add-btn');
-  if (status === 'agotado') {
-    addBtn.disabled = true;
-    addBtn.className = "flex-1 py-3.5 sm:py-4 rounded-2xl bg-slate-400 text-white font-extrabold text-xs sm:text-sm cursor-not-allowed flex items-center justify-center gap-1.5 sm:gap-2";
-    document.getElementById('modal-add-btn-text').textContent = "Diseño Agotado";
-  } else if (status === 'bajo pedido') {
-    addBtn.disabled = false;
-    addBtn.className = "flex-1 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-600 to-amber-500 text-white font-extrabold text-xs sm:text-sm shadow-xl hover:brightness-110 transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer card-3d";
-  } else {
-    addBtn.disabled = false;
-    addBtn.className = "flex-1 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-cyan-500 text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-cyan-500/30 hover:brightness-110 transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer card-3d";
-  }
-}
-
-function selectModalVariant(idx) {
-  const variants = selectedModalProduct.variants || [];
-  currentSelectedVariant = variants[idx];
-  if (!currentSelectedVariant) return;
-  document.getElementById('modal-main-img').src = currentSelectedVariant.img;
-  document.getElementById('modal-variant-badge-text').textContent = `Modelo: ${currentSelectedVariant.name}`;
-  
-  currentModalPrice = currentSelectedVariant.price;
-  document.getElementById('modal-price').textContent = `S/ ${currentModalPrice.toFixed(2)}`;
-
-  updateAddButtonStatus(currentSelectedVariant.status);
-
-  variants.forEach((_, i) => {
-    const card = document.getElementById(`modal-variant-card-${i}`);
-    if (card) {
-      if (i === idx) {
-        card.className = "modal-var-card cursor-pointer rounded-xl p-1.5 sm:p-2 bg-slate-100 border-2 border-cyan-500 bg-cyan-50 shadow-md transition flex flex-col items-center space-y-1 group card-3d";
-      } else {
-        card.className = "modal-var-card cursor-pointer rounded-xl p-1.5 sm:p-2 bg-slate-100 border-2 border-slate-300 hover:border-cyan-400 transition flex flex-col items-center space-y-1 group card-3d";
-      }
-    }
-  });
-  updateModalTotalButton();
-}
-function selectModalSize(size, price) {
-  currentSelectedSize = size;
-  document.querySelectorAll('.modal-size-box').forEach(box => {
-    box.className = "modal-size-box cursor-pointer rounded-xl p-2 sm:p-2.5 text-center border-2 border-slate-300 hover:border-cyan-400 transition bg-slate-100 text-slate-800 card-3d";
-  });
-  event.currentTarget.className = "modal-size-box cursor-pointer rounded-xl p-2 sm:p-2.5 text-center border-2 border-cyan-500 bg-cyan-50 text-cyan-900 ring-1 ring-cyan-400/30 transition card-3d";
-  currentModalPrice = price;
-  document.getElementById('modal-price').textContent = `S/ ${currentModalPrice.toFixed(2)}`;
-  updateModalTotalButton();
-}
-function updateModalQty(change) {
-  currentModalQty = Math.max(1, currentModalQty + change);
-  document.getElementById('modal-qty-display').textContent = currentModalQty;
-  updateModalTotalButton();
-}
-function updateModalTotalButton() {
-  const total = currentModalPrice * currentModalQty;
-  if (!currentSelectedVariant || currentSelectedVariant.status !== 'agotado') {
-    document.getElementById('modal-add-btn-text').textContent = `Agregar - S/. ${total.toFixed(2)}`;
-  }
-}
-function closeProductModal() {
-  document.getElementById('product-modal').classList.add('hidden');
-}
-function handleModalBackdropClick(event) {
-  if (event.target === document.getElementById('product-modal')) {
-    closeProductModal();
-  }
-}
-function addModalItemToCart() {
-  if (!selectedModalProduct) return;
-  if (currentSelectedVariant && currentSelectedVariant.status === 'agotado') {
-    alert("Este diseño se encuentra agotado temporalmente.");
-    return;
-  }
-  const variantName = currentSelectedVariant ? currentSelectedVariant.name : 'Estándar';
-  const sizeSuffix = currentSelectedSize !== 'única' ? `, Talla ${currentSelectedSize}` : '';
-  const cartKey = `${selectedModalProduct.id}-${variantName}-${currentSelectedSize}`;
-  const existing = cart.find(i => i.cartKey === cartKey);
-  const fullName = `${selectedModalProduct.name} [${variantName}${sizeSuffix}]`;
-  if (existing) {
-    existing.qty += currentModalQty;
-  } else {
-    cart.push({
-      cartKey,
-      name: fullName,
-      price: currentModalPrice,
-      qty: currentModalQty,
-      img: currentSelectedVariant ? currentSelectedVariant.img : selectedModalProduct.img,
-      category: selectedModalProduct.category
-    });
-  }
-  saveCard();
-  closeProductModal();
-  toggleCart();
-}
-function addAccessoryToCart(name, price, img) {
-  const cartKey = `acc-${name}-${Date.now()}`;
-  cart.push({
-    cartKey,
-    name: `Accesorio: ${name}`,
-    price: price,
-    qty: 1,
-    img: img,
-    category: 'accesorios'
-  });
-  saveCard();
-  closeProductModal();
-  toggleCart();
-}
-function handleMorralUpload(event) {
-  const file = event.target.files[0];
-  if (file) {
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      const imgEl = document.getElementById('custom-uploaded-img');
-      imgEl.src = e.target.result;
-      imgEl.classList.remove('hidden');
-      document.getElementById('morral-preview-container').classList.add('hidden');
-    };
-    reader.readAsDataURL(file);
-  }
-}
-function submitMorralWhatsApp() {
-  const nombre = document.getElementById('form-nombre').value;
-  const whatsapp = document.getElementById('form-whatsapp').value;
-  const alto = document.getElementById('form-alto').value || 'N/A';
-  const ancho = document.getElementById('form-ancho').value || 'N/A';
-  const fuelle = document.getElementById('form-fuelle').value || 'N/A';
-  const modelo = document.getElementById('form-modelo').value;
-  const desc = document.getElementById('form-desc').value;
-  let msg = `¡Hola! Deseo cotizar un morral personalizado en Milenio Vintage:\n\n`;
-  msg += `*Nombre:* ${nombre}\n`;
-  msg += `*WhatsApp:* ${whatsapp}\n`;
-  msg += `*Medidas (Alto x Ancho x Fuelle):* ${alto}cm x ${ancho}cm x ${fuelle}cm\n`;
-  msg += `*Modelo de Referencia:* ${modelo}\n`;
-  msg += `*Descripción:* ${desc}\n\nQuedo atento(a) a la cotización exacta. ¡Gracias!`;
-  window.open(`https://wa.me/51926412894?text=${encodeURIComponent(msg)}`, '_blank');
-}
-function handlePinUpload(event) {
-  const file = event.target.files[0];
-  if (file) {
-    document.getElementById('upload-filename-display').textContent = file.name;
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      pinConfig.img = e.target.result;
-      pinConfig.title = 'Pin Personalizado (Foto Propia)';
-      document.getElementById('pin-preview-img').src = e.target.result;
-      document.getElementById('pin-title-display').textContent = 'Pin Personalizado';
-    };
-    reader.readAsDataURL(file);
-  }
-}
-function updatePinQty(change) {
-  pinConfig.qty = Math.max(1, pinConfig.qty + change);
-  document.getElementById('pin-qty-display').textContent = pinConfig.qty;
-  updatePinPricingUI();
-}
-function hasBagInCart() {
-  return cart.some(i => i.category === 'morrales' || i.category === 'mochilas' || i.category === 'bolsos');
-}
-function getPinUnitPrice(additionalQty = 0) {
-  if (hasBagInCart()) return 2.00;
-  
-  const existingPinQty = cart.filter(i => i.category === 'pines').reduce((sum, item) => sum + item.qty, 0);
-  const totalPins = existingPinQty + additionalQty;
-  
-  if (totalPins >= 10) return 2.50;
-  if (totalPins >= 5) return 3.00;
-  return 3.50;
-}
-function normalizePinPricesInCart() {
-  const hasBag = hasBagInCart();
-  const totalPins = cart.filter(i => i.category === 'pines').reduce((sum, item) => sum + item.qty, 0);
-  
-  let unitPrice = 3.50;
-  if (hasBag) {
-    unitPrice = 2.00;
-  } else if (totalPins >= 10) {
-    unitPrice = 2.50;
-  } else if (totalPins >= 5) {
-    unitPrice = 3.00;
-  }
-  
-  cart.forEach(item => {
-    if (item.category === 'pines') {
-      item.price = unitPrice;
-    }
-  });
-}
-function updatePinPricingUI() {
-  const unitPrice = getPinUnitPrice(pinConfig.qty);
-  const total = pinConfig.qty * unitPrice;
-  const hasBag = hasBagInCart();
-  const existingPinQty = cart.filter(i => i.category === 'pines').reduce((sum, item) => sum + item.qty, 0);
-  const totalPinsAccumulated = existingPinQty + pinConfig.qty;
-  
-  document.getElementById('pin-unit-price-label').textContent = hasBag 
-    ? "Precio unitario (Bono Morral/Bolso): S/ 2.00 c/u" 
-    : `Precio unitario: S/ ${unitPrice.toFixed(2)} c/u (Total acumulado: ${totalPinsAccumulated} unid.)`;
-  document.getElementById('pin-total-price').textContent = `S/ ${total.toFixed(2)}`;
-}
 function addPinToCart() {
-  const unitPrice = getPinUnitPrice(pinConfig.qty);
-  cart.push({
-    cartKey: 'pin-' + Date.now(),
-    name: `Pin 58mm Personalizado (${pinConfig.title}) x${pinConfig.qty}`,
-    price: unitPrice,
-    qty: pinConfig.qty,
-    img: pinConfig.img,
-    category: 'pines'
+  const unit = getPinUnitPrice(pinQty);
+  addToCart({
+    id: `pin-${selectedPin.id}`,
+    name: selectedPin.title,
+    price: unit,
+    qty: pinQty,
+    img: selectedPin.img,
+    isBag: false,
+    isPin: true
   });
-  saveCard();
-  toggleCart();
+  toggleCart(true);
 }
-function addToCart(productId) {
-  const prod = products.find(p => p.id === productId);
-  if (!prod) return;
-  const cartKey = `${prod.id}-standard-única`;
-  const existing = cart.find(i => i.cartKey === cartKey);
-  if (existing) existing.qty++;
-  else cart.push({ cartKey, name: prod.name, price: prod.price, qty: 1, img: prod.img, category: prod.category });
-  saveCard();
-  toggleCart();
+
+// PERSONALIZA TU MORRAL
+function handleMorralUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = document.getElementById("custom-uploaded-img");
+    img.src = ev.target.result;
+    img.classList.remove("hidden");
+    document.getElementById("morral-preview-container").classList.add("hidden");
+  };
+  reader.readAsDataURL(file);
 }
-function updateCartQty(cartKey, change) {
-  const item = cart.find(i => i.cartKey === cartKey);
-  if (item) {
-    item.qty += change;
-    if (item.qty <= 0) cart = cart.filter(i => i.cartKey !== cartKey);
-    saveCard();
-  }
+
+function submitMorralWhatsApp() {
+  const nombre = document.getElementById("form-nombre").value;
+  const wa = document.getElementById("form-whatsapp").value;
+  const alto = document.getElementById("form-alto").value || "-";
+  const ancho = document.getElementById("form-ancho").value || "-";
+  const fuelle = document.getElementById("form-fuelle").value || "-";
+  const modelo = document.getElementById("form-modelo").value;
+  const desc = document.getElementById("form-desc").value;
+  const text = `Hola *Milenio Vintage*! Quiero cotizar un *Morral Personalizado* (con llavero de regalo):%0A- *Nombre:* ${nombre}%0A- *WhatsApp:* ${wa}%0A- *Medidas:* ${alto} x ${ancho} x ${fuelle} cm%0A- *Modelo ref.:* ${modelo}%0A- *Descripción:* ${desc}`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
 }
-function saveCard() {
-  normalizePinPricesInCart();
-  localStorage.setItem('milenio_cart', JSON.stringify(cart));
-  updateCartUI();
-  updatePinPricingUI();
+
+// CHECKOUT - ESTACIONES, COURIERS Y PAGO
+function updateStationOptions() {
+  const sistema = document.getElementById("chk-sistema")?.value;
+  const stationSelect = document.getElementById("chk-estacion");
+  if (!sistema || !stationSelect) return;
+
+  const list = ESTACIONES_TRANSPORTE[sistema] || [];
+  stationSelect.innerHTML = list.map(est => `<option value="${est}">${est}</option>`).join("");
 }
-function updateCartUI() {
-  const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
-  document.getElementById('cart-counter').textContent = totalCount;
-  const container = document.getElementById('cart-items-container');
-  if (cart.length === 0) {
-    container.innerHTML = '<div class="text-center py-12 space-y-2"><i class="fa-solid fa-bag-shopping text-3xl text-slate-400"></i><p class="text-slate-500 text-xs sm:text-sm">Tu carrito está vacío.</p></div>';
-    document.getElementById('cart-subtotal').textContent = 'S/ 0.00';
-    document.getElementById('cart-total').textContent = 'S/ 0.00';
-    return;
-  }
-  container.innerHTML = cart.map(item => `
-    <div class="glass-card rounded-2xl p-3 sm:p-4 border border-slate-200 flex items-center gap-3 sm:gap-4 bg-white/90">
-      <img src="${item.img}" alt="${item.name}" class="w-14 h-14 sm:w-16 sm:h-16 aspect-square-custom object-cover rounded-xl border border-slate-200">
-      <div class="flex-1 min-w-0">
-        <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">${item.name}</h4>
-        <span class="text-[11px] sm:text-xs text-cyan-600 font-semibold font-display">S/ ${(item.price * item.qty).toFixed(2)} <span class="text-[9px] text-slate-400">(S/ ${item.price.toFixed(2)} c/u)</span></span>
-      </div>
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button onclick="updateCartQty('${item.cartKey}', -1)" class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg glass-card text-slate-800 border border-slate-300 flex items-center justify-center text-xs hover:bg-slate-100 cursor-pointer card-3d">-</button>
-        <span class="text-xs font-bold text-slate-900">${item.qty}</span>
-        <button onclick="updateCartQty('${item.cartKey}', 1)" class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg glass-card text-slate-800 border border-slate-300 flex items-center justify-center text-xs hover:bg-slate-100 cursor-pointer card-3d">+</button>
-      </div>
-    </div>
-  `).join('');
-  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-  document.getElementById('cart-subtotal').textContent = `S/ ${subtotal.toFixed(2)}`;
-  document.getElementById('cart-total').textContent = `S/ ${subtotal.toFixed(2)}`;
-}
-function toggleCart() {
-  document.getElementById('cart-drawer').classList.toggle('hidden');
-}
-function proceedToCheckout() {
-  if (cart.length === 0) {
-    alert("Tu carrito está vacío.");
-    return;
-  }
-  toggleCart();
-  switchTab('checkout');
+
+function updateCourierCost() {
+  const agencia = document.getElementById("chk-agencia")?.value;
+  if (!agencia || shippingType !== "provincia") return;
+  shippingCost = COURIER_COSTS[agencia] ?? 12.00;
   renderCheckoutSummary();
-  setShippingType('domicilio');
 }
+
+function setPaymentMethod(method) {
+  const yapeCard = document.getElementById("pay-card-yape");
+  const transCard = document.getElementById("pay-card-transferencia");
+  if (!yapeCard || !transCard) return;
+
+  const activeClass = "pay-card flex items-center gap-3 p-4 rounded-2xl border-2 border-cyan-500 bg-cyan-50 cursor-pointer transition";
+  const inactiveClass = "pay-card flex items-center gap-3 p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white cursor-pointer transition";
+
+  yapeCard.className = method === "yape" ? activeClass : inactiveClass;
+  transCard.className = method === "transferencia" ? activeClass : inactiveClass;
+}
+
 function setShippingType(type) {
-  currentShippingType = type;
-  ['domicilio', 'estacion', 'provincia'].forEach(t => {
+  shippingType = type;
+  const costs = { domicilio: 10.00, estacion: 3.00, provincia: 12.00 };
+  shippingCost = costs[type];
+
+  ["domicilio", "estacion", "provincia"].forEach(t => {
     const card = document.getElementById(`ship-card-${t}`);
-    if (t === type) {
-      card.className = "ship-card border-2 border-cyan-500 bg-cyan-50 rounded-2xl p-3.5 sm:p-4 cursor-pointer text-center space-y-1.5 sm:space-y-2 transition shadow-sm card-3d";
-    } else {
-      card.className = "ship-card border-2 border-slate-200 hover:border-slate-300 rounded-2xl p-3.5 sm:p-4 cursor-pointer text-center space-y-1.5 sm:space-y-2 transition card-3d";
-    }
+    if (!card) return;
+    card.className = t === type
+      ? "ship-card border-2 border-cyan-500 bg-cyan-50 rounded-2xl p-4 cursor-pointer text-center space-y-1.5 transition"
+      : "ship-card border-2 border-slate-200 hover:border-slate-300 bg-white rounded-2xl p-4 cursor-pointer text-center space-y-1.5 transition";
   });
-  const container = document.getElementById('shipping-details-container');
-  if (type === 'domicilio') {
-    container.innerHTML = `
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+
+  const details = document.getElementById("shipping-details-container");
+  const inputClass = "w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-cyan-500";
+  const labelClass = "block text-xs font-bold text-slate-800 mb-1.5";
+
+  if (type === "domicilio") {
+    details.innerHTML = `
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Dirección <span class="text-red-500">*</span></label>
-          <input type="text" id="chk-dir" placeholder="Av. / Jr. / Calle Nro" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-cyan-500">
+          <label class="${labelClass}">Dirección <span class="text-rose-500">*</span></label>
+          <input id="chk-direccion" type="text" required placeholder="Av. / Jr. / Calle Nro" class="${inputClass}">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Distrito <span class="text-red-500">*</span></label>
-          <input type="text" id="chk-dist" placeholder="Ej. Lima, Miraflores..." required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-cyan-500">
+          <label class="${labelClass}">Distrito <span class="text-rose-500">*</span></label>
+          <input id="chk-distrito" type="text" required placeholder="Ej. Lima, Miraflores..." class="${inputClass}">
         </div>
       </div>
       <div>
-        <label class="block text-xs font-semibold text-slate-700 mb-1">Referencia <span class="text-red-500">*</span></label>
-        <input type="text" id="chk-ref" placeholder="Ej. A espalda de parque / Cerca a comisaría" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-cyan-500">
+        <label class="${labelClass}">Referencia <span class="text-rose-500">*</span></label>
+        <input id="chk-referencia" type="text" required placeholder="Ej. A espalda de parque / Cerca a comisaría" class="${inputClass}">
       </div>
     `;
-  } else if (type === 'estacion') {
-    const optsLinea1 = estacionesLinea1.map(e => `<option value="Línea 1 - ${e}">${e}</option>`).join('');
-    const optsMetropolitano = estacionesMetropolitano.map(e => `<option value="Metropolitano - ${e}">${e}</option>`).join('');
-    container.innerHTML = `
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+  } else if (type === "estacion") {
+    details.innerHTML = `
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Sistema de Transporte <span class="text-red-500">*</span></label>
-          <select id="chk-sistema-transporte" onchange="toggleEstacionList()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-cyan-500">
-            <option value="linea1">Tren Eléctrico (Línea 1)</option>
-            <option value="metropolitano">Metropolitano</option>
+          <label class="${labelClass}">Sistema de Transporte <span class="text-rose-500">*</span></label>
+          <select id="chk-sistema" onchange="updateStationOptions()" class="${inputClass} cursor-pointer">
+            <option value="Tren Eléctrico (Línea 1)">Tren Eléctrico (Línea 1)</option>
+            <option value="Metropolitano">Metropolitano</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Estación Oficial <span class="text-red-500">*</span></label>
-          <select id="chk-estacion-oficial" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-cyan-500">
-            ${optsLinea1}
-          </select>
+          <label class="${labelClass}">Estación Oficial <span class="text-rose-500">*</span></label>
+          <select id="chk-estacion" class="${inputClass} cursor-pointer"></select>
         </div>
       </div>
     `;
-  } else if (type === 'provincia') {
-    container.innerHTML = `
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+    updateStationOptions();
+  } else {
+    details.innerHTML = `
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Agencia de Encomienda <span class="text-red-500">*</span></label>
-          <select id="chk-agencia" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-cyan-500">
-            <option value="Shalom">Shalom</option>
-            <option value="Olva Courier">Olva Courier</option>
-            <option value="Marvisur">Marvisur</option>
-            <option value="Civa">Civa</option>
+          <label class="${labelClass}">Agencia de Encomienda <span class="text-rose-500">*</span></label>
+          <select id="chk-agencia" onchange="updateCourierCost()" class="${inputClass} cursor-pointer">
+            <option value="Shalom">Shalom (S/ 12.00 a más dependiendo del tamaño)</option>
+            <option value="Olva Courier">Olva Courier (S/ 10.00 a más)</option>
+            <option value="Marvisur">Marvisur (S/ 16.00 a más dependiendo del tamaño)</option>
+            <option value="Agencia Terrestre Terminal">Agencia Terrestre Terminal (S/ 16.00 a más dependiendo del tamaño)</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Ciudad / Departamento <span class="text-red-500">*</span></label>
-          <input type="text" id="chk-ciudad" placeholder="Ej. Arequipa, Trujillo..." required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-cyan-500">
-        </div>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Oficina / Agencia Destino <span class="text-red-500">*</span></label>
-          <input type="text" id="chk-oficina" placeholder="Ej. Agencia Principal" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-cyan-500">
+          <label class="${labelClass}">Ciudad / Departamento <span class="text-rose-500">*</span></label>
+          <input id="chk-ciudad" type="text" required placeholder="Ej. Arequipa, Trujillo..." class="${inputClass}">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">DNI Receptor <span class="text-red-500">*</span></label>
-          <input type="text" id="chk-dni" placeholder="Nro de DNI para recojo" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-cyan-500">
+          <label class="${labelClass}">Oficina / Agencia Destino <span class="text-rose-500">*</span></label>
+          <input id="chk-oficina" type="text" required placeholder="Ej. Agencia Principal" class="${inputClass}">
+        </div>
+        <div>
+          <label class="${labelClass}">DNI Receptor <span class="text-rose-500">*</span></label>
+          <input id="chk-dni" type="text" required placeholder="Nro de DNI para recojo" class="${inputClass}">
         </div>
       </div>
+      <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+        <i class="fa-solid fa-circle-info mr-1"></i> El monto mostrado es referencial; puede variar según el tamaño y peso final del paquete.
+      </p>
     `;
+    updateCourierCost();
+    return;
   }
+
   renderCheckoutSummary();
 }
-function toggleEstacionList() {
-  const sistema = document.getElementById('chk-sistema-transporte').value;
-  const selectEst = document.getElementById('chk-estacion-oficial');
-  if (sistema === 'linea1') {
-    selectEst.innerHTML = estacionesLinea1.map(e => `<option value="Línea 1 - ${e}">${e}</option>`).join('');
-  } else {
-    selectEst.innerHTML = estacionesMetropolitano.map(e => `<option value="Metropolitano - ${e}">${e}</option>`).join('');
-  }
-}
-function getShippingFeeCheckout() {
-  if (currentShippingType === 'domicilio') return 10.00;
-  if (currentShippingType === 'estacion') return 5.00;
-  if (currentShippingType === 'provincia') return 18.00;
-  return 0.00;
-}
+
 function renderCheckoutSummary() {
-  const itemsContainer = document.getElementById('checkout-items-summary');
-  itemsContainer.innerHTML = cart.map(item => `
-    <div class="flex justify-between items-center py-2">
-      <span class="text-slate-700">${item.qty}x ${item.name}</span>
-      <span class="font-semibold text-slate-900">S/ ${(item.price * item.qty).toFixed(2)}</span>
-    </div>
-  `).join('');
-  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-  const envio = getShippingFeeCheckout();
-  const total = subtotal + envio;
-  document.getElementById('chk-subtotal').textContent = `S/ ${subtotal.toFixed(2)}`;
-  document.getElementById('chk-envio').textContent = `S/ ${envio.toFixed(2)}`;
-  document.getElementById('chk-total').textContent = `S/ ${total.toFixed(2)}`;
-}
-function confirmOrderWhatsApp() {
-  const nombre = document.getElementById('chk-nombre').value;
-  const whatsapp = document.getElementById('chk-whatsapp').value;
-  const pago = document.querySelector('input[name="pago"]:checked').value;
-  let envioTexto = "";
-  if (currentShippingType === 'domicilio') {
-    const dir = document.getElementById('chk-dir').value;
-    const dist = document.getElementById('chk-dist').value;
-    const ref = document.getElementById('chk-ref').value;
-    envioTexto = `Domicilio (Dir: ${dir}, Distrito: ${dist}, Ref: ${ref}) - S/ 10.00`;
-  } else if (currentShippingType === 'estacion') {
-    const sistema = document.getElementById('chk-sistema-transporte').value;
-    const estacion = document.getElementById('chk-estacion-oficial').value;
-    envioTexto = `Estación (${sistema}: ${estacion}) - S/ 5.00`;
-  } else {
-    const agencia = document.getElementById('chk-agencia').value;
-    const ciudad = document.getElementById('chk-ciudad').value;
-    const oficina = document.getElementById('chk-oficina').value;
-    const dni = document.getElementById('chk-dni').value;
-    envioTexto = `Provincia (${agencia}, Ciudad: ${ciudad}, Of: ${oficina}, DNI: ${dni}) - S/ 18.00`;
-  }
-  let message = `¡Hola! Deseo confirmar mi pedido en Milenio Vintage:\n\n`;
-  message += `*Cliente:* ${nombre}\n`;
-  message += `*WhatsApp:* ${whatsapp}\n\n`;
-  message += `*Productos:*\n`;
-  cart.forEach((item, idx) => {
-    message += `${idx + 1}. ${item.name} (Cant: ${item.qty}) - S/ ${(item.price * item.qty).toFixed(2)}\n`;
-  });
-  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-  const envio = getShippingFeeCheckout();
-  const total = subtotal + envio;
-  message += `\n*Método de Envío:* ${envioTexto}`;
-  message += `\n*Método de Pago:* ${pago}`;
-  message += `\nSubtotal: S/ ${subtotal.toFixed(2)}`;
-  message += `\nEnvío: S/ ${envio.toFixed(2)}`;
-  message += `\n*Total a Pagar: S/ ${total.toFixed(2)}*`;
-  message += `\n\nQuedo atento(a) para el envío de mi comprobante Yape/Plin/Transferencia. ¡Gracias!`;
-  window.open(`https://wa.me/51926412894?text=${encodeURIComponent(message)}`, '_blank');
+  const { subtotal, pinUnit } = calculateCartTotals();
+  document.getElementById("checkout-items-summary").innerHTML = cart.map(item => {
+    const unit = item.isPin ? pinUnit : item.price;
+    return `<div class="flex justify-between py-2"><span>${item.qty}x ${item.name}</span><span class="font-bold">S/ ${(unit * item.qty).toFixed(2)}</span></div>`;
+  }).join("");
+  document.getElementById("chk-subtotal").textContent = `S/ ${subtotal.toFixed(2)}`;
+  document.getElementById("chk-envio").textContent = `S/ ${shippingCost.toFixed(2)}`;
+  document.getElementById("chk-total").textContent = `S/ ${(subtotal + shippingCost).toFixed(2)}`;
 }
 
-window.onload = function() {
-  renderApp();
-  updateCartUI();
+function confirmOrderWhatsApp() {
+  const nombre = document.getElementById("chk-nombre").value;
+  const wa = document.getElementById("chk-whatsapp").value;
+  const pago = document.querySelector('input[name="pago"]:checked')?.value || "Yape / Plin (+51 926 412 894)";
+
+  let entregaDetalle = "-";
+  if (shippingType === "domicilio") {
+    const dir = document.getElementById("chk-direccion")?.value || "-";
+    const dist = document.getElementById("chk-distrito")?.value || "-";
+    const ref = document.getElementById("chk-referencia")?.value || "-";
+    entregaDetalle = `${dir} (${dist}) | Ref: ${ref}`;
+  } else if (shippingType === "estacion") {
+    const sis = document.getElementById("chk-sistema")?.value || "-";
+    const est = document.getElementById("chk-estacion")?.value || "-";
+    entregaDetalle = `${sis} - Estación ${est}`;
+  } else {
+    const ag = document.getElementById("chk-agencia")?.value || "-";
+    const ciu = document.getElementById("chk-ciudad")?.value || "-";
+    const ofi = document.getElementById("chk-oficina")?.value || "-";
+    const dni = document.getElementById("chk-dni")?.value || "-";
+    entregaDetalle = `${ag} | ${ciu} - ${ofi} | DNI: ${dni}`;
+  }
+
+  const { subtotal, pinUnit } = calculateCartTotals();
+  const itemsText = cart.map(i => `${i.qty}x ${i.name} (S/ ${((i.isPin ? pinUnit : i.price) * i.qty).toFixed(2)})`).join("%0A");
+  const text = `Hola *Milenio Vintage*! Quiero confirmar mi pedido:%0A${itemsText}%0A%0A- *Subtotal:* S/ ${subtotal.toFixed(2)}%0A- *Envío (${shippingType}):* S/ ${shippingCost.toFixed(2)}%0A- *Total:* S/ ${(subtotal + shippingCost).toFixed(2)}%0A- *Cliente:* ${nombre} (${wa})%0A- *Entrega:* ${entregaDetalle}%0A- *Pago:* ${pago}`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+}
+
+// POLÍTICAS & LIBRO DE RECLAMACIONES
+const POLICIES = {
+  privacy: {
+    title: "Políticas de Privacidad",
+    body: "<p>En Milenio Vintage protegemos tus datos personales y los utilizamos únicamente para coordinar tus pedidos, envíos y cotizaciones por WhatsApp.</p><p>No compartimos información con terceros.</p>"
+  },
+  shipping: {
+    title: "Políticas de Envío",
+    body: "<p>Realizamos entregas en Lima Metropolitana (domicilio S/ 10.00 y estaciones Línea 1 / Metropolitano S/ 3.00) y envíos a provincias vía Shalom (desde S/ 12.00), Olva Courier (desde S/ 10.00), Marvisur y Agencia Terrestre Terminal (desde S/ 16.00), según tamaño y peso.</p>"
+  },
+  returns: {
+    title: "Políticas de Cambios y Devoluciones",
+    body: "<p>Tienes hasta 7 días calendario desde la recepción para solicitar un cambio por falla de fabricación o modelo, siempre que el producto se encuentre sin uso y con su empaque original.</p>"
+  }
 };
+
+function openPolicy(key) {
+  const p = POLICIES[key];
+  document.getElementById("policy-modal-title").textContent = p.title;
+  document.getElementById("policy-modal-body").innerHTML = p.body;
+  document.getElementById("policy-modal").classList.remove("hidden");
+}
+function closePolicyModal() { document.getElementById("policy-modal").classList.add("hidden"); }
+
+function openClaimsModal() { document.getElementById("claims-modal").classList.remove("hidden"); }
+function closeClaimsModal() { document.getElementById("claims-modal").classList.add("hidden"); }
+
+function submitClaimWhatsApp() {
+  const nombre = document.getElementById("claim-nombre").value;
+  const dni = document.getElementById("claim-dni").value;
+  const tel = document.getElementById("claim-tel").value;
+  const email = document.getElementById("claim-email").value;
+  const tipo = document.getElementById("claim-tipo").value;
+  const pedido = document.getElementById("claim-pedido").value || "N/A";
+  const detalle = document.getElementById("claim-detalle").value;
+  const text = `*LIBRO DE RECLAMACIONES VIRTUAL - MILENIO VINTAGE*%0A- *Tipo:* ${tipo}%0A- *Cliente:* ${nombre} (DNI: ${dni})%0A- *Teléfono:* ${tel}%0A- *Correo:* ${email}%0A- *Pedido:* ${pedido}%0A- *Detalle:* ${detalle}`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+  closeClaimsModal();
+}
+
+// INIT
+window.addEventListener("DOMContentLoaded", () => {
+  renderInitialGrids();
+  updateCartUI();
+  updateOnboardingUI();
+});
