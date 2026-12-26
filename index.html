@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Milenio Vintage | Mochilas, Morrales y Bolsos - Colección 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-white">
+
+  <!-- FONDO 3D ANIMADO -->
+  <div class="bg-animation-container">
+    <div class="floating-orb orb-1"></div>
+    <div class="floating-orb orb-2"></div>
+    <div class="floating-orb orb-3"></div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container"></div>
+
+  <!-- ONBOARDING MODAL SLIDER -->
+  <div id="onboarding-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/55 backdrop-blur-xl transition-all duration-500 p-3 sm:p-4">
+    <div class="relative w-full max-w-4xl mx-auto glass-card rounded-3xl p-5 sm:p-10 border border-cyan-500/40 shadow-2xl overflow-hidden bg-white/95">
+      <div class="absolute -top-24 -left-24 w-72 h-72 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 flex items-center gap-4">
+        <button onclick="closeOnboarding()" class="text-slate-700 hover:text-slate-900 text-xs font-semibold px-3 py-1.5 sm:px-4 sm:py-2 rounded-full glass-card hover:bg-slate-100 transition shadow-sm cursor-pointer border border-slate-300">
+          Omitir <i class="fa-solid fa-forward ml-1"></i>
+        </button>
+      </div>
+
+      <div id="onboarding-slides" class="relative min-h-[380px] sm:min-h-[400px] flex items-center">
+        <!-- Slide 1 -->
+        <div class="onboarding-slide w-full transition-all duration-500 opacity-100 translate-x-0" data-index="0">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center">
+            <div class="space-y-3 sm:space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-700 border border-cyan-500/30">Colección Oficial 2026</span>
+              <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight font-display text-slate-900">Mochilas y Morrales <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 via-indigo-600 to-indigo-700">con Estilos Únicos</span></h2>
+              <p class="text-slate-600 text-xs sm:text-base leading-relaxed">Bienvenido a <strong class="text-slate-900">Milenio Vintage</strong>. Descubre colecciones limitadas diseñadas para destacar con estilo retro, urbano y moda actual desde Lima, Perú.</p>
+              <div class="flex items-center gap-3 pt-1">
+                <span class="flex h-3 w-3 relative">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-500"></span>
+                </span>
+                <span class="text-xs text-slate-500 font-medium">Envíos a todo el Perú</span>
+              </div>
+            </div>
+            <div class="relative flex justify-center">
+              <div class="w-56 sm:w-72 rounded-3xl overflow-hidden glass-card p-2 sm:p-3 card-3d animate-float border border-cyan-500/30 cursor-pointer" onclick="closeOnboarding(); openProductModal(1)">
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80" alt="Mochila Vintage" class="aspect-square-custom rounded-2xl">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="onboarding-slide hidden w-full transition-all duration-500 opacity-0 translate-x-10" data-index="1">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center">
+            <div class="space-y-3 sm:space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-700 border border-indigo-500/30">Productos Personalizados</span>
+              <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight font-display text-slate-900">Bolsos a tu Estilo y <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Pines de 58mm</span></h2>
+              <p class="text-slate-600 text-xs sm:text-base leading-relaxed">Diseña cada detalle de tu morral y crea pines personalizados de 58mm con descuento automático al llevar bolsos o por volumen global.</p>
+              <div class="flex items-center gap-2 pt-1 text-indigo-600 text-xs sm:text-sm font-semibold">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Herramientas interactivas + Promociones
+              </div>
+            </div>
+            <div class="relative flex justify-center">
+              <div class="w-56 sm:w-72 rounded-3xl overflow-hidden glass-card p-2 sm:p-3 card-3d animate-float border border-indigo-500/30 cursor-pointer" style="animation-delay: 1s;" onclick="closeOnboarding(); switchTab('pines')">
+                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80" alt="Personalización" class="aspect-square-custom rounded-2xl">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="onboarding-slide hidden w-full transition-all duration-500 opacity-0 translate-x-10" data-index="2">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center">
+            <div class="space-y-3 sm:space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 border border-emerald-500/30">Box Especial & Preventas</span>
+              <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight font-display text-slate-900">Ediciones Limitadas y <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600">Preventas Exclusivas</span></h2>
+              <p class="text-slate-600 text-xs sm:text-base leading-relaxed">Asegura los Box Especiales de temporada con artículos sorpresa y aprovecha los precios preferenciales con descuento en preventa.</p>
+              <div class="flex items-center gap-2 pt-1 text-emerald-600 text-xs sm:text-sm font-semibold">
+                <i class="fa-solid fa-gift"></i> Stock limitado por lote
+              </div>
+            </div>
+            <div class="relative flex justify-center">
+              <div class="w-56 sm:w-72 rounded-3xl overflow-hidden glass-card p-2 sm:p-3 card-3d animate-float border border-emerald-500/30 cursor-pointer" style="animation-delay: 2s;" onclick="closeOnboarding(); switchTab('box')">
+                <img src="https://images.unsplash.com/photo-1513519245088-0c12902e5a38?auto=format&fit=crop&w=800&q=80" alt="Box Especial" class="aspect-square-custom rounded-2xl">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-slate-200">
+        <div class="flex items-center gap-2" id="onboarding-dots">
+          <button onclick="goToSlide(0)" class="w-8 h-2 rounded-full bg-cyan-500 transition-all cursor-pointer shadow-sm"></button>
+          <button onclick="goToSlide(1)" class="w-2 h-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all cursor-pointer"></button>
+          <button onclick="goToSlide(2)" class="w-2 h-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all cursor-pointer"></button>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="prev-btn" onclick="prevSlide()" class="hidden px-3 py-2 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer border border-slate-300">
+            <i class="fa-solid fa-arrow-left mr-1"></i> Anterior
+          </button>
+          <button id="next-btn" onclick="nextSlide()" class="px-5 py-2.5 sm:px-6 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white hover:from-cyan-600 hover:to-indigo-700 shadow-lg shadow-cyan-500/25 transition flex items-center gap-2 cursor-pointer">
+            Siguiente <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER & NAVIGATION -->
+  <header class="sticky top-0 z-40 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+      <a href="#inicio" onclick="event.preventDefault(); switchTab('inicio')" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-white font-extrabold text-base sm:text-lg shadow-lg shadow-cyan-500/30 group-hover:scale-105 transition card-3d font-display">
+          MV
+        </div>
+        <div>
+          <span class="font-display text-sm sm:text-lg font-bold text-slate-900 block leading-tight tracking-wider">MILENIO VINTAGE</span>
+          <span class="text-[9px] sm:text-[10px] uppercase tracking-widest font-semibold text-cyan-600">Colección 2026 - Lima, Perú</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-sm font-medium">
+        <button onclick="switchTab('inicio')" class="nav-link px-3.5 py-2 rounded-xl transition text-cyan-700 bg-cyan-500/15 font-semibold cursor-pointer border border-cyan-500/30" data-target="inicio">Inicio</button>
+        <button onclick="switchTab('catalogo')" class="nav-link px-3.5 py-2 rounded-xl transition text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer" data-target="catalogo">Catálogo</button>
+        <button onclick="switchTab('box')" class="nav-link px-3.5 py-2 rounded-xl transition text-emerald-700 bg-gradient-to-r from-emerald-500/15 to-teal-500/15 border border-emerald-500/40 font-bold shadow-sm animate-pulse flex items-center gap-1.5 cursor-pointer" data-target="box">
+          <i class="fa-solid fa-gift text-emerald-600 animate-bounce"></i> Box Especial
+        </button>
+        <button onclick="switchTab('preventa')" class="nav-link px-3.5 py-2 rounded-xl transition text-amber-700 bg-gradient-to-r from-amber-500/15 to-orange-500/15 border border-amber-500/40 font-bold shadow-sm flex items-center gap-1.5 cursor-pointer" data-target="preventa">
+          <i class="fa-solid fa-bolt text-amber-600 animate-pulse"></i> Preventa
+        </button>
+        <button onclick="switchTab('personalizador')" class="nav-link px-3.5 py-2 rounded-xl transition text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center gap-1.5 cursor-pointer" data-target="personalizador">
+          <i class="fa-solid fa-scissors text-xs text-indigo-600"></i> Personaliza tu Morral
+        </button>
+        <button onclick="switchTab('pines')" class="nav-link px-3.5 py-2 rounded-xl transition text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center gap-1.5 cursor-pointer" data-target="pines">
+          <i class="fa-solid fa-circle text-xs text-purple-600"></i> Pin Personalizado
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="toggleCart()" class="relative p-2.5 sm:px-4 sm:py-2.5 rounded-2xl glass-card hover:bg-slate-100 text-slate-700 hover:text-slate-900 transition flex items-center gap-2 border border-slate-300 shadow-md cursor-pointer card-3d">
+          <i class="fa-solid fa-bag-shopping text-cyan-600 text-sm sm:text-base"></i>
+          <span class="hidden sm:inline text-xs font-semibold">Carrito</span>
+          <span id="cart-counter" class="absolute -top-1.5 -right-1.5 bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-bold text-[10px] sm:text-[11px] w-5 h-5 rounded-full flex items-center justify-center shadow-md">0</span>
+        </button>
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-2xl glass-card text-slate-700 hover:text-slate-900 transition cursor-pointer border border-slate-300">
+          <i class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden glass-card border-t border-slate-200 px-4 py-3 space-y-2 bg-white/98 shadow-xl">
+      <button onclick="switchTab('inicio'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-cyan-700 bg-cyan-500/15 border border-cyan-500/30">Inicio</button>
+      <button onclick="switchTab('catalogo'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-100">Catálogo</button>
+      <button onclick="switchTab('box'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-500/15 border border-emerald-500/30 flex items-center gap-2"><i class="fa-solid fa-gift"></i> Box Especial</button>
+      <button onclick="switchTab('preventa'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold text-amber-700 bg-amber-500/15 border border-amber-500/30 flex items-center gap-2"><i class="fa-solid fa-bolt"></i> Preventa</button>
+      <button onclick="switchTab('personalizador'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-100">Personaliza tu Morral</button>
+      <button onclick="switchTab('pines'); toggleMobileMenu();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-100">Pin Personalizado</button>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWS -->
+  <main class="flex-grow relative z-10">
+
+    <!-- 1. INICIO -->
+    <section id="view-inicio" class="view-section py-6 sm:py-12 space-y-12 sm:space-y-16">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-12 gap-3 sm:gap-8 items-center">
+          <div class="col-span-7 sm:col-span-7 relative">
+            <div class="absolute -inset-2 sm:-inset-4 bg-gradient-to-r from-cyan-500/10 to-indigo-500/10 rounded-3xl blur-2xl opacity-70"></div>
+            <div class="relative glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-6 card-3d border border-cyan-500/35 overflow-hidden bg-white/95">
+              <div class="absolute top-3 right-3 sm:top-5 sm:right-5 z-10 bg-gradient-to-r from-cyan-500 to-indigo-600 text-white text-[9px] sm:text-xs font-extrabold px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full shadow-lg">Más Vendido</div>
+              <div class="relative w-full rounded-xl sm:rounded-2xl overflow-hidden mb-3 sm:mb-5 group cursor-pointer" onclick="openProductModal(1)">
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80" alt="Bag ArmyBomb" class="aspect-square-custom max-h-[380px] group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/15 to-transparent flex items-end p-3 sm:p-6 pointer-events-none">
+                  <div>
+                    <span class="text-[8px] sm:text-xs font-bold text-cyan-200 uppercase tracking-widest bg-cyan-950/80 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md border border-cyan-500/30">Edición Limitada - Lima</span>
+                    <h3 class="text-sm sm:text-2xl font-bold font-display text-white mt-1 sm:mt-2 leading-tight">Bag ArmyBomb</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[9px] sm:text-xs text-slate-500 block font-medium">Precio Especial</span>
+                  <span class="text-base sm:text-3xl font-extrabold text-cyan-600 font-display">S/ 90.00</span>
+                </div>
+                <button onclick="addHeroToCart()" class="px-3 py-2 sm:px-6 sm:py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-bold text-[10px] sm:text-sm hover:from-cyan-600 hover:to-indigo-700 shadow-lg shadow-cyan-500/30 transition flex items-center gap-1.5 sm:gap-2 cursor-pointer card-3d">
+                  Adquirir <i class="fa-solid fa-cart-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-5 sm:col-span-5 space-y-2.5 sm:space-y-6">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full glass-card border border-cyan-500/30 text-cyan-700 text-[9px] sm:text-xs font-semibold bg-white/90 shadow-sm">
+              <i class="fa-solid fa-fire text-cyan-600"></i> Colección 2026
+            </div>
+            <h1 class="text-base sm:text-4xl lg:text-5xl font-extrabold tracking-tight font-display leading-[1.1] text-slate-900">
+              Bolsos, Mochilas y Morrales <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 via-indigo-600 to-indigo-700">con Estilos Únicos</span>
+            </h1>
+            <p class="text-slate-600 text-[10px] sm:text-base leading-relaxed hidden sm:block">
+              Diseños con estilos únicos que combinan el estilo urbano, retro y moderno. Tienda Virtual ubicada en Lima, Perú.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2 pt-1">
+              <button onclick="switchTab('catalogo')" class="px-3 py-2 sm:px-6 sm:py-3.5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-bold text-[10px] sm:text-sm hover:from-cyan-600 hover:to-indigo-700 transition shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-1.5 cursor-pointer card-3d">
+                Ver Catálogo <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+              <button onclick="switchTab('personalizador')" class="px-3 py-2 sm:px-6 sm:py-3.5 rounded-xl sm:rounded-2xl glass-card text-slate-800 font-bold text-[10px] sm:text-sm hover:bg-slate-100 transition border border-slate-300 flex items-center justify-center gap-1.5 cursor-pointer card-3d">
+                <i class="fa-solid fa-scissors text-indigo-600 text-[10px]"></i> Personalizar
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-1 sm:gap-3 pt-3 sm:pt-6 border-t border-slate-200">
+              <div>
+                <span class="block text-sm sm:text-2xl font-bold font-display text-cyan-600">+250</span>
+                <span class="text-[8px] sm:text-xs text-slate-500 font-medium">Envíos</span>
+              </div>
+              <div>
+                <span class="block text-sm sm:text-2xl font-bold font-display text-cyan-600">100%</span>
+                <span class="text-[8px] sm:text-xs text-slate-500 font-medium">Lona</span>
+              </div>
+              <div>
+                <span class="block text-sm sm:text-2xl font-bold font-display text-cyan-600">4.9</span>
+                <span class="text-[8px] sm:text-xs text-slate-500 font-medium">Rating</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOVEDADES DESTACADAS 2026 (6 productos: 3 arriba + 3 abajo) -->
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4">
+          <div>
+            <span class="text-cyan-600 text-xs font-bold uppercase tracking-widest">Descubre lo Nuevo</span>
+            <h2 class="text-xl sm:text-3xl font-extrabold font-display mt-0.5 text-slate-900">Novedades Destacadas 2026</h2>
+          </div>
+          <button onclick="switchTab('catalogo')" class="text-xs sm:text-sm font-semibold text-cyan-600 hover:text-cyan-700 flex items-center gap-1.5 cursor-pointer">
+            Ver todo el catálogo <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+        <div class="grid grid-cols-3 gap-2 sm:gap-6" id="highlights-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2. CATALOGO -->
+    <section id="view-catalogo" class="view-section hidden py-6 sm:py-12 space-y-6 sm:space-y-8">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+        <div class="space-y-3 sm:space-y-4">
+          <div>
+            <span class="text-cyan-600 text-xs font-bold uppercase tracking-widest">Catálogo Milenio</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold font-display mt-0.5 text-slate-900">Explora Nuestras Secciones</h2>
+          </div>
+          <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none" id="catalog-tabs">
+            <button onclick="filterCatalog('todos', this)" class="cat-tab px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white transition shadow-lg shrink-0 cursor-pointer card-3d">Todos</button>
+            <button onclick="filterCatalog('morrales', this)" class="cat-tab px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 hover:text-slate-900 border border-slate-200 transition shrink-0 cursor-pointer card-3d">Morrales</button>
+            <button onclick="filterCatalog('mochilas', this)" class="cat-tab px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 hover:text-slate-900 border border-slate-200 transition shrink-0 cursor-pointer card-3d">Mochilas</button>
+            <button onclick="filterCatalog('bolsos', this)" class="cat-tab px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 hover:text-slate-900 border border-slate-200 transition shrink-0 cursor-pointer card-3d">Bolsos y Carteras</button>
+            <button onclick="filterCatalog('accesorios', this)" class="cat-tab px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 hover:text-slate-900 border border-slate-200 transition shrink-0 cursor-pointer card-3d">Accesorios</button>
+            <button onclick="filterCatalog('box', this)" class="cat-tab px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg shadow-emerald-600/25 animate-pulse-badge transition shrink-0 flex items-center gap-1.5 cursor-pointer card-3d"><i class="fa-solid fa-gift"></i> Box Especial</button>
+            <button onclick="filterCatalog('preventa', this)" class="cat-tab px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-lg shadow-amber-500/25 transition shrink-0 flex items-center gap-1.5 cursor-pointer card-3d"><i class="fa-solid fa-bolt"></i> Preventa</button>
+          </div>
+        </div>
+        <!-- 3 cols mobile, 5 cols desktop -->
+        <div class="grid grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-5" id="products-container"></div>
+      </div>
+    </section>
+
+    <!-- 3. BOX ESPECIAL -->
+    <section id="view-box" class="view-section hidden py-6 sm:py-12 space-y-6 sm:space-y-8">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+        <div class="glass-card rounded-3xl p-5 sm:p-10 border-2 border-emerald-500/60 relative overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-teal-50 shadow-2xl animate-pulse-badge">
+          <div class="absolute -top-16 -right-16 w-64 h-64 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-center relative z-10">
+            <div class="space-y-4 sm:space-y-6">
+              <span class="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-extrabold bg-emerald-600 text-white shadow-md uppercase tracking-wider">
+                <i class="fa-solid fa-star animate-spin"></i> Edición Coleccionista Exclusiva
+              </span>
+              <h2 class="text-2xl sm:text-5xl font-extrabold font-display text-slate-900">Box Especial "Dusk Heritage"</h2>
+              <p class="text-slate-600 text-xs sm:text-base leading-relaxed font-medium">
+                Nuestro box definitivo para regalo o autorregalo. Incluye morral artesanal exclusivo, llavero de cuero, parche bordado, pin de 58mm y caja de madera vintage sellada. ¡Stock súper limitado!
+              </p>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+                <div>
+                  <span class="text-xs text-emerald-700 block font-bold uppercase">Precio Box Completo</span>
+                  <span class="text-2xl sm:text-4xl font-extrabold text-emerald-600 font-display">S/ 249.00</span>
+                </div>
+                <button onclick="addSpecialBox()" class="w-full sm:w-auto px-6 py-3.5 sm:px-8 sm:py-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-600 to-emerald-600 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-emerald-500/35 hover:scale-105 transition duration-300 flex items-center justify-center gap-2 cursor-pointer">
+                  <i class="fa-solid fa-gift text-lg"></i> Añadir Box al Carrito
+                </button>
+              </div>
+            </div>
+            <div class="relative flex justify-center">
+              <div class="w-full max-w-sm sm:max-w-md rounded-3xl overflow-hidden glass-card p-2 sm:p-3 card-3d border-2 border-emerald-500/50 bg-white shadow-2xl cursor-pointer" onclick="openProductModal(9)">
+                <img src="https://images.unsplash.com/photo-1513519245088-0c12902e5a38?auto=format&fit=crop&w=800&q=80" alt="Box Dusk Heritage" class="aspect-square-custom rounded-2xl">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-4 pt-2">
+          <h3 class="text-xl sm:text-2xl font-bold font-display text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-boxes-stacked text-emerald-600"></i> Más Boxes de Temporada
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6" id="box-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PREVENTA -->
+    <section id="view-preventa" class="view-section hidden py-6 sm:py-12 space-y-6 sm:space-y-8">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+        <div class="glass-card rounded-3xl p-5 sm:p-10 border-2 border-amber-500/60 relative overflow-hidden bg-gradient-to-br from-amber-50 via-white to-orange-50 shadow-2xl">
+          <div class="absolute -top-16 -right-16 w-64 h-64 bg-amber-400/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-center relative z-10">
+            <div class="space-y-4 sm:space-y-6">
+              <span class="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-extrabold bg-amber-600 text-white shadow-md uppercase tracking-wider">
+                <i class="fa-solid fa-bolt animate-bounce"></i> Preventa Oficial Lote #04
+              </span>
+              <h2 class="text-2xl sm:text-5xl font-extrabold font-display text-slate-900">Mochila Explorer X-Series 2026</h2>
+              <p class="text-slate-600 text-xs sm:text-base leading-relaxed font-medium">
+                Reserva tu mochila Explorer con un <strong class="text-amber-700 font-extrabold bg-amber-500/20 px-2 py-0.5 rounded">20% de descuento de preventa</strong>. Entregas programadas con envío garantizado a Lima y provincias.
+              </p>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+                <div>
+                  <span class="text-xs text-amber-700 block font-bold uppercase">Precio Preventa</span>
+                  <span class="text-2xl sm:text-4xl font-extrabold text-amber-600 font-display">S/ 189.00 <span class="text-xs sm:text-base line-through text-slate-400 font-normal ml-2">S/ 239.00</span></span>
+                </div>
+                <button onclick="addPreventaItem()" class="w-full sm:w-auto px-6 py-3.5 sm:px-8 sm:py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-600 to-amber-600 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-amber-500/35 hover:scale-105 transition duration-300 flex items-center justify-center gap-2 cursor-pointer">
+                  <i class="fa-solid fa-bolt text-lg"></i> Reservar Preventa
+                </button>
+              </div>
+            </div>
+            <div class="relative flex justify-center">
+              <div class="w-full max-w-sm sm:max-w-md rounded-3xl overflow-hidden glass-card p-2 sm:p-3 card-3d border-2 border-amber-500/50 bg-white shadow-2xl cursor-pointer" onclick="openProductModal(11)">
+                <img src="https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&w=800&q=80" alt="Preventa" class="aspect-square-custom rounded-2xl">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-4 pt-2">
+          <h3 class="text-xl sm:text-2xl font-bold font-display text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-fire text-amber-600"></i> Próximos Lanzamientos en Preventa
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6" id="preventa-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PERSONALIZA TU MORRAL -->
+    <section id="view-personalizador" class="view-section hidden py-6 sm:py-12 space-y-6 sm:space-y-8">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+        <div class="glass-card rounded-2xl p-4 sm:p-5 border border-indigo-500/40 bg-gradient-to-r from-indigo-50 via-white to-purple-50 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 shadow-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-lg sm:text-xl shadow-md shrink-0">
+              <i class="fa-solid fa-gift"></i>
+            </div>
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold text-slate-900 font-display">¡Cotización Personalizada & Llavero de Regalo!</h4>
+              <p class="text-[11px] sm:text-xs text-slate-600">Llévate un llavero de cuero rústico Dusk de cortesía al cotizar tu morral a medida hoy mismo.</p>
+            </div>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-indigo-500/15 text-indigo-700 text-xs font-bold border border-indigo-500/30 whitespace-nowrap">Cotización por WhatsApp</span>
+        </div>
+
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="text-indigo-600 text-xs font-bold uppercase tracking-widest">Estudio de Diseño & Personalización</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold font-display text-slate-900">Personaliza tu Morral</h2>
+          <p class="text-slate-600 text-xs sm:text-sm">Sube tu foto de referencia para visualizarla y completa el formulario para recibir tu cotización exacta por WhatsApp.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+          <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-8 border border-indigo-500/35 lg:sticky lg:top-28 bg-white/95 space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-eye text-indigo-600"></i> Vista Previa</h3>
+              <span class="text-[10px] sm:text-[11px] text-slate-500">Referencia Visual</span>
+            </div>
+            <div class="relative w-full aspect-square-custom max-w-md mx-auto rounded-2xl overflow-hidden border border-indigo-500/30 bg-slate-100 flex flex-col items-center justify-center p-6 text-center">
+              <div id="morral-preview-container" class="w-full h-full flex flex-col items-center justify-center space-y-3">
+                <div class="w-16 h-16 rounded-2xl bg-indigo-500/15 text-indigo-600 flex items-center justify-center text-2xl">
+                  <i class="fa-solid fa-image"></i>
+                </div>
+                <p class="text-slate-500 text-xs font-medium max-w-[220px]">Sube una foto frontal o diseño para visualizarlo aquí</p>
+              </div>
+              <img id="custom-uploaded-img" src="" alt="Vista previa" class="absolute inset-0 w-full h-full object-cover hidden">
+            </div>
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700">Sube la foto frontal de referencia:</label>
+              <input type="file" id="custom-morral-upload" accept="image/*" onchange="handleMorralUpload(event)" class="w-full text-xs text-slate-600 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-100 file:text-indigo-700 hover:file:bg-indigo-200 transition cursor-pointer">
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-8 border border-indigo-500/35 bg-white/95 shadow-lg space-y-5">
+            <h3 class="text-base sm:text-lg font-bold font-display text-slate-900">Formulario de Cotización</h3>
+            <form id="custom-morral-form" class="space-y-4" onsubmit="event.preventDefault(); submitMorralWhatsApp();">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nombre <span class="text-red-500">*</span></label>
+                <input type="text" id="form-nombre" placeholder="Tu nombre completo" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-indigo-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp <span class="text-red-500">*</span></label>
+                <input type="tel" id="form-whatsapp" placeholder="Ej. 987 654 321" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-indigo-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Medidas (cm)</label>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <input type="number" id="form-alto" placeholder="Alto" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-900 text-center focus:outline-none focus:border-indigo-500">
+                  <input type="number" id="form-ancho" placeholder="Ancho" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-900 text-center focus:outline-none focus:border-indigo-500">
+                  <input type="number" id="form-fuelle" placeholder="Fuelle" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-900 text-center focus:outline-none focus:border-indigo-500">
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Modelo de referencia <span class="text-red-500">*</span></label>
+                <input type="text" id="form-modelo" placeholder="Ej. Morral Anime / Ita-Bag" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-indigo-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Descripción del Modelo <span class="text-red-500">*</span></label>
+                <textarea id="form-desc" rows="3" placeholder="Describe materiales, cierres, bolsillos..." required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-600/25 hover:brightness-110 transition flex items-center justify-center gap-2 cursor-pointer">
+                Enviar cotización por WhatsApp <i class="fa-brands fa-whatsapp text-lg"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PIN PERSONALIZADO -->
+    <section id="view-pines" class="view-section hidden py-6 sm:py-12 space-y-6 sm:space-y-8">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+        <div class="glass-card rounded-2xl p-4 sm:p-5 border border-purple-500/40 bg-gradient-to-r from-purple-50 via-white to-pink-50 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 shadow-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-lg sm:text-xl shadow-md shrink-0">
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold text-slate-900 font-display">¡Promoción Especial en Pines Coleccionables 58mm!</h4>
+              <p class="text-[11px] sm:text-xs text-slate-600">Escala global: 1-4 unid. (S/ 3.50), 5-9 unid. (S/ 3.00), 10+ unid. (S/ 2.50). ¡Si llevas morrales/mochilas bajan a <strong class="text-purple-600 font-bold">S/ 2.00 c/u</strong>!</p>
+            </div>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-purple-500/15 text-purple-700 text-xs font-bold border border-purple-500/30 whitespace-nowrap">Escala Automática</span>
+        </div>
+
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="text-purple-600 text-xs font-bold uppercase tracking-widest">Coleccionables y Anime</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold font-display text-slate-900">Pin Personalizado (58mm)</h2>
+          <p class="text-slate-600 text-xs sm:text-sm">Elige entre nuestros diseños o sube tus propias imágenes en alta definición.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+          <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-8 border border-purple-500/35 space-y-5 lg:sticky lg:top-28 bg-white/95">
+            <div class="flex flex-col items-center justify-center space-y-4">
+              <div class="relative w-44 h-44 sm:w-56 sm:h-56 rounded-full bg-gradient-to-tr from-slate-100 to-slate-200 border-4 border-purple-500/50 shadow-2xl flex items-center justify-center p-3">
+                <div class="w-full h-full rounded-full overflow-hidden flex items-center justify-center bg-slate-950 border border-slate-300">
+                  <img id="pin-preview-img" src="img/accesorios/24.jpg" alt="Pin" class="aspect-square-custom rounded-full">
+                </div>
+              </div>
+              <div class="text-center space-y-1">
+                <span id="pin-title-display" class="font-display font-bold text-base sm:text-lg text-slate-900 block">Pin Retro Vintage #01</span>
+                <span id="pin-unit-price-label" class="text-purple-600 text-xs sm:text-sm font-semibold inline-block">Precio unitario: S/ 3.50</span>
+              </div>
+            </div>
+            <div class="space-y-4 pt-4 border-t border-slate-200">
+              <div class="flex items-center justify-between">
+                <span class="text-xs sm:text-sm font-medium text-slate-700">Cantidad de Pines:</span>
+                <div class="flex items-center gap-3">
+                  <button onclick="updatePinQty(-1)" class="w-9 h-9 rounded-xl glass-card border border-slate-200 flex items-center justify-center text-slate-800 font-bold hover:bg-slate-100 cursor-pointer">-</button>
+                  <span id="pin-qty-display" class="font-bold text-lg text-slate-900 w-6 text-center">1</span>
+                  <button onclick="updatePinQty(1)" class="w-9 h-9 rounded-xl glass-card border border-slate-200 flex items-center justify-center text-slate-800 font-bold hover:bg-slate-100 cursor-pointer">+</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between font-bold text-lg">
+                <span class="text-slate-700">Total Pines:</span>
+                <span id="pin-total-price" class="text-purple-600 font-display text-xl">S/ 3.50</span>
+              </div>
+              <button onclick="addPinToCart()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold text-xs sm:text-sm shadow-lg shadow-purple-600/25 hover:brightness-110 transition flex items-center justify-center gap-2 cursor-pointer">
+                Añadir Pin(es) al Carrito <i class="fa-solid fa-cart-plus"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-5">
+            <div class="glass-card rounded-3xl p-5 sm:p-6 border border-slate-200 space-y-3 bg-white">
+              <h3 class="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-cloud-arrow-up text-purple-600"></i> Sube tu propia imagen o diseño
+              </h3>
+              <div class="flex flex-col sm:flex-row items-center gap-3">
+                <label class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 text-xs font-semibold hover:bg-purple-100 transition cursor-pointer text-center">
+                  Seleccionar archivo
+                  <input type="file" id="custom-pin-upload" accept="image/*" onchange="handlePinUpload(event)" class="hidden">
+                </label>
+                <span id="upload-filename-display" class="text-xs text-slate-500 italic">Sin archivos seleccionados</span>
+              </div>
+            </div>
+            <div class="glass-card rounded-3xl p-5 sm:p-6 border border-slate-200 space-y-4 bg-white">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <i class="fa-solid fa-icons text-purple-600"></i> Selecciona de Nuestra Galería
+                </h3>
+                <span class="text-[11px] sm:text-xs text-slate-500">Haz clic para ver en grande</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4" id="pins-preset-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. VISTA CHECKOUT -->
+    <section id="view-checkout" class="view-section hidden py-6 sm:py-12 space-y-6 sm:space-y-8">
+      <div class="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6">
+        <div>
+          <button onclick="switchTab('catalogo')" class="text-xs sm:text-sm font-semibold text-cyan-600 hover:text-cyan-700 flex items-center gap-1.5 mb-2 cursor-pointer">
+            <i class="fa-solid fa-arrow-left text-xs"></i> Seguir comprando
+          </button>
+          <h2 class="text-2xl sm:text-4xl font-extrabold font-display text-slate-900">Finalizar Compra</h2>
+        </div>
+
+        <form id="checkout-form" class="space-y-6" onsubmit="event.preventDefault(); confirmOrderWhatsApp();">
+          <!-- 1. Datos de contacto -->
+          <div class="glass-card rounded-3xl p-5 sm:p-8 border border-slate-200 space-y-4 bg-white">
+            <h3 class="text-base sm:text-lg font-bold font-display text-slate-900 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-cyan-600 text-white flex items-center justify-center text-xs">1</span> Tus datos de contacto
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nombre y apellido <span class="text-red-500">*</span></label>
+                <input type="text" id="chk-nombre" placeholder="Nombre completo" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-cyan-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp <span class="text-red-500">*</span></label>
+                <input type="tel" id="chk-whatsapp" placeholder="Ej. 987 654 321" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-cyan-500">
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Método de Envío -->
+          <div class="glass-card rounded-3xl p-5 sm:p-8 border border-slate-200 space-y-5 bg-white">
+            <h3 class="text-base sm:text-lg font-bold font-display text-slate-900 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-cyan-600 text-white flex items-center justify-center text-xs">2</span> Método de Envío
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div onclick="setShippingType('domicilio')" id="ship-card-domicilio" class="ship-card border-2 border-cyan-500 bg-cyan-50 rounded-2xl p-4 cursor-pointer text-center space-y-1.5 transition">
+                <i class="fa-solid fa-house text-xl text-cyan-600"></i>
+                <h4 class="font-bold text-xs sm:text-sm text-slate-900">Domicilio</h4>
+                <span class="text-xs text-slate-500 block">S/ 10.00</span>
+              </div>
+              <div onclick="setShippingType('estacion')" id="ship-card-estacion" class="ship-card border-2 border-slate-200 hover:border-slate-300 bg-white rounded-2xl p-4 cursor-pointer text-center space-y-1.5 transition">
+                <i class="fa-solid fa-train-subway text-xl text-indigo-600"></i>
+                <h4 class="font-bold text-xs sm:text-sm text-slate-900">Estación (Línea 1 / Metro)</h4>
+                <span class="text-xs text-slate-500 block">S/ 3.00</span>
+              </div>
+              <div onclick="setShippingType('provincia')" id="ship-card-provincia" class="ship-card border-2 border-slate-200 hover:border-slate-300 bg-white rounded-2xl p-4 cursor-pointer text-center space-y-1.5 transition">
+                <i class="fa-solid fa-box text-xl text-emerald-600"></i>
+                <h4 class="font-bold text-xs sm:text-sm text-slate-900">Agencias Courier</h4>
+                <span class="text-xs text-slate-500 block">Desde S/ 10.00</span>
+              </div>
+            </div>
+            <div id="shipping-details-container" class="space-y-4 pt-4 border-t border-slate-200"></div>
+          </div>
+
+          <!-- 3. Método de Pago -->
+          <div class="glass-card rounded-3xl p-5 sm:p-8 border border-slate-200 space-y-4 bg-white">
+            <h3 class="text-base sm:text-lg font-bold font-display text-slate-900 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-cyan-600 text-white flex items-center justify-center text-xs">3</span> Método de Pago
+            </h3>
+            <div class="space-y-3" id="payment-methods-container">
+              <label id="pay-card-yape" onclick="setPaymentMethod('yape')" class="pay-card flex items-center gap-3 p-4 rounded-2xl border-2 border-cyan-500 bg-cyan-50 cursor-pointer transition">
+                <input type="radio" name="pago" value="Yape / Plin (+51 926 412 894)" checked class="w-4 h-4 accent-blue-600">
+                <div>
+                  <span class="block text-xs sm:text-sm font-bold text-slate-900">Yape / Plin (+51 926 412 894)</span>
+                  <span class="text-xs text-slate-500">Yapear o plinear y enviar comprobante por WhatsApp.</span>
+                </div>
+              </label>
+              <label id="pay-card-transferencia" onclick="setPaymentMethod('transferencia')" class="pay-card flex items-center gap-3 p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white cursor-pointer transition">
+                <input type="radio" name="pago" value="Transferencia bancaria (BCP / BBVA)" class="w-4 h-4 accent-blue-600">
+                <div>
+                  <span class="block text-xs sm:text-sm font-bold text-slate-900">Transferencia bancaria (BCP / BBVA)</span>
+                  <span class="text-xs text-slate-500">Se enviarán los números de cuenta al confirmar.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Resumen del Pedido -->
+          <div class="glass-card rounded-3xl p-5 sm:p-8 border border-slate-200 bg-white text-slate-900 space-y-5 shadow-xl">
+            <h3 class="text-lg sm:text-xl font-bold font-display">Resumen del Pedido</h3>
+            <div id="checkout-items-summary" class="space-y-3 text-xs sm:text-sm divide-y divide-slate-200"></div>
+            <div class="space-y-2 pt-4 border-t border-slate-200 text-xs sm:text-sm">
+              <div class="flex justify-between text-slate-600">
+                <span>Subtotal</span>
+                <span id="chk-subtotal">S/ 0.00</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>Envío</span>
+                <span id="chk-envio">S/ 10.00</span>
+              </div>
+              <div class="flex justify-between text-lg sm:text-xl font-extrabold text-cyan-600 pt-2 border-t border-slate-200">
+                <span>Total a Pagar</span>
+                <span id="chk-total">S/ 0.00</span>
+              </div>
+            </div>
+            <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-extrabold text-sm sm:text-base hover:brightness-110 shadow-xl transition flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-brands fa-whatsapp text-xl"></i> Confirmar pedido por WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CART DRAWER -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+    <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-sm" onclick="toggleCart()"></div>
+    <div class="absolute inset-y-0 right-0 max-w-full flex pl-8 sm:pl-10">
+      <div class="w-screen max-w-md glass-card border-l border-slate-200 flex flex-col bg-white/98 shadow-2xl">
+        <div class="p-4 sm:p-6 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="text-lg sm:text-xl font-bold font-display flex items-center gap-2 text-slate-900">
+            <i class="fa-solid fa-bag-shopping text-cyan-600"></i> Tu Carrito
+          </h3>
+          <button onclick="toggleCart()" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+        <div id="cart-discount-banner" class="hidden mx-4 mt-3 px-3 py-2 rounded-xl bg-purple-50 border border-purple-200 text-purple-700 text-xs font-semibold flex items-center gap-2">
+          <i class="fa-solid fa-tag"></i> ¡Descuento activo! Pines de 58mm a S/ 2.00 c/u por llevar bolso/morral.
+        </div>
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3" id="cart-items-container"></div>
+        <div class="p-4 sm:p-6 border-t border-slate-200 space-y-4 bg-slate-50/80">
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs sm:text-sm text-slate-600">
+              <span>Subtotal</span>
+              <span id="cart-subtotal">S/ 0.00</span>
+            </div>
+            <div class="flex justify-between text-base sm:text-lg font-bold text-slate-900 pt-2 border-t border-slate-200">
+              <span>Total</span>
+              <span id="cart-total" class="text-cyan-600 font-display">S/ 0.00</span>
+            </div>
+          </div>
+          <button onclick="proceedToCheckout()" class="w-full py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-extrabold text-sm sm:text-base hover:from-cyan-600 shadow-xl transition flex items-center justify-center gap-2 cursor-pointer">
+            Proceder al Pago <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-2xl hidden p-2 sm:p-4 overflow-y-auto" onclick="closeProductModal()">
+    <div class="relative w-full max-w-5xl bg-white text-slate-900 rounded-3xl border border-cyan-500/40 shadow-2xl overflow-hidden my-auto max-h-[95vh] sm:max-h-[92vh] flex flex-col" onclick="event.stopPropagation()">
+      <div class="sticky top-0 z-30 flex items-center justify-between gap-2 bg-white/98 backdrop-blur-md p-3 sm:px-6 border-b border-slate-200 shadow-sm">
+        <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-2xl border border-slate-200">
+          <button onclick="setModalTab('galeria')" id="modal-tab-galeria" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white transition-all flex items-center gap-1.5 shadow-md cursor-pointer">
+            <i class="fa-solid fa-images text-cyan-100"></i> Galería
+          </button>
+          <button onclick="setModalTab('lookbook')" id="modal-tab-lookbook" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition-all flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-user-tag text-indigo-600"></i> Lookbook
+          </button>
+        </div>
+        <button onclick="closeProductModal()" class="px-4 sm:px-5 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-red-600 text-white text-xs sm:text-sm font-extrabold hover:brightness-110 transition-all shadow-md flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i> Cerrar Ventana
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 sm:p-8 space-y-6">
+        <div id="modal-content-galeria" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-5 space-y-4">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center shadow-inner group">
+              <div class="absolute top-3 left-3 z-10 bg-white/95 backdrop-blur-sm border border-slate-200 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-2 shadow-sm">
+                <span id="modal-color-dot" class="w-3 h-3 rounded-full border border-slate-300" style="background-color: #111827;"></span>
+                <span id="modal-variant-badge-text">Negro Mate</span>
+              </div>
+              <button onclick="openProductZoom()" class="absolute bottom-3 right-3 z-20 bg-white/95 hover:bg-white text-slate-800 px-3 py-1.5 rounded-xl shadow-md transition flex items-center gap-1.5 text-xs font-bold cursor-pointer border border-slate-200">
+                <i class="fa-solid fa-magnifying-glass-plus text-slate-600"></i> Zoom
+              </button>
+              <img id="modal-main-img" src="" alt="Producto" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ease-out">
+            </div>
+
+            <div id="modal-capacity-section" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                  <i class="fa-solid fa-ruler-combined text-cyan-600"></i> ¿Qué cabe aquí?
+                </span>
+                <span class="text-[10px] font-medium text-slate-400">Prueba interactiva</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2" id="modal-capacity-tabs">
+                <button type="button" onclick="selectCapacityTab(0)" class="cap-tab px-2 py-2.5 rounded-xl border-2 border-cyan-500 bg-cyan-500 text-white text-[11px] font-bold flex flex-col items-center gap-1 transition cursor-pointer shadow-sm">
+                  <i class="fa-solid fa-laptop text-sm"></i>
+                  <span>Laptop 14"</span>
+                </button>
+                <button type="button" onclick="selectCapacityTab(1)" class="cap-tab px-2 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-[11px] font-bold flex flex-col items-center gap-1 transition cursor-pointer">
+                  <i class="fa-solid fa-book text-sm"></i>
+                  <span>Cuadernos A4</span>
+                </button>
+                <button type="button" onclick="selectCapacityTab(2)" class="cap-tab px-2 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-[11px] font-bold flex flex-col items-center gap-1 transition cursor-pointer">
+                  <i class="fa-solid fa-bottle-water text-sm"></i>
+                  <span>Tomatodo</span>
+                </button>
+              </div>
+              <div id="modal-capacity-result" class="text-xs text-slate-700 bg-emerald-50/80 border border-emerald-200 rounded-xl p-2.5 flex items-start gap-2 leading-relaxed">
+                <i class="fa-solid fa-square-check text-emerald-500 mt-0.5 shrink-0"></i>
+                <span>Entra cómodo una laptop de 13" a 14" (con funda delgada) en el compartimento principal.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 space-y-4 sm:space-y-5">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-cyan-700 bg-cyan-500/15 border border-cyan-500/30 px-3 py-1 rounded-full" id="modal-category">MORRALES</span>
+                <div class="flex items-center gap-1 text-[10px] sm:text-xs font-bold text-amber-700 bg-amber-500/15 border border-amber-500/30 px-3 py-1 rounded-full">
+                  <i class="fa-solid fa-star text-amber-500"></i> <span id="modal-rating">4.9 (312 valoraciones)</span>
+                </div>
+              </div>
+              <h2 id="modal-name" class="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 tracking-tight">Producto</h2>
+              <div class="flex items-center flex-wrap gap-3">
+                <span id="modal-price" class="text-2xl sm:text-3xl font-extrabold text-cyan-600 font-display">S/ 90.00</span>
+                <span id="modal-old-price" class="text-sm line-through text-slate-400 font-medium">S/ 115.00</span>
+                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-lg">Stock Disponible</span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 text-slate-700 text-xs sm:text-sm leading-relaxed bg-slate-50/90 p-4 rounded-2xl border border-slate-200 shadow-sm">
+              <p id="modal-desc"></p>
+              <div id="modal-bullets" class="space-y-1.5 pt-2.5 border-t border-slate-200 text-xs text-slate-600 font-medium"></div>
+            </div>
+
+            <div id="modal-variants-section" class="space-y-2">
+              <label class="block text-[11px] sm:text-xs font-extrabold text-cyan-700 uppercase tracking-wider">1. Selecciona el color (cambia la imagen):</label>
+              <div class="flex flex-wrap gap-2" id="modal-variants-grid"></div>
+            </div>
+
+            <div id="modal-sizes-section" class="space-y-2">
+              <label class="block text-[11px] sm:text-xs font-extrabold text-purple-700 uppercase tracking-wider">2. Selecciona el tamaño (varía el precio):</label>
+              <div class="grid grid-cols-3 gap-2" id="modal-sizes-grid"></div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200 shadow-sm">
+              <div class="flex items-start gap-2.5">
+                <i class="fa-solid fa-wand-magic-sparkles text-purple-600 mt-0.5 text-sm"></i>
+                <div class="leading-tight">
+                  <span class="block text-xs font-extrabold text-purple-800">¡Personalízalo!</span>
+                  <span class="text-[11px] text-slate-600">Agrega 1 Pin 58mm por solo <strong class="text-purple-700">S/ 2.00</strong> con tu morral.</span>
+                </div>
+              </div>
+              <button type="button" onclick="addUpsellPinToCart()" class="shrink-0 px-3.5 py-2 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-xs font-bold hover:brightness-110 transition shadow-md cursor-pointer">
+                + Pin S/ 2.00
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3 pt-1">
+              <div class="flex items-center bg-slate-50 border border-slate-200 rounded-2xl p-1 justify-between shadow-inner shrink-0">
+                <button type="button" onclick="updateModalQty(-1)" class="w-9 h-9 rounded-xl bg-white text-slate-800 font-bold hover:bg-slate-100 transition flex items-center justify-center border border-slate-200 text-sm cursor-pointer">-</button>
+                <span id="modal-qty-display" class="font-bold text-base text-slate-900 px-4 font-display">1</span>
+                <button type="button" onclick="updateModalQty(1)" class="w-9 h-9 rounded-xl bg-white text-slate-800 font-bold hover:bg-slate-100 transition flex items-center justify-center border border-slate-200 text-sm cursor-pointer">+</button>
+              </div>
+              <button type="button" onclick="addModalItemToCart()" id="modal-add-btn" class="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 text-white font-extrabold text-sm shadow-lg shadow-cyan-500/25 hover:brightness-110 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-cart-shopping"></i> <span id="modal-add-btn-text">Agregar - S/ 90.00</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="modal-content-lookbook" class="hidden space-y-4">
+          <div class="text-center max-w-lg mx-auto space-y-1">
+            <h3 class="text-lg sm:text-xl font-bold font-display text-slate-900">Forma de Uso & Outfits (Lookbook)</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Así es como luce el morral en acción combinado con el estilo urbano de temporada.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="modal-lookbook-grid"></div>
+        </div>
+
+        <div class="pt-6 border-t border-slate-200 space-y-4">
+          <div>
+            <h3 class="text-xs sm:text-sm font-extrabold font-display text-cyan-700 tracking-wide uppercase">Recomendación de Complementos</h3>
+            <p class="text-[11px] sm:text-xs text-slate-500">Accesorios pensados para organizar mejor tu ciclo.</p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4" id="modal-accessories-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT IMAGE ZOOM MODAL -->
+  <div id="product-zoom-modal" class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/85 backdrop-blur-xl hidden p-4" onclick="closeProductZoom()">
+    <div class="relative max-w-4xl w-full flex flex-col items-center justify-center p-2" onclick="event.stopPropagation()">
+      <button onclick="closeProductZoom()" class="absolute -top-2 right-0 sm:top-2 sm:right-2 z-30 bg-white hover:bg-slate-100 text-slate-900 rounded-full shadow-2xl transition cursor-pointer font-bold text-lg flex items-center justify-center w-10 h-10">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="w-full max-h-[80vh] overflow-hidden rounded-3xl bg-slate-950 border border-cyan-500/40 shadow-2xl flex items-center justify-center p-2">
+        <img id="zoom-product-img" src="" alt="Zoom Producto" class="max-w-full max-h-[75vh] object-contain rounded-2xl">
+      </div>
+      <div class="mt-3 text-center">
+        <span id="zoom-product-title" class="text-white font-display font-bold text-base sm:text-lg block"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN ZOOM MODAL -->
+  <div id="pin-zoom-modal" class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/65 backdrop-blur-md hidden p-4" onclick="closePinZoomModal()">
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 border border-purple-500/35 relative space-y-4 shadow-2xl bg-white text-center" onclick="event.stopPropagation()">
+      <button onclick="closePinZoomModal()" class="absolute top-4 right-4 text-slate-500 hover:text-slate-900 p-2 cursor-pointer">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+      <h3 id="zoom-pin-title" class="text-base sm:text-lg font-bold font-display text-slate-900">Detalle del Pin</h3>
+      <div class="w-56 h-56 mx-auto rounded-full overflow-hidden border-4 border-purple-500/40 shadow-xl bg-slate-950 flex items-center justify-center p-2">
+        <img id="zoom-pin-img" src="" alt="Pin Zoom" class="aspect-square-custom rounded-full">
+      </div>
+      <button onclick="applyZoomPin()" class="w-full py-3 rounded-xl bg-purple-600 text-white font-bold text-xs sm:text-sm hover:bg-purple-500 transition cursor-pointer">
+        Usar este diseño para mi Pin
+      </button>
+    </div>
+  </div>
+
+  <!-- POLICY MODAL -->
+  <div id="policy-modal" class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/65 backdrop-blur-md hidden p-4" onclick="closePolicyModal()">
+    <div class="glass-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-slate-300 relative space-y-4 shadow-2xl bg-white text-slate-900 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <button onclick="closePolicyModal()" class="absolute top-4 right-4 text-slate-500 hover:text-slate-900 p-2 cursor-pointer">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+      <h3 id="policy-modal-title" class="text-xl font-bold font-display text-slate-900"></h3>
+      <div id="policy-modal-body" class="text-xs sm:text-sm text-slate-600 space-y-3 leading-relaxed"></div>
+      <div class="pt-4 border-t border-slate-200 text-right">
+        <button onclick="closePolicyModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs sm:text-sm hover:bg-slate-800 transition cursor-pointer">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLAIMS BOOK MODAL -->
+  <div id="claims-modal" class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/65 backdrop-blur-md hidden p-4" onclick="closeClaimsModal()">
+    <div class="glass-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-blue-500/40 relative space-y-5 shadow-2xl bg-white text-slate-900 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <button onclick="closeClaimsModal()" class="absolute top-4 right-4 text-slate-500 hover:text-slate-900 p-2 cursor-pointer">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+      <div class="flex items-center gap-3 border-b border-slate-200 pb-4">
+        <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-xl shadow-md">
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+        <div>
+          <h3 class="text-lg sm:text-xl font-bold font-display text-slate-900">Libro de Reclamaciones Virtual</h3>
+          <p class="text-xs text-slate-500">Conforme a la Ley N° 29571 - Código de Protección y Defensa del Consumidor</p>
+        </div>
+      </div>
+      <form id="claims-form" onsubmit="event.preventDefault(); submitClaimWhatsApp();" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nombre y Apellidos <span class="text-red-500">*</span></label>
+            <input type="text" id="claim-nombre" placeholder="Nombre completo" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">DNI / CE <span class="text-red-500">*</span></label>
+            <input type="text" id="claim-dni" placeholder="Número de documento" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-blue-500">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Teléfono / WhatsApp <span class="text-red-500">*</span></label>
+            <input type="tel" id="claim-tel" placeholder="Ej. 987 654 321" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Correo Electrónico <span class="text-red-500">*</span></label>
+            <input type="email" id="claim-email" placeholder="correo@dominio.com" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-blue-500">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tipo <span class="text-red-500">*</span></label>
+            <select id="claim-tipo" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-blue-500">
+              <option value="Reclamo">Reclamo (Disconformidad con producto/servicio)</option>
+              <option value="Queja">Queja (Malestar respecto a la atención)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nro de Pedido</label>
+            <input type="text" id="claim-pedido" placeholder="Ej. Pedido #1042 o N/A" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-blue-500">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Detalle <span class="text-red-500">*</span></label>
+          <textarea id="claim-detalle" rows="3" placeholder="Describa los hechos detalladamente..." required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-blue-500 resize-none"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-blue-600 text-white font-bold text-xs sm:text-sm hover:bg-blue-500 transition shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-paper-plane"></i> Enviar Reclamo por WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#0b0f19] text-slate-300 py-10 sm:py-14 mt-12 sm:mt-16 border-t border-slate-800 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <div class="md:col-span-5 space-y-4">
+        <h3 class="font-display font-extrabold text-white text-lg tracking-wider">MILENIO VINTAGE</h3>
+        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-md">
+          Morrales, mochilas y accesorios con alma vintage y diseño independiente de alta calidad.
+        </p>
+        <div class="space-y-1.5 text-xs text-slate-400 pt-2">
+          <p><strong class="text-white">Lun a Dom</strong> | 9am - 11pm</p>
+          <p><strong class="text-white">WhatsApp:</strong> +51 926 412 894</p>
+        </div>
+      </div>
+      <div class="md:col-span-4 space-y-3">
+        <h4 class="font-display font-bold text-white text-xs sm:text-sm uppercase tracking-wider">Políticas de la tienda</h4>
+        <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+          <li><button onclick="openPolicy('privacy')" class="hover:text-cyan-400 transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-chevron-right text-[10px] text-cyan-500"></i> Políticas de privacidad</button></li>
+          <li><button onclick="openPolicy('shipping')" class="hover:text-cyan-400 transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-chevron-right text-[10px] text-cyan-500"></i> Políticas de envío</button></li>
+          <li><button onclick="openPolicy('returns')" class="hover:text-cyan-400 transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-chevron-right text-[10px] text-cyan-500"></i> Políticas de cambios y devoluciones</button></li>
+        </ul>
+      </div>
+      <div class="md:col-span-3 flex flex-col items-start md:items-end space-y-4">
+        <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-slate-700 bg-slate-900 flex items-center justify-center shadow-lg">
+          <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=200&q=80" alt="Milenio Vintage" class="aspect-square-custom rounded-full">
+        </div>
+        <button onclick="openClaimsModal()" class="bg-white text-slate-900 hover:bg-slate-100 font-bold px-4 py-3 rounded-2xl shadow-xl transition flex items-center gap-3 text-xs sm:text-sm cursor-pointer border border-slate-200">
+          <div class="w-7 h-7 rounded-xl bg-blue-600 text-white flex items-center justify-center text-xs shadow-md">
+            <i class="fa-solid fa-book"></i>
+          </div>
+          <div class="text-left leading-tight">
+            <span class="block font-extrabold text-[10px] text-slate-500 uppercase tracking-wider">LIBRO DE</span>
+            <span class="block font-bold text-slate-900">Reclamaciones</span>
+          </div>
+        </button>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-slate-800/80 text-center text-xs text-slate-500">
+      &copy; 2026 Milenio Vintage. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
